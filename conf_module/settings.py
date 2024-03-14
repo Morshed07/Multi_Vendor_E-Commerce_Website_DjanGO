@@ -45,8 +45,13 @@ INSTALLED_APPS = [
 
 
     #added_app_manually#
-    'core',
-    'userauths',
+    'apps.userauths',
+    'apps.core',
+    'apps.category',
+    'apps.vendor',
+    'apps.products',
+    'apps.cart',
+    'apps.order',
     
     
 ]
@@ -152,7 +157,7 @@ AUTH_USER_MODEL = 'userauths.User'
 
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
-    'userauths.backends.EmailAuthenticationBackend',
+    'apps.userauths.backends.EmailAuthenticationBackend',
 ]
 
 

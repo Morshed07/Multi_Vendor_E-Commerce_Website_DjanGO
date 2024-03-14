@@ -9,7 +9,15 @@ urlpatterns = [
 
     path('ckeditor/', include('ckeditor_uploader.urls')),
     
-    path('',include('userauths.urls')),
-    path('',include('core.urls')),
+    path('',include('apps.userauths.urls')),
+    path('',include('apps.core.urls')),
+    path('',include('apps.category.urls')),
+    path('',include('apps.product.urls')),
+    path('',include('apps.vendor.urls')),
+    
+
+
+
+
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT) + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
