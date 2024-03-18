@@ -9521,7 +9521,8 @@ li.slick-current .slider-opt04__layout01 .buttons .btn{
     text-align: center;
 }
 .biolife-cat-box-item .cat-thumb img{
-    width: 100%;
+    width: 200px;
+    height: 140px
     display: block;
 }
 .biolife-cat-box-item .cat-info{

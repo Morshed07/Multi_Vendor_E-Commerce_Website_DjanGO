@@ -1,7 +1,25 @@
 from django.shortcuts import render
-
+from apps.category.models import Sub_Category
+from apps.product.models import Product
+from django.views.generic import (
+    TemplateView,
+    DetailView,
+    ListView,
+    View,
+)
 # Create your views here.
 
 
-def home(request):
-    return render(request, 'index.html')
+class HomeView(TemplateView):
+    template_name = 'index.html'
+
+    def get_context_data(self, **kwargs):
+        context  = super().get_context_data(**kwargs) 
+        context['products'] = Product.objects.all()
+        context.update(
+            {
+                "featured_categories": Sub_Category.objects.filter(is_featured=True),
+                "featured_products" : Product.objects.filter(featured=True),    
+            }
+        )
+        return context

@@ -1,5 +1,5 @@
 from django.db import models
-from shortuuid.django_fields import ShortUUIDField
+from django.utils.safestring import mark_safe
 # Create your models here.
 class Main_Category(models.Model):
     title  =  models.CharField(max_length= 150, unique=True)
@@ -16,7 +16,7 @@ class Main_Category(models.Model):
         return self.title
     
 class Category(models.Model):
-    m_cat = models.ForeignKey(Main_Category, related_name='main_category', on_delete = models.CASCADE)
+    m_cat = models.ForeignKey(Main_Category, related_name='main_category', on_delete = models.CASCADE, null=True)
     title  = models.CharField(max_length = 150, unique=True)
     slug = models.SlugField(max_length=150, unique=True)
     class Meta:
@@ -40,4 +40,5 @@ class Sub_Category(models.Model):
         return mark_safe('<img src="/media/%s" width = "70" height = "70" />' % (self.image))
 
     def __str__(self) -> str:
-        return self.cat.m_cat.title + ">>" + self.cat.title + ">>" + self.title
+        # return self.cat.m_cat.title + ">>" + self.cat.title + ">>" + self.title
+        return self.title

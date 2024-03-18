@@ -40,11 +40,13 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     # <----added packages manually---->
-
+    'ckeditor',
+    'taggit',
 
     # <----added apps manually---->
     'apps.core',
-    'apps.category'
+    'apps.category',
+    'apps.product',
 ]
 
 MIDDLEWARE = [
@@ -142,4 +144,20 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 #<--------jazzmin settings-------->
 JAZZMIN_UI_TWEAKS = {
     "theme": "superhero",
+}
+
+# <!---ckeditor--->
+
+CKEDITOR_UPLOAD_PATH = "uploads/"
+
+CKEDITOR_CONFIGS = {
+    'default': {
+        'toolbar': 'Custom',
+        'toolbar_Custom': [
+            ['Bold', 'Italic', 'Underline'],
+            ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'],
+            ['Link', 'Unlink'],
+            ['RemoveFormat', 'Source']
+        ]
+    }
 }
