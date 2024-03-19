@@ -11,11 +11,32 @@ DESIGNATION_CHOICES = [
         ('SALE', 'SALE'),
         ('NEW', 'NEW'),
     ]
-class Sections(models.Model):
+class Section(models.Model):
     title = models.CharField(max_length=100)
 
     def __str__(self):
         return self.title
+    
+class Color(models.Model):
+    title = models.CharField(max_length=25)
+    color_code = models.CharField(max_length=10)
+    class Meta:
+        verbose_name_plural='Colores'
+    
+    def product_color(self):
+        return mark_safe('<div style="background-color:%s; width:50px; height:20px;"></div>' % (self.color_code))
+
+    def __str__(self):
+        return self.title
+        
+class Size(models.Model):
+    size = models.CharField(max_length=20)
+
+    class Meta:
+        verbose_name_plural = 'Sizes'
+    def __str__(self) -> str:
+        return self.size
+
 class Product(models.Model):
     category = models.ForeignKey(Sub_Category, on_delete=models.CASCADE, related_name="products")
     brand = models.CharField(max_length=100,null = True, blank = True)
@@ -29,8 +50,9 @@ class Product(models.Model):
     featured = models.BooleanField(default=False)
     designation = models.CharField(max_length=20, choices=DESIGNATION_CHOICES, blank =True)
     tags = TaggableManager(blank=True)
-    
-    section = models.ForeignKey(Sections, on_delete=models.CASCADE, blank=True, null=True)
+    color = models.ManyToManyField(Color,related_name="product_colors",blank=True)
+    sizes = models.ManyToManyField(Size, blank=True)
+    section = models.ForeignKey(Section, on_delete=models.CASCADE, blank=True, null=True)
     in_stock = models.BooleanField(default=True)
 
     sku = ShortUUIDField(
@@ -45,13 +67,36 @@ class Product(models.Model):
 
     class Meta:
         ordering = ['-id']
-
+        verbose_name_plural = "Products"
     def product_thumbnail(self):
         return mark_safe('<img src="/media/%s" width = "70" height = "70" />' % (self.thumbnail))
 
     def __str__(self) -> str:
         return self.title
     
+    
+    def get_percentage(self):
+        new_price = ( (self.old_price-self.price) / self.old_price ) * 100
+        return new_price
     @property
     def related(self):
         return self.category.products.all().exclude(pk=self.pk)
+    
+class AdditionalImages(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE,related_name='additional_images')
+
+    images = models.URLField()
+    date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name_plural = 'Additional Images'
+
+    
+
+class AdditionalInformations(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    
+    specifications = models.CharField(max_length=100,null=True,blank=True)
+    details = models.CharField(max_length=100,null=True,blank=True)
+    class Meta:
+        verbose_name_plural = 'Additional Informations'

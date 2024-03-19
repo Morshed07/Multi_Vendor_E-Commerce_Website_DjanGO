@@ -2167,7 +2167,8 @@ body.open-mobile-search .header-area.layout-02{
 }
 .products-list.biolife-carousel.slick-initialized .contain-product .product-thumb img,
 .products-list:not(.biolife-carousel) .contain-product .product-thumb img{
-    width: 100%;
+    width: 250px;
+    height: 300px;
 }
 .contain-product .info .categories{
     display: block;
@@ -9521,8 +9522,8 @@ li.slick-current .slider-opt04__layout01 .buttons .btn{
     text-align: center;
 }
 .biolife-cat-box-item .cat-thumb img{
-    width: 200px;
-    height: 140px
+    width: 200px !important;
+    height: 150px !important;
     display: block;
 }
 .biolife-cat-box-item .cat-info{

@@ -393,7 +393,7 @@
                         <div class="biolife-cat-box-item">
                             <div class="cat-thumb">
                                 <a href="#" class="cat-link">
-                                    <img src="{{f_cat.image.url}}" style="height=170px !important;" width="277" height="185" alt="">
+                                    <img src="{{f_cat.image.url}}" width="277" height="185" alt="">
                                 </a>
                             </div>
                             <a class="cat-info" href="#">
@@ -456,23 +456,24 @@
                     <div class="tab-content">
                         <div id="tab01_1st" class="tab-contain active">
                             <ul class="products-list biolife-carousel nav-center-02 nav-none-on-mobile eq-height-contain" data-slick='{"rows":1 ,"arrows":true,"dots":false,"infinite":true,"speed":400,"slidesMargin":10,"slidesToShow":4, "responsive":[{"breakpoint":1200, "settings":{ "slidesToShow": 4}},{"breakpoint":992, "settings":{ "slidesToShow": 3, "slidesMargin":20 }},{"breakpoint":768, "settings":{ "slidesToShow": 2,"rows":2, "slidesMargin":15 }}]}'>
+                                {% for featured_product in featured_products %}
                                 <li class="product-item">
                                     <div class="contain-product layout-default">
                                         <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-05.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
+                                            <a href="{% url "product-detail" featured_product.slug  %}" class="link-to-product">
+                                                <img src="{{featured_product.thumbnail}}" alt="Vegetables" width="270" height="270" class="product-thumnail">
                                             </a>
                                             <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
                                         </div>
                                         <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Organic Hass Avocado, Large</a></h4>
+                                            <b class="categories">{{featured_product.brand}}</b>
+                                            <h4 class="product-title"><a href="{% url "product-detail" featured_product.slug  %}" class="pr-name">{{featured_product.title|truncatechars:30}}</a></h4>
                                             <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
+                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>{{featured_product.price}}</span></ins>
+                                                <del><span class="price-amount"><span class="currencySymbol">£</span>{{featured_product.old_price}}</span></del>
                                             </div>
                                             <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
+                                                <p class="message">All products are carefully selected to ensure the quality.</p>
                                                 <div class="buttons">
                                                     <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
                                                     <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
@@ -482,261 +483,29 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-07.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">13 Healing Powers of Lemons</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-02.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Hot Chili Peppers Magnetic Salt</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-03.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Passover Cauliflower Kugel</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-06.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Packham's Pears</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-20.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-19.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-01.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Organic Hass Avocado</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-22.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Cherry Tomato Seeds</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-18.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
+                                {% endfor %}
                             </ul>
                         </div>
                         <div id="tab01_2nd" class="tab-contain ">
                             <ul class="products-list biolife-carousel nav-center-02 nav-none-on-mobile eq-height-contain" data-slick='{"rows":1 ,"arrows":true,"dots":false,"infinite":true,"speed":400,"slidesMargin":10,"slidesToShow":4, "responsive":[{"breakpoint":1200, "settings":{ "slidesToShow": 4}},{"breakpoint":992, "settings":{ "slidesToShow": 3, "slidesMargin":20 }},{"breakpoint":768, "settings":{ "slidesToShow": 2,"rows":2, "slidesMargin":15 }}]}'>
+                                {% for top_rated_product in top_rated_products %}
                                 <li class="product-item">
                                     <div class="contain-product layout-default">
                                         <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-20.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
+                                            <a href="{% url "product-detail" top_rated_product.slug  %}" class="link-to-product">
+                                                <img src="{{top_rated_product.thumbnail}}" alt="Vegetables" width="270" height="270" class="product-thumnail">
                                             </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
+                                            <a class="lookup btn_call_quickview-{{top_rated_product.id}}" href="#"><i class="biolife-icon icon-search"></i></a>
                                         </div>
                                         <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
+                                            <b class="categories">{{top_rated_product.brand}}</b>
+                                            <h4 class="product-title"><a href="{% url "product-detail" top_rated_product.slug  %}" class="pr-name">{{top_rated_product.title|truncatechars:30}}</a></h4>
                                             <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
+                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>{{top_rated_product.price}}</span></ins>
+                                                <del><span class="price-amount"><span class="currencySymbol">£</span>{{top_rated_product.old_price}}</span></del>
                                             </div>
                                             <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
+                                                <p class="message">All products are carefully selected to ensure the quality.</p>
                                                 <div class="buttons">
                                                     <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
                                                     <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
@@ -746,261 +515,30 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-02.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Hot Chili Peppers Magnetic Salt</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-19.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-03.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Passover Cauliflower Kugel</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-07.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">13 Healing Powers of Lemons</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-18.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-05.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Organic Hass Avocado, Large</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-06.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Packham's Pears</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-01.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Organic Hass Avocado</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-22.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Cherry Tomato Seeds</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
+                                {% endfor %}
                             </ul>
                         </div>
                         <div id="tab01_3rd" class="tab-contain ">
                             <ul class="products-list biolife-carousel nav-center-02 nav-none-on-mobile eq-height-contain" data-slick='{"rows":1 ,"arrows":true,"dots":false,"infinite":true,"speed":400,"slidesMargin":10,"slidesToShow":4, "responsive":[{"breakpoint":1200, "settings":{ "slidesToShow": 4}},{"breakpoint":992, "settings":{ "slidesToShow": 3, "slidesMargin":20 }},{"breakpoint":768, "settings":{ "slidesToShow": 2,"rows":2, "slidesMargin":15 }}]}'>
+                                {% for on_sale_product in on_sale_products %}
                                 <li class="product-item">
                                     <div class="contain-product layout-default">
                                         <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-05.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
+                                            <a href="{% url "product-detail" on_sale_product.slug  %}" class="link-to-product">
+                                                <img src="{{on_sale_product.thumbnail}}" alt="Vegetables" width="270" height="270" class="product-thumnail">
                                             </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
+                                            <a class="lookup btn_call_quickview" data-counter="{{ forloop.counter }}" data-bs-toggle="modal" data-bs-target="#biolife-quickview-block-{{ forloop.counter }}" href="#"><i class="biolife-icon icon-search"></i></a>
+                                            
                                         </div>
                                         <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Organic Hass Avocado, Large</a></h4>
+                                            <b class="categories">{{on_sale_product.brand}}</b>
+                                            <h4 class="product-title"><a href="{% url "product-detail" on_sale_product.slug  %}" class="pr-name">{{on_sale_product.title|truncatechars:30}}</a></h4>
                                             <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
+                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>{{on_sale_product.price}}</span></ins>
+                                                <del><span class="price-amount"><span class="currencySymbol">£</span>{{on_sale_product.old_price}}</span></del>
                                             </div>
                                             <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
+                                                <p class="message">All products are carefully selected to ensure the quality.</p>
                                                 <div class="buttons">
                                                     <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
                                                     <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
@@ -1010,240 +548,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-02.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Hot Chili Peppers Magnetic Salt</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-01.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Organic Hass Avocado</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-06.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Packham's Pears</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-07.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">13 Healing Powers of Lemons</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-18.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-20.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-22.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Cherry Tomato Seeds</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-19.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="product-item">
-                                    <div class="contain-product layout-default">
-                                        <div class="product-thumb">
-                                            <a href="#" class="link-to-product">
-                                                <img src="{% static 'assets/images/products/p-03.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                            </a>
-                                            <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                        </div>
-                                        <div class="info">
-                                            <b class="categories">Vegetables</b>
-                                            <h4 class="product-title"><a href="#" class="pr-name">Passover Cauliflower Kugel</a></h4>
-                                            <div class="price ">
-                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                                <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                            </div>
-                                            <div class="slide-down-box">
-                                                <p class="message">All products are carefully selected to ensure food safety.</p>
-                                                <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                    <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
+                                {% endfor %}
                             </ul>
                         </div>
                     </div>
@@ -1334,23 +639,25 @@
                             <h3 class="title">Bestseller Products</h3>
                         </div>
                         <ul class="products-list biolife-carousel nav-top-right nav-main-color nav-none-on-mobile eq-height-contain" data-slick='{"rows":2 ,"arrows":true,"dots":false,"infinite":true,"speed":400,"slidesMargin":0,"slidesToShow":3, "responsive":[{"breakpoint":1200, "settings":{ "slidesToShow": 4}},{"breakpoint":992, "settings":{ "slidesToShow": 3, "slidesMargin": 20}},{"breakpoint":768, "settings":{ "slidesToShow": 2, "slidesMargin": 15}}]}'>
+                            
+                            {% for bestseller_product in bestseller_products %}
                             <li class="product-item">
                                 <div class="contain-product layout-default">
                                     <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/products/p-19.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
+                                        <a href="{% url "product-detail" bestseller_product.slug  %}" class="link-to-product">
+                                            <img src="{{bestseller_product.thumbnail}}" style="width: 230px;height: 240px;" alt="Vegetables" width="270" height="270" class="product-thumnail">
                                         </a>
                                         <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
                                     </div>
                                     <div class="info">
-                                        <b class="categories">Vegetables</b>
-                                        <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
+                                        <b class="categories">{{bestseller_product.brand}}</b>
+                                        <h4 class="product-title"><a href="{% url "product-detail" bestseller_product.slug  %}" class="pr-name">{{bestseller_product.title|truncatechars:30}}</a></h4>
                                         <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
+                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.price}}</span></ins>
+                                            <del><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.old_price}}</span></del>
                                         </div>
                                         <div class="slide-down-box">
-                                            <p class="message">All products are carefully selected to ensure food safety.</p>
+                                            <p class="message">All products are carefully selected to ensure the quality.</p>
                                             <div class="buttons">
                                                 <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
                                                 <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
@@ -1360,240 +667,8 @@
                                     </div>
                                 </div>
                             </li>
-                            <li class="product-item">
-                                <div class="contain-product layout-default">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/products/p-24.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                        </a>
-                                        <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                    </div>
-                                    <div class="info">
-                                        <b class="categories">Vegetables</b>
-                                        <h4 class="product-title"><a href="#" class="pr-name">13 Healing Powers of Lemons</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="slide-down-box">
-                                            <p class="message">All products are carefully selected to ensure food safety.</p>
-                                            <div class="buttons">
-                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product layout-default">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/products/p-03.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                        </a>
-                                        <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                    </div>
-                                    <div class="info">
-                                        <b class="categories">Vegetables</b>
-                                        <h4 class="product-title"><a href="#" class="pr-name">Passover Cauliflower Kugel</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="slide-down-box">
-                                            <p class="message">All products are carefully selected to ensure food safety.</p>
-                                            <div class="buttons">
-                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product layout-default">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/products/p-06.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                        </a>
-                                        <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                    </div>
-                                    <div class="info">
-                                        <b class="categories">Vegetables</b>
-                                        <h4 class="product-title"><a href="#" class="pr-name">Packham's Pears</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="slide-down-box">
-                                            <p class="message">All products are carefully selected to ensure food safety.</p>
-                                            <div class="buttons">
-                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product layout-default">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/products/p-01.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                        </a>
-                                        <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                    </div>
-                                    <div class="info">
-                                        <b class="categories">Vegetables</b>
-                                        <h4 class="product-title"><a href="#" class="pr-name">Organic Hass Avocado, Large</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="slide-down-box">
-                                            <p class="message">All products are carefully selected to ensure food safety.</p>
-                                            <div class="buttons">
-                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product layout-default">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/products/p-23.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                        </a>
-                                        <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                    </div>
-                                    <div class="info">
-                                        <b class="categories">Vegetables</b>
-                                        <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="slide-down-box">
-                                            <p class="message">All products are carefully selected to ensure food safety.</p>
-                                            <div class="buttons">
-                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product layout-default">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/products/p-02.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                        </a>
-                                        <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                    </div>
-                                    <div class="info">
-                                        <b class="categories">Vegetables</b>
-                                        <h4 class="product-title"><a href="#" class="pr-name">Hot Chili Peppers Magnetic Salt</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="slide-down-box">
-                                            <p class="message">All products are carefully selected to ensure food safety.</p>
-                                            <div class="buttons">
-                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product layout-default">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/products/p-05.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                        </a>
-                                        <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                    </div>
-                                    <div class="info">
-                                        <b class="categories">Vegetables</b>
-                                        <h4 class="product-title"><a href="#" class="pr-name">Organic Hass Avocado</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="slide-down-box">
-                                            <p class="message">All products are carefully selected to ensure food safety.</p>
-                                            <div class="buttons">
-                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product layout-default">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/products/p-22.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                        </a>
-                                        <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                    </div>
-                                    <div class="info">
-                                        <b class="categories">Vegetables</b>
-                                        <h4 class="product-title"><a href="#" class="pr-name">Cherry Tomato Seeds</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="slide-down-box">
-                                            <p class="message">All products are carefully selected to ensure food safety.</p>
-                                            <div class="buttons">
-                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product layout-default">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/products/p-18.jpg' %}" alt="Vegetables" width="270" height="270" class="product-thumnail">
-                                        </a>
-                                        <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
-                                    </div>
-                                    <div class="info">
-                                        <b class="categories">Vegetables</b>
-                                        <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="slide-down-box">
-                                            <p class="message">All products are carefully selected to ensure food safety.</p>
-                                            <div class="buttons">
-                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
+                            {% endfor %}
+                            
                         </ul>
                     </div>
                 </div>
@@ -1673,18 +748,19 @@
                             <h3 class="title">Top Rated Products</h3>
                         </div>
                         <ul class="products-list vertical-layout products-list__vertical-layout">
+                            {% for top_rated_product in top_rated_products|slice:":3" %}
                             <li class="product-item">
                                 <div class="contain-product contain-product__right-info-layout2">
                                     <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/home-04/pr-100-01.jpg' %}" alt="Vegetables" width="100" height="100" class="product-thumnail">
+                                        <a href="{% url "product-detail" top_rated_product.slug  %}" class="link-to-product">
+                                            <img src="{{top_rated_product.thumbnail}}" alt="Vegetables" style="width: 100px!important;height: 100px!important;" width="100" height="100" class="product-thumnail">
                                         </a>
                                     </div>
                                     <div class="info">
-                                        <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
+                                        <h4 class="product-title"><a href="#" class="pr-name">{{top_rated_product.title|truncatechars:20}}</a></h4>
                                         <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
+                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>{{top_rated_product.price}}</span></ins>
+                                            <del><span class="price-amount"><span class="currencySymbol">£</span>{{top_rated_product.old_price}}</span></del>
                                         </div>
                                         <div class="rating">
                                             <p class="star-rating"><span class="width-80percent"></span></p>
@@ -1693,46 +769,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li class="product-item">
-                                <div class="contain-product contain-product__right-info-layout2">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/home-04/pr-100-02.jpg' %}" alt="Vegetables" width="100" height="100" class="product-thumnail">
-                                        </a>
-                                    </div>
-                                    <div class="info">
-                                        <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="rating">
-                                            <p class="star-rating"><span class="width-80percent"></span></p>
-                                            <span class="review-count">(05 Reviews)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product contain-product__right-info-layout2">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/home-04/pr-100-03.jpg' %}" alt="Vegetables" width="100" height="100" class="product-thumnail">
-                                        </a>
-                                    </div>
-                                    <div class="info">
-                                        <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="rating">
-                                            <p class="star-rating"><span class="width-80percent"></span></p>
-                                            <span class="review-count">(05 Reviews)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
+                            {% endfor %}
                         </ul>
                     </div>
                 </div>
@@ -1742,18 +779,19 @@
                             <h3 class="title">Featured Products</h3>
                         </div>
                         <ul class="products-list vertical-layout products-list__vertical-layout">
+                            {% for featured_product in featured_products|slice:":3" %}
                             <li class="product-item">
                                 <div class="contain-product contain-product__right-info-layout2">
                                     <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/home-04/pr-100-04.jpg' %}" alt="Vegetables" width="100" height="100" class="product-thumnail">
+                                        <a href="{% url "product-detail" featured_product.slug  %}" class="link-to-product">
+                                            <img src="{{featured_product.thumbnail}}" alt="Vegetables" style="width: 100px!important;height: 100px!important;" width="100" height="100" class="product-thumnail">
                                         </a>
                                     </div>
                                     <div class="info">
-                                        <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
+                                        <h4 class="product-title"><a href="{% url "product-detail" featured_product.slug  %}" class="pr-name">{{featured_product.title|truncatechars:20}}</a></h4>
                                         <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
+                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>{{featured_product.price}}</span></ins>
+                                            <del><span class="price-amount"><span class="currencySymbol">£</span>{{featured_product.old_price}}</span></del>
                                         </div>
                                         <div class="rating">
                                             <p class="star-rating"><span class="width-80percent"></span></p>
@@ -1762,46 +800,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li class="product-item">
-                                <div class="contain-product contain-product__right-info-layout2">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/home-04/pr-100-05.jpg' %}" alt="Vegetables" width="100" height="100" class="product-thumnail">
-                                        </a>
-                                    </div>
-                                    <div class="info">
-                                        <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="rating">
-                                            <p class="star-rating"><span class="width-80percent"></span></p>
-                                            <span class="review-count">(05 Reviews)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product contain-product__right-info-layout2">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/home-04/pr-100-06.jpg' %}" alt="Vegetables" width="100" height="100" class="product-thumnail">
-                                        </a>
-                                    </div>
-                                    <div class="info">
-                                        <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="rating">
-                                            <p class="star-rating"><span class="width-80percent"></span></p>
-                                            <span class="review-count">(05 Reviews)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
+                            {% endfor %}
                         </ul>
                     </div>
                 </div>
@@ -1811,18 +810,19 @@
                             <h3 class="title">Bestseller Products</h3>
                         </div>
                         <ul class="products-list vertical-layout products-list__vertical-layout">
+                            {% for bestseller_product in bestseller_products|slice:":3" %}
                             <li class="product-item">
                                 <div class="contain-product contain-product__right-info-layout2">
                                     <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/home-04/pr-100-07.jpg' %}" alt="Vegetables" width="100" height="100" class="product-thumnail">
+                                        <a href="{% url "product-detail" bestseller_product.slug  %}" class="link-to-product">
+                                            <img src="{{bestseller_product.thumbnail}}" alt="Vegetables" style="width: 100px!important;height: 100px!important;" width="100" height="100" class="product-thumnail">
                                         </a>
                                     </div>
                                     <div class="info">
-                                        <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
+                                        <h4 class="product-title"><a href="{% url "product-detail" bestseller_product.slug  %}" class="pr-name">{{bestseller_product.title|truncatechars:20}}</a></h4>
                                         <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
+                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.price}}</span></ins>
+                                            <del><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.old_price}}</span></del>
                                         </div>
                                         <div class="rating">
                                             <p class="star-rating"><span class="width-80percent"></span></p>
@@ -1831,46 +831,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li class="product-item">
-                                <div class="contain-product contain-product__right-info-layout2">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/home-04/pr-100-08.jpg' %}" alt="Vegetables" width="100" height="100" class="product-thumnail">
-                                        </a>
-                                    </div>
-                                    <div class="info">
-                                        <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="rating">
-                                            <p class="star-rating"><span class="width-80percent"></span></p>
-                                            <span class="review-count">(05 Reviews)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="product-item">
-                                <div class="contain-product contain-product__right-info-layout2">
-                                    <div class="product-thumb">
-                                        <a href="#" class="link-to-product">
-                                            <img src="{% static 'assets/images/home-04/pr-100-09.jpg' %}" alt="Vegetables" width="100" height="100" class="product-thumnail">
-                                        </a>
-                                    </div>
-                                    <div class="info">
-                                        <h4 class="product-title"><a href="#" class="pr-name">Pumpkins Fairytale</a></h4>
-                                        <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                        </div>
-                                        <div class="rating">
-                                            <p class="star-rating"><span class="width-80percent"></span></p>
-                                            <span class="review-count">(05 Reviews)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
+                            {% endfor %}
                         </ul>
                     </div>
                 </div>

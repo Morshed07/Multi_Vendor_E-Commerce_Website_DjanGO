@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-5cip=&9fs)$mm%u#k3l5ad@9^+r_ht+9)-kh0zthhfapdm2ao=
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -72,6 +72,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'apps.core.context_processors.custom_context',
             ],
         },
     },

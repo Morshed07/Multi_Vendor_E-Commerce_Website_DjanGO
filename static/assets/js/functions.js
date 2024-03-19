@@ -25,13 +25,34 @@
     }
 
     /*Register Quickview Box*/
-    if($('#biolife-quickview-block').length){
-        $document.on('click','.btn_call_quickview', function (e){
+    
+    
+    // Listen for click events on elements with the class '.btn_call_quickview'
+    // $(document).on('click', '.btn_call_quickview', function(e) {
+    //     e.preventDefault();
+
+    //     // Trigger the 'open-overlay' event with the parameter 'open-quickview-block'
+    //     $('body').trigger('open-overlay', ['open-quickview-block']);
+        
+    // });
+    $(document).ready(function() {
+        // Use event delegation to handle click events for dynamically generated elements
+        $(document).on('click', '.btn_call_quickview', function(e) {
             e.preventDefault();
-            $('body').trigger( 'open-overlay',['open-quickview-block']);
-            $('#biolife-quickview-block-popup').modal('show');
-        })
-    }
+
+            // Extract the forloop counter value from the class attribute
+            var counter = $(this).data('counter');
+            // Construct the ID of the corresponding quickview block
+            var quickviewBlockId = '#biolife-quickview-block-' + counter;
+            // Trigger the 'open-overlay' event
+            $('body').trigger('open-overlay', ['open-quickview-block']);
+            // Show the corresponding quickview block
+            $(quickviewBlockId).modal('show');
+        });
+    });
+    
+    
+    
 
     /*Register Select Element*/
     if( $biolife_select.length ){
