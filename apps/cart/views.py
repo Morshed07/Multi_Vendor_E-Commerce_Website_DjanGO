@@ -36,9 +36,28 @@ class UpdateCartItemView(View):
             
             cart= Cart(request)
             cart.update(int(product_id),int(quantity))
-            
+            return JsonResponse({'message': 'Item deleted Successfully !'}, safe=False)
             subtotal = quantity * product.price
             
             return JsonResponse({'subtotal': subtotal})
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
+        
+
+
+
+@method_decorator(csrf_exempt, name='dispatch')
+class DeleteCart(View):
+    def post(self, request, *args, **kwargs):
+        try:
+            clear_cart = request.POST.get('clear_cart', None)
+            if clear_cart == "True":
+                cart = Cart(request)
+                cart.clear()
+                return JsonResponse({ 'message': 'Cart cleared successfully'})
+            else:
+                return JsonResponse({ 'message': 'Invalid request.'}, status=400)
+        except Cart.DoesNotExist:
+            return JsonResponse({ 'message': 'Cart does not exist.'}, status=404)
+        except Exception as e:
+            return JsonResponse({ 'message': str(e)}, status=500)

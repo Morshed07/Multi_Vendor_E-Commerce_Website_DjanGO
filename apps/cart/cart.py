@@ -29,6 +29,14 @@ class Cart(object):
     # def add_coupon(self,coupon_id):
     #     self.session[self.coupon_id] = coupon_id
     #     self.save()
+    def clear(self):
+        try:
+            del self.session[self.cart_id]
+            # del self.session[self.coupon_id]
+            
+        except:
+            pass
+        self.save()
 
 
 
@@ -56,14 +64,14 @@ class Cart(object):
     def __len__(self):
         return len(list(self.cart.keys()))
     
-    def clear(self):
-        try:
-            del self.session[self.cart_id]
-            # del self.session[self.coupon_id]
+    # def clear(self):
+    #     try:
+    #         del self.session[self.cart_id]
+    #         # del self.session[self.coupon_id]
             
-        except:
-            pass
-        self.save()
+    #     except:
+    #         pass
+    #     self.save()
 
     def restore_after_logout(self, cart={}):
         self.cart = self.session[self.cart_id] = cart
@@ -72,8 +80,8 @@ class Cart(object):
     def total(self):
         amount = sum(product['subtotal'] for product in self.cart.values())
 
-        if self.coupon:
-            coupon = Coupon.objects.get(id=self.coupon)
-            amount -= amount * (coupon.discount / 100)
+        # if self.coupon:
+        #     coupon = Coupon.objects.get(id=self.coupon)
+        #     amount -= amount * (coupon.discount / 100)
 
         return amount

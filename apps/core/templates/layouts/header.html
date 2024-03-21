@@ -309,13 +309,13 @@
                         </div>
                         <div class="minicart-block" id="cart-container" >
                             <div class="minicart-contain">
-                                <a href="" class="link-to">
+                                <a href="{% url "cart_view" %}" class="link-to">
                                     <span class="icon-qty-combine">
                                         <i class="icon-cart-mini biolife-icon"></i>
                                         <span class="qty" id="cart-length" >{{cart|length}}</span>
                                     </span>
                                     <span class="title">My Cart -</span>
-                                    <span class="sub-total">$0.00</span>
+                                    <span class="sub-total">${{cart.total}}</span>
                                 </a>
                                 <div class="cart-content">
                                     <div class="cart-inner">

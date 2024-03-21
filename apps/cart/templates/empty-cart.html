@@ -1,0 +1,13 @@
+
+
+{% load static %}
+<div class="container" style="display: flex; flex-direction: row; justify-content: center;">
+    <div class="row justify-content-center align-items-center my-5 py-5"style="height: 40vh;">
+        <h1 style="margin-left: 80px;"> <strong>Your Cart Is Empty !</strong></h1>
+        <div style = 'align-items:center; justify-content:center;'>
+            <img  src="{% static 'assets/images/home-04/empty-cart.png' %}" style = 'width:440px;max-width: none;' alt="no-result">
+    
+            <h2 class="mx-5 my-3" style="line-height: 30px;font-size:17px;align-items:center;justify-content:center;margin: 0 65px;font-weight: 700;">Your Cart Doesn't Want Be Alone !!!<br>Wanna Purchase Something ? >>> <a href="{% url "home" %}"> <strong>Home</strong><h2/>
+        </div>
+    </div>
+</div>

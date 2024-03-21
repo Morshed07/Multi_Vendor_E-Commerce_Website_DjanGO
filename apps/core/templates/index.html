@@ -462,6 +462,9 @@
                                         <div class="product-thumb">
                                             <a href="{% url "product-detail" featured_product.slug  %}" class="link-to-product">
                                                 <img src="{{featured_product.thumbnail}}" alt="Vegetables" width="270" height="270" class="product-thumnail">
+                                                <div class="labels">
+                                                    <span class="sale-label">{{featured_product.designation}}</span>
+                                                </div>
                                             </a>
                                             <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
                                         </div>
@@ -495,6 +498,9 @@
                                         <div class="product-thumb">
                                             <a href="{% url "product-detail" top_rated_product.slug  %}" class="link-to-product">
                                                 <img src="{{top_rated_product.thumbnail}}" alt="Vegetables" width="270" height="270" class="product-thumnail">
+                                                <div class="labels">
+                                                    <span class="sale-label">{{top_rated_product.designation}}</span>
+                                                </div>
                                             </a>
                                             <a class="lookup btn_call_quickview-{{top_rated_product.id}}" href="#"><i class="biolife-icon icon-search"></i></a>
                                         </div>
@@ -527,6 +533,9 @@
                                         <div class="product-thumb">
                                             <a href="{% url "product-detail" on_sale_product.slug  %}" class="link-to-product">
                                                 <img src="{{on_sale_product.thumbnail}}" alt="Vegetables" width="270" height="270" class="product-thumnail">
+                                                <div class="labels">
+                                                    <span class="sale-label">{{on_sale_product.designation}}</span>
+                                                </div>
                                             </a>
                                             <a class="lookup btn_call_quickview" data-counter="{{ forloop.counter }}" data-bs-toggle="modal" data-bs-target="#biolife-quickview-block-{{ forloop.counter }}" href="#"><i class="biolife-icon icon-search"></i></a>
                                             
@@ -648,7 +657,7 @@
                                         <a href="{% url "product-detail" bestseller_product.slug  %}" class="link-to-product">
                                             <img src="{{bestseller_product.thumbnail}}" style="width: 230px;height: 240px;" alt="Vegetables" width="270" height="270" class="product-thumnail">
                                             <div class="labels">
-                                                <span class="sale-label">Hot</span>
+                                                <span class="sale-label">{{bestseller_product.designation}}</span>
                                             </div>
                                         </a>
                                         <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>

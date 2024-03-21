@@ -138,30 +138,30 @@
     }
 
     /*Events On Document*/
-    $document.on('click','.minicart-item .action .edit',function (e){
-        e.preventDefault();
-        let $this       = $(this),
-            cart_item   = $this.closest('.minicart-item'),
-            input_field = cart_item.find('.input-qty'),
-            curent_val  = input_field.val();
-        if( !cart_item.hasClass('editing')){
-            cart_item.addClass('editing');
-            input_field.removeAttr('disabled').val('');
-            input_field.val(curent_val).focus();
-        }else{
-            cart_item.removeClass('editing');
-            input_field.attr('disabled', 'disabled');
-        }
-    });
+    // $document.on('click','.minicart-item .action .edit',function (e){
+    //     e.preventDefault();
+    //     let $this       = $(this),
+    //         cart_item   = $this.closest('.minicart-item'),
+    //         input_field = cart_item.find('.input-qty'),
+    //         curent_val  = input_field.val();
+    //     if( !cart_item.hasClass('editing')){
+    //         cart_item.addClass('editing');
+    //         input_field.removeAttr('disabled').val('');
+    //         input_field.val(curent_val).focus();
+    //     }else{
+    //         cart_item.removeClass('editing');
+    //         input_field.attr('disabled', 'disabled');
+    //     }
+    // });
 
-    $document.on('click','.minicart-item .action .remove',function (e){
-        e.preventDefault();
-        let _this           = $(this),
-            minicart_item   = _this.closest('li'),
-            block_minicart  = _this.closest('.cart-inner');
-        minicart_item.remove();
-        $('body').trigger( 'update-minicart',[ block_minicart ]);
-    });
+    // $document.on('click','.minicart-item .action .remove',function (e){
+    //     e.preventDefault();
+    //     let _this           = $(this),
+    //         minicart_item   = _this.closest('li'),
+    //         block_minicart  = _this.closest('.cart-inner');
+    //     minicart_item.remove();
+    //     $('body').trigger( 'update-minicart',[ block_minicart ]);
+    // });
 
     $document.on('click','#overlay',function (e){
         e.preventDefault();
@@ -242,11 +242,11 @@
     // });
 
     /*Events On Body Target*/
-    $body.on('update-minicart', function ( el, block_minicart) {
-        if( block_minicart.find('ul.products li').length === 0 ){
-            block_minicart.html('<p class="minicart-empty">No product in your cart</p>');
-        }
-    });
+    // $body.on('update-minicart', function ( el, block_minicart) {
+    //     if( block_minicart.find('ul.products li').length === 0 ){
+    //         block_minicart.html('<p class="minicart-empty">No product in your cart</p>');
+    //     }
+    // });
 
     $body.on('open-overlay', function ( e, classes) {
         let addition_classes = 'open-overlay';

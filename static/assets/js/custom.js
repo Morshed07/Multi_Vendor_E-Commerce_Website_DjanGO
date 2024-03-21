@@ -50,20 +50,15 @@ $(document).ready(function() {
     });
 });
 
-
 $(document).ready(function() {
-    $('.qty-btn').click(function(e) {
+    $(document).on('click', '.qty-btn', function(e) {
         e.preventDefault();
+        e.stopPropagation();
 
         var productId = $(this).closest('.qty-input').find('.product_id').val();
         var quantity = parseInt($(this).closest('.qty-input').find('.prod_qty').val());
 
-        // Increment or decrement the quantity based on the button clicked
-        if ($(this).hasClass('btn-up')) {
-            quantity += 1;
-        } else {
-            quantity -= 1;
-        }
+        
 
         // Ensure quantity is within bounds
         quantity = Math.max(quantity, 1); // Minimum quantity of 1
@@ -81,13 +76,8 @@ $(document).ready(function() {
                 'csrfmiddlewaretoken': token
             },
             success: function(response) {
-                // Extract the updated subtotal from the response
-                var subtotal = response.subtotal;
-    
-                // Update the subtotal element in the HTML
-                var subtotalId = '#prod_subtotal_' + productId; // Construct the id dynamically
-                $(subtotalId).text('$ ' + subtotal);
-    
+                // Update the cart item display and recalcul
+                $('.cart-data').load(location.href + ' .cart-data');
             },
             error: function(xhr, status, error) {
                 alert('Error updating quantity: ' + error);
@@ -95,3 +85,74 @@ $(document).ready(function() {
         });
     });
 });
+
+
+// AJAX function to delete product to cart
+$(document).ready(function() {
+    $(document).on('click', '.remove', function(e) {
+        e.preventDefault();
+        var productId = $(this).data('product-id'); // Fetch the product ID
+        var quantity = -parseInt($(this).closest('.action').find('.prod_qty').val());
+        console.log(quantity);
+        var csrfToken = $('input[name="csrfmiddlewaretoken"]').val();  // Fetch CSRF token from the page
+        
+        $.ajax({
+            url: '/update-cart-item/',
+            type: 'POST',
+            data: {
+                'product_id': productId,
+                'quantity': quantity,
+                'csrfmiddlewaretoken': csrfToken
+            },
+            success: function(response) {
+                var message = response.message; // Extract the message from the JSON response
+        
+                // Check if message is defined before using it
+                if (message) {
+                    // Display the message in an Alertify alert
+                    alertify.success(message);
+                } else {
+                    alertify.alert('Error', 'Message not found in JSON response');
+                }
+                $('.shop-cart').load(location.href + ' .shop-cart');
+                $('#cart-container').load(location.href + ' #cart-container');
+            },
+            error: function(xhr, status, error) {
+                alert('Error: ' + error);
+            }
+        });
+    });
+});
+
+
+
+//clear whole cart
+$(document).ready(function() {
+    $(document).on('click', '#clear-cart', function() {
+        $.ajax({
+            type: 'POST',
+            url: '/delete-cart/',
+            data: {
+                clear_cart: 'True'
+            },
+            success: function(response) {
+                var message = response.message; // Extract the message from the JSON response
+
+                // Check if message is defined before using it
+                if (message) {
+                    // Display the message in an Alertify alert
+                    alertify.success(message);
+                } else {
+                    alertify.alert('Error', 'Message not found in JSON response');
+                }
+                $('.shop-cart').load(location.href + ' .shop-cart');
+                $('#cart-container').load(location.href + ' #cart-container');
+
+            },
+            error: function(xhr, status, error) {
+                alert('Error: ' + error);
+            }
+        });
+    });
+});
+

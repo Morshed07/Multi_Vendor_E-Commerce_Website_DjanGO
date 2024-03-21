@@ -21,9 +21,12 @@
 
     <!-- Main content -->
     <div id="main-content" class="main-content">
+        <div class="shop-cart" style="margin-bottom: 20%">
         <div class="container">
 
-            <!--Top banner-->
+            
+            {% if not user.is_authenticated %}
+                <!--Top banner-->
             <div class="top-banner background-top-banner-for-shopping min-height-346px">
                 <h3 class="title">Save $50!*</h3>
                 <p class="subtitle">Save $50 when you open an account online & spen $50 on your first online purchase to day</p>
@@ -52,13 +55,14 @@
                     <a href="#" class="btn">Learn more</a>
                 </p>
             </div>
-
+            {% endif %}
+            {% if cart %}
             <!--Cart Table-->
-            <div class="shopping-cart-container">
+            <div class="shopping-cart-container cart-data">
                 <div class="row">
                     <div class="col-lg-9 col-md-12 col-sm-12 col-xs-12"  >
                         <h3 class="box-title">Your cart items</h3>
-                        <form class="shopping-cart-form" action="#" method="post">
+                        <form class="shopping-cart-form">
                             <table class="shop_table cart-form" id="cart-item">
                                 <thead>
                                 <tr>
@@ -73,12 +77,14 @@
                                 {% with product=item.product %}
                                 <tr class="cart_item">
                                     <td class="product-thumbnail" data-title="Product Name">
+                                        
                                         <a class="prd-thumb" href="#">
                                             <figure><img style="width: 113px;height: 113px;" width="113" height="113" src="{{product.thumbnail}}" alt="shipping cart"></figure>
                                         </a>
                                         <a class="prd-name" href="{% url "product-detail" product.slug %}">{{product.title}}</a>
                                         <div class="action">
-                                            <a href="#" class="remove"><i class="fa fa-trash-o" aria-hidden="true"></i></a>
+                                            <input type="hidden" name="qty12554" class="prod_qty" value="{{item.quantity}}" data-max_value="20" data-min_value="1" data-step="1" disabled>
+                                            <a href="#" data-product-id="{{product.id}}" class="remove"><i class="fa fa-trash-o" aria-hidden="true"></i></a>
                                         </div>
                                     </td>
                                     <td class="product-price" data-title="Price">
@@ -115,7 +121,7 @@
                                     <td class="wrap-btn-control" colspan="4">
                                         <a class="btn back-to-shop">Back to Shop</a>
                                         <button class="btn btn-update" type="submit" disabled>update</button>
-                                        <button class="btn btn-clear" type="reset">clear all</button>
+                                        <button class="btn btn-clear" id="clear-cart" type="button">Clear All</button>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -125,8 +131,8 @@
                     <div class="col-lg-3 col-md-12 col-sm-12 col-xs-12">
                         <div class="shpcart-subtotal-block">
                             <div class="subtotal-line">
-                                <b class="stt-name">Subtotal <span class="sub">(2ittems)</span></b>
-                                <span class="stt-price">£170.00</span>
+                                <b class="stt-name">Subtotal</b>
+                                <span class="stt-price">£{{cart.total}}</span>
                             </div>
                             <div class="subtotal-line">
                                 <b class="stt-name">Shipping</b>
@@ -161,193 +167,10 @@
                     </div>
                 </div>
             </div>
-
-            <!--Related Product-->
-            <div class="product-related-box single-layout">
-                <div class="biolife-title-box lg-margin-bottom-26px-im">
-                    <span class="biolife-icon icon-organic"></span>
-                    <span class="subtitle">All the best item for You</span>
-                    <h3 class="main-title">Related Products</h3>
-                </div>
-                <ul class="products-list biolife-carousel nav-center-02 nav-none-on-mobile" data-slick='{"rows":1,"arrows":true,"dots":false,"infinite":false,"speed":400,"slidesMargin":0,"slidesToShow":5, "responsive":[{"breakpoint":1200, "settings":{ "slidesToShow": 4}},{"breakpoint":992, "settings":{ "slidesToShow": 3, "slidesMargin":20}},{"breakpoint":768, "settings":{ "slidesToShow": 2, "slidesMargin":10}}]}'>
-                    <li class="product-item">
-                        <div class="contain-product layout-default">
-                            <div class="product-thumb">
-                                <a href="#" class="link-to-product">
-                                    <img src="{% static 'assets/images/products/p-13.jpg' %}" alt="dd" width="270" height="270" class="product-thumnail">
-                                </a>
-                            </div>
-                            <div class="info">
-                                <b class="categories">Fresh Fruit</b>
-                                <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                <div class="price ">
-                                    <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                    <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                </div>
-                                <div class="slide-down-box">
-                                    <p class="message">All products are carefully selected to ensure food safety.</p>
-                                    <div class="buttons">
-                                        <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                        <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                        <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="product-item">
-                        <div class="contain-product layout-default">
-                            <div class="product-thumb">
-                                <a href="#" class="link-to-product">
-                                    <img src="{% static 'assets/images/products/p-14.jpg' %}" alt="dd" width="270" height="270" class="product-thumnail">
-                                </a>
-                            </div>
-                            <div class="info">
-                                <b class="categories">Fresh Fruit</b>
-                                <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                <div class="price">
-                                    <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                    <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                </div>
-                                <div class="slide-down-box">
-                                    <p class="message">All products are carefully selected to ensure food safety.</p>
-                                    <div class="buttons">
-                                        <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                        <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                        <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="product-item">
-                        <div class="contain-product layout-default">
-                            <div class="product-thumb">
-                                <a href="#" class="link-to-product">
-                                    <img src="{% static 'assets/images/products/p-15.jpg' %}" alt="dd" width="270" height="270" class="product-thumnail">
-                                </a>
-                            </div>
-                            <div class="info">
-                                <b class="categories">Fresh Fruit</b>
-                                <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                <div class="price">
-                                    <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                    <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                </div>
-                                <div class="slide-down-box">
-                                    <p class="message">All products are carefully selected to ensure food safety.</p>
-                                    <div class="buttons">
-                                        <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                        <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                        <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="product-item">
-                        <div class="contain-product layout-default">
-                            <div class="product-thumb">
-                                <a href="#" class="link-to-product">
-                                    <img src="{% static 'assets/images/products/p-10.jpg' %}" alt="dd" width="270" height="270" class="product-thumnail">
-                                </a>
-                            </div>
-                            <div class="info">
-                                <b class="categories">Fresh Fruit</b>
-                                <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                <div class="price">
-                                    <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                    <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                </div>
-                                <div class="slide-down-box">
-                                    <p class="message">All products are carefully selected to ensure food safety.</p>
-                                    <div class="buttons">
-                                        <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                        <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                        <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="product-item">
-                        <div class="contain-product layout-default">
-                            <div class="product-thumb">
-                                <a href="#" class="link-to-product">
-                                    <img src="{% static 'assets/images/products/p-08.jpg' %}" alt="dd" width="270" height="270" class="product-thumnail">
-                                </a>
-                            </div>
-                            <div class="info">
-                                <b class="categories">Fresh Fruit</b>
-                                <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                <div class="price">
-                                    <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                    <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                </div>
-                                <div class="slide-down-box">
-                                    <p class="message">All products are carefully selected to ensure food safety.</p>
-                                    <div class="buttons">
-                                        <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                        <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                        <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="product-item">
-                        <div class="contain-product layout-default">
-                            <div class="product-thumb">
-                                <a href="#" class="link-to-product">
-                                    <img src="{% static 'assets/images/products/p-21.jpg' %}" alt="dd" width="270" height="270" class="product-thumnail">
-                                </a>
-                            </div>
-                            <div class="info">
-                                <b class="categories">Fresh Fruit</b>
-                                <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                <div class="price">
-                                    <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                    <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                </div>
-                                <div class="slide-down-box">
-                                    <p class="message">All products are carefully selected to ensure food safety.</p>
-                                    <div class="buttons">
-                                        <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                        <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                        <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="product-item">
-                        <div class="contain-product layout-default">
-                            <div class="product-thumb">
-                                <a href="#" class="link-to-product">
-                                    <img src="{% static 'assets/images/products/p-18.jpg' %}" alt="dd" width="270" height="270" class="product-thumnail">
-                                </a>
-                            </div>
-                            <div class="info">
-                                <b class="categories">Fresh Fruit</b>
-                                <h4 class="product-title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
-                                <div class="price">
-                                    <ins><span class="price-amount"><span class="currencySymbol">£</span>85.00</span></ins>
-                                    <del><span class="price-amount"><span class="currencySymbol">£</span>95.00</span></del>
-                                </div>
-                                <div class="slide-down-box">
-                                    <p class="message">All products are carefully selected to ensure food safety.</p>
-                                    <div class="buttons">
-                                        <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                        <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
-                                        <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-
+            {% else %}
+                {% include "empty-cart.html" %}
+            {% endif %}
+            
         </div>
     </div>
 </div>
