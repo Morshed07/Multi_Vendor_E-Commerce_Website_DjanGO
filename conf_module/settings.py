@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'apps.core',
     'apps.category',
     'apps.product',
+    'apps.cart',
 ]
 
 MIDDLEWARE = [
@@ -73,6 +74,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'apps.core.context_processors.custom_context',
+                'apps.cart.context_processors.cart',
             ],
         },
     },
@@ -141,6 +143,11 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+####cart session#####
+SESSION_COOKIE_AGE = 86400
+CART_ID ='cart'
+
+
 
 #<--------jazzmin settings-------->
 JAZZMIN_UI_TWEAKS = {
@@ -153,12 +160,8 @@ CKEDITOR_UPLOAD_PATH = "uploads/"
 
 CKEDITOR_CONFIGS = {
     'default': {
-        'toolbar': 'Custom',
-        'toolbar_Custom': [
-            ['Bold', 'Italic', 'Underline'],
-            ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'],
-            ['Link', 'Unlink'],
-            ['RemoveFormat', 'Source']
-        ]
-    }
+        'toolbar': 'full',
+        'height': 600,
+        'width': 600,
+    },
 }

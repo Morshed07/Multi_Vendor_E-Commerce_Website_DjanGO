@@ -2149,15 +2149,16 @@ body.open-mobile-search .header-area.layout-02{
     float: left;
     clear: left;
     min-width: 54px;
-    border-radius: 3px;
     text-align: center;
     font-size: 14px;
     color: #ffffff;
     margin-bottom: 5px;
-    background-color: #fa3535;
-    line-height: 22px;
-    padding: 0 5px;
+    background-color: #9a38e7;
+    line-height: 30px;
     font-weight: 700;
+    border-bottom-right-radius: 10px;
+    border-top-left-radius: 10px;
+    padding: 0 20px;
 }
 .contain-product .product-thumb .labels .new-label{
     background-color: #32de04;

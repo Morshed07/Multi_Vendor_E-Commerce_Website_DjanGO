@@ -472,11 +472,12 @@
                                                 <ins><span class="price-amount"><span class="currencySymbol">£</span>{{featured_product.price}}</span></ins>
                                                 <del><span class="price-amount"><span class="currencySymbol">£</span>{{featured_product.old_price}}</span></del>
                                             </div>
+                                            
                                             <div class="slide-down-box">
                                                 <p class="message">All products are carefully selected to ensure the quality.</p>
                                                 <div class="buttons">
                                                     <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
+                                                    <a href="#" class="btn add-to-cart-btn" data-product-id="{{ featured_product.id }}"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
                                                     <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
                                                 </div>
                                             </div>
@@ -508,7 +509,7 @@
                                                 <p class="message">All products are carefully selected to ensure the quality.</p>
                                                 <div class="buttons">
                                                     <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
+                                                    <a href="#" class="btn add-to-cart-btn" data-product-id="{{ top_rated_product.id }}"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
                                                     <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
                                                 </div>
                                             </div>
@@ -541,7 +542,7 @@
                                                 <p class="message">All products are carefully selected to ensure the quality.</p>
                                                 <div class="buttons">
                                                     <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
+                                                    <a href="#" class="btn add-to-cart-btn"data-product-id="{{ on_sale_product.id }}" ><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
                                                     <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
                                                 </div>
                                             </div>
@@ -646,6 +647,9 @@
                                     <div class="product-thumb">
                                         <a href="{% url "product-detail" bestseller_product.slug  %}" class="link-to-product">
                                             <img src="{{bestseller_product.thumbnail}}" style="width: 230px;height: 240px;" alt="Vegetables" width="270" height="270" class="product-thumnail">
+                                            <div class="labels">
+                                                <span class="sale-label">Hot</span>
+                                            </div>
                                         </a>
                                         <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
                                     </div>
@@ -660,7 +664,7 @@
                                             <p class="message">All products are carefully selected to ensure the quality.</p>
                                             <div class="buttons">
                                                 <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
+                                                <a href="#" class="btn add-to-cart-btn" data-product-id="{{ bestseller_product.id }}" ><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
                                                 <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
                                             </div>
                                         </div>

@@ -90,7 +90,8 @@
                         <div class="shipping-info">
                             <p style="text-transform: capitalize; font-size: 16px; " class="shipping-day">Tags : {% for tag in product.tags.all %} <a style="text-transform: lowercase;" href="">#{{tag.name}}</a> {% endfor %}</p>
                         </div>
-                        <div style="margin-top: 20px;border: 2px solid;width:20%;"><p style="position: relative">In Stock</p></div>
+                        <div style="margin-top: 20px;
+                        width: 20%;display: flex;background-color: #2b2b2b;justify-content: center;align-items: center;border-bottom-right-radius: 10px;border-top-left-radius: 10px;"><h5 style="position: relative;display: flex;font-size: 1.3rem;color: #ffffff;font-weight: blod;font-weight: 700;">In Stock</h5></div>
                         
                     </div>
                     <div class="action-form">
@@ -107,7 +108,7 @@
                             <p class="price">£199.99</p>
                         </div>
                         <div class="buttons">
-                            <a href="#" class="btn add-to-cart-btn">add to cart</a>
+                            <a href="#" class="btn add-to-cart-btn" data-product-id="{{ product.id }}">add to cart</a>
                             <p class="pull-row">
                                 <a href="#" class="btn wishlist-btn">wishlist</a>
                                 <a href="#" class="btn compare-btn">compare</a>

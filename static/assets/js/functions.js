@@ -219,27 +219,27 @@
         father.toggleClass('selected');
     });
 
-    $document.on('click','.qty-input .qty-btn', function (e){
-        e.preventDefault();
-        let btn     = $(this),
-            input   = btn.siblings("input[name^='qty']");
-        if(input.length){
-            let current_val = parseInt(input.val(),10),
-                max_val     = parseInt(input.data('max_value'),10),
-                step        = parseInt(input.data('step'),10);
-            if( btn.hasClass('btn-up')){
-                current_val += step;
-                if ( current_val <= max_val ){
-                    input.val(current_val);
-                }
-            }else{
-                current_val -= step;
-                if ( current_val > 0 ){
-                    input.val(current_val);
-                }
-            }
-        }
-    });
+    // $document.on('click','.qty-input .qty-btn', function (e){
+    //     e.preventDefault();
+    //     let btn     = $(this),
+    //         input   = btn.siblings("input[name^='qty']");
+    //     if(input.length){
+    //         let current_val = parseInt(input.val(),10),
+    //             max_val     = parseInt(input.data('max_value'),10),
+    //             step        = parseInt(input.data('step'),10);
+    //         if( btn.hasClass('btn-up')){
+    //             current_val += step;
+    //             if ( current_val <= max_val ){
+    //                 input.val(current_val);
+    //             }
+    //         }else{
+    //             current_val -= step;
+    //             if ( current_val > 0 ){
+    //                 input.val(current_val);
+    //             }
+    //         }
+    //     }
+    // });
 
     /*Events On Body Target*/
     $body.on('update-minicart', function ( el, block_minicart) {
