@@ -1,0 +1,37 @@
+/* Styling for the payment method dropdown *//* Styling for the payment method dropdown container */
+.payment-method-container {
+    position: relative; /* Positioning context for the dropdown icon */
+}
+    
+    /* Styling for the payment method dropdown */
+.payment-method {
+    width: 190px; /* Adjust width to accommodate the icon */
+    padding: 0 8px; /* Add padding for better appearance */
+    font-size: 16px; /* Adjust font size */
+    border: 1px solid #ccc; /* Add a border */
+    border-radius: 4px; /* Add border radius for rounded corners */
+    background-color:#0398a5; /* Set background color */
+    color: #333; /* Set text color */
+}
+
+/* Styling for the dropdown icon */
+.dropdown-icon {
+    position: absolute; /* Position the icon absolutely */
+    top: 50%; /* Align the icon vertically */
+    right: 8px; /* Adjust right distance from the container */
+transform: translateY(-50%); /* Center the icon vertically */
+}
+
+/* Style for the dropdown options */
+.payment-method option {
+    font-size: 16px; /* Adjust font size */
+}
+
+.btn-success{
+    width: 100%;
+    padding: 10px;
+}
+
+.place-order{
+    width:200px
+}

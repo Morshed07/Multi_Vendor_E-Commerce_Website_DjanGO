@@ -3,8 +3,12 @@
 
 {% block content %}
  <!--Hero Section-->
- <div class="hero-section hero-background">
-    <h1 class="page-title">Organic Fruits</h1>
+ <div class="hero-section">
+    <div class="hero-img">
+        <img class="hero-bg" src="{% static 'assets/images/home-04/hero_bg.jpg' %}" alt="bg_hero">
+        <h1 class="page-title">Shopping Cart</h1>
+    </div>
+    
 </div>
 
 <!--Navigation section-->
@@ -143,9 +147,9 @@
                                 <p class="desc">Based on 56789</p>
                             </div>
                             <div class="btn-checkout">
-                                <a href="#" class="btn checkout">Check out</a>
+                                <a href=" {% url "checkout" %} " class="btn checkout">Check out</a>
                             </div>
-                            <div class="biolife-progress-bar">
+                            {% comment %} <div class="biolife-progress-bar">
                                 <table>
                                     <tr>
                                         <td class="first-position">
@@ -161,7 +165,7 @@
                                         </td>
                                     </tr>
                                 </table>
-                            </div>
+                            </div> {% endcomment %}
                             <p class="pickup-info"><b>Free Pickup</b> is available as soon as today More about shipping and pickup</p>
                         </div>
                     </div>

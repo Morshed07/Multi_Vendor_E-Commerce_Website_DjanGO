@@ -110,12 +110,14 @@ $(document).ready(function() {
                 // Check if message is defined before using it
                 if (message) {
                     // Display the message in an Alertify alert
-                    alertify.success(message);
+                    alertify.warning(message);
                 } else {
                     alertify.alert('Error', 'Message not found in JSON response');
                 }
-                $('.shop-cart').load(location.href + ' .shop-cart');
                 $('#cart-container').load(location.href + ' #cart-container');
+                $('.shop-cart').load(location.href + ' .shop-cart');
+                
+                
             },
             error: function(xhr, status, error) {
                 alert('Error: ' + error);
