@@ -158,3 +158,12 @@ $(document).ready(function() {
     });
 });
 
+$(document).ready(function() {
+    // Hide the total line initially
+    $('.total-line').hide();
+
+    // Toggle the visibility of the total line when the link is clicked
+    $('.link-forward').click(function() {
+        $('.total-line').toggle();
+    });
+});

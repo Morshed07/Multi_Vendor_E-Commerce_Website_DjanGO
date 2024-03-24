@@ -35,3 +35,48 @@ transform: translateY(-50%); /* Center the icon vertically */
 .place-order{
     width:200px
 }
+
+.coupon-form-container {
+    display: flex;
+    /* align-items: center;
+    justify-content: center; */
+    margin-top: -20px;
+    padding-left: 14px;
+}
+
+/* Style for the coupon input field */
+.coupon-input {
+    /* border-radius: !important; */
+    border: 1px solid #e6e6e6 !important; 
+    width: 160px;
+    border-bottom-left-radius: 10px !important;
+    border-top-left-radius: 10px !important;
+}
+
+/* Style for the apply button */
+.apply-button {
+    padding: 5px 16px;
+    background-color: #f59000;
+    color: #fff;
+    border: none;
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
+    cursor: pointer;
+    font-size: 14px !important;
+}
+.btn-register{
+    background-color: #e73918;
+    width: 100%;
+    border: none;
+    padding: 12px;
+    border-radius: 30px;
+    /* margin-left: 100px; */
+    color: whitesmoke;
+    margin-left: 100px;
+    margin-right: 100px;
+    
+}
+.input-form{
+    background-color: #fafafa;
+    padding: 20px;
+}
