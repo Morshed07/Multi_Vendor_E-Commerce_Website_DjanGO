@@ -19,7 +19,7 @@ class ProductAdmin(admin.ModelAdmin):
         AdditionalInformationAdmin
     ]
     prepopulated_fields = {"slug": ('title',)}
-    list_display = ['title','price','in_stock','section','featured']
+    list_display = ['title','price','in_stock','featured']
     
 
 class SectionAdmin(admin.ModelAdmin):

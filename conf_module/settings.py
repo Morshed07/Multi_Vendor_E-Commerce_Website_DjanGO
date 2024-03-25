@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'apps.product',
     'apps.cart',
     'apps.order',
+    'apps.authentication',
 ]
 
 MIDDLEWARE = [
@@ -131,7 +132,8 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-#######added manually#######
+# <!---added manually--->
+
 STATICFILES_DIRS = [
     BASE_DIR / "static"
 ]
@@ -144,13 +146,19 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-####cart session#####
+# <!---register user model--->
+
+AUTH_USER_MODEL = 'authentication.User'
+
+
+# <!---cart session--->
+
 SESSION_COOKIE_AGE = 86400
 CART_ID ='cart'
+COUPON_ID = 'coupon'
 
+# <!---jazzmin settings--->
 
-
-#<--------jazzmin settings-------->
 JAZZMIN_UI_TWEAKS = {
     "theme": "superhero",
 }
@@ -166,3 +174,7 @@ CKEDITOR_CONFIGS = {
         'width': 600,
     },
 }
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'apps.authentication.backends.EmailAuthenticationBackend',
+]

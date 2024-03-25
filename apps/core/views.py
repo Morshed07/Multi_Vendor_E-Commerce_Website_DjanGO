@@ -20,9 +20,9 @@ class HomeView(TemplateView):
             {
                 "featured_categories": Sub_Category.objects.filter(is_featured=True),
                 "featured_products" : Product.objects.filter(featured=True),    
-                "top_rated_products" : Product.objects.filter(section__title = 'TOP RATED'),  
-                "on_sale_products" : Product.objects.filter(section__title = 'ON SALE'),  
-                "bestseller_products" : Product.objects.filter(section__title = 'BEST SELLER PRODUCTS'),
+                "top_rated_products" : Product.objects.filter(section__title = 'Top Rated'),  
+                "on_sale_products" : Product.objects.filter(section__title = 'On Sale'),  
+                "bestseller_products" : Product.objects.filter(section__title = 'Best Sellers'),
             }
         )
         return context

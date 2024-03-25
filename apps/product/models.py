@@ -5,11 +5,11 @@ from ckeditor.fields import RichTextField
 from taggit.managers import TaggableManager
 from django.utils.safestring import mark_safe
 # Create your models here.
-DESIGNATION_CHOICES = [
+LABEL_CHOICES = [
         ('Mall', 'Mall'),
-        ('HOT', 'HOT'),
-        ('SALE', 'SALE'),
-        ('NEW', 'NEW'),
+        ('Hot', 'Hot'),
+        ('Sale', 'Sale'),
+        ('New', 'New'),
     ]
 class Section(models.Model):
     title = models.CharField(max_length=100)
@@ -48,11 +48,12 @@ class Product(models.Model):
     price = models.IntegerField(default="0")
     old_price = models.IntegerField(default="0",blank = True)
     featured = models.BooleanField(default=False)
-    designation = models.CharField(max_length=20, choices=DESIGNATION_CHOICES, blank =True)
+    label = models.CharField(max_length=20, choices=LABEL_CHOICES, blank =True)
     tags = TaggableManager(blank=True)
     color = models.ManyToManyField(Color,related_name="product_colors",blank=True)
     sizes = models.ManyToManyField(Size, blank=True)
-    section = models.ForeignKey(Section, on_delete=models.CASCADE, blank=True, null=True)
+    section = models.ManyToManyField(Section, blank=True)
+    quantity = models.PositiveIntegerField(default = 100)
     in_stock = models.BooleanField(default=True)
 
     sku = ShortUUIDField(
@@ -76,8 +77,9 @@ class Product(models.Model):
     
     
     def get_percentage(self):
-        new_price = ( (self.old_price-self.price) / self.old_price ) * 100
+        new_price = ( (self.old_price-self.price) / self.old_price ) * 100 
         return new_price
+    
     @property
     def related(self):
         return self.category.products.all().exclude(pk=self.pk)
