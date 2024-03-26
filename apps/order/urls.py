@@ -1,5 +1,6 @@
 from django.urls import path
 from .views import *
 urlpatterns = [
-    path('checkout', PlaceOrder, name="checkout" )
+    path('checkout', CheckoutView.as_view(), name="checkout"),
+    path('place-order/', PlaceOrder.as_view(), name="place-order"),
 ]

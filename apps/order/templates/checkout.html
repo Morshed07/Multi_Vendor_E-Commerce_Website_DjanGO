@@ -31,47 +31,48 @@
                 <div class="col-lg-7 col-md-7 col-sm-6 col-xs-12" style="margin-top:50px;background-color: #fafafa; padding-bottom:40px;" >
                     <div class="signin-container"style="">
                         <h2 style="padding-bottom: 40px;margin-top: -50px;">Basic Information</h2>
-                        <form action="#" name="frm-login" method="post">
+                        <form action="#" name="frm-login" method="post" id='order-form'>
+                            
                             <p class="col-md-6" style="display: flex;
                             flex-direction: column;">
                                 <label for="fid-name">First Name<span class="requite">*</span></label>
-                                <input type="text" id="fid-name" name="f_name" value="" placeholder="Enter Your First Name"  class="txt-input">
+                                <input type="text" id="f_name" name="f_name" value="" placeholder="Enter Your First Name"  class="txt-input">
                             </p>
                             <p class="col-md-6" style="display: flex;
                             flex-direction: column;">
                                 <label for="fid-name">Last Name<span class="requite">*</span></label>
-                                <input type="text" id="fid-name" name="l_name" value="" placeholder="Enter Your Last Name" class="txt-input">
+                                <input type="text" id="l_name" name="l_name" value="" placeholder="Enter Your Last Name" class="txt-input">
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Email<span class="requite">*</span></label>
-                                <input type="text" id="fid-name" name="l_name" value="" placeholder="Enter Your Valid Email" class="txt-input">
+                                <input type="text" id="email" name="email" value="" placeholder="Enter Your Valid Email" class="txt-input">
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Mobile Number<span class="requite">*</span></label>
-                                <input type="text" id="fid-name" name="l_name" placeholder="Enter Your Phone Number" class="txt-input">
+                                <input type="text" id="number" name="mobile_number" placeholder="Enter Your Phone Number" class="txt-input">
                             </p>
-                        </form>
+                        
                             <p class="col-md-12 " style="display: flex;flex-direction: column;">
                                 <label for="address">Address</label>
                                 <textarea id="address" name="address" required></textarea>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">City<span class="requite">*</span></label>
-                                <input type="text" id="fid-name" name="city" placeholder="Enter  City Name"  class="txt-input">
+                                <input type="text" id="city" name="city" placeholder="Enter  City Name"  class="txt-input">
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">State<span class="requite">*</span></label>
-                                <input type="text" id="fid-name" name="state" placeholder="Enter State Name"  class="txt-input">
+                                <input type="text" id="state" name="state" placeholder="Enter State Name"  class="txt-input">
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Country<span class="requite">*</span></label>
-                                <input type="text" id="fid-name" name="country" placeholder="Enter Country Name"  class="txt-input">
+                                <input type="text" id="country" name="country" placeholder="Enter Country Name"  class="txt-input">
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Zip Code<span class="requite">*</span></label>
-                                <input type="text" id="fid-name" name="zip_code" placeholder="Enter Zip Code"  class="txt-input">
+                                <input type="text" id="zip_code" name="zip_code" placeholder="Enter Zip Code"  class="txt-input">
                             </p>
-                        
+                        </form>
                     </div>
                 </div>
                 <!--Order Summary-->
@@ -116,13 +117,13 @@
                                 <li>
                                     <div class="subtotal-line">
                                         <b class="stt-name">Shipping</b>
-                                        <span class="stt-price">£20.00</span>
+                                        <span class="stt-price">£{{cart.shipping_charge}}</span>
                                     </div>
                                 </li>
                                 <li>
                                     <div class="subtotal-line">
                                         <b class="stt-name">Tax</b>
-                                        <span class="stt-price">£0.00</span>
+                                        <span class="stt-price">£{{cart.tax_rate}}</span>
                                     </div>
                                 </li>
                                 <li>
@@ -140,23 +141,22 @@
                                     <ul>
                                         <li>
                                             <div class="subtotal-line">
-                                                <select class="payment-method">
+                                                <select class="payment-method" id="payment-method">
                                                     <option value="-1">-Select Payment Method</option>
-                                                    <option value="Cash">Credit Card</option>
-                                                    <option value="debitCard">Debit Card</option>
+                                                    <option value="cash-on-delevery">Cash On Delivery</option>
+                                                    <option value="sslcommerz">SSLcommerz</option>
                                                     <option value="paypal">PayPal</option>
-                                                    <option value="bankTransfer">Bank Transfer</option>
-                                                    <option value="crypto">Cryptocurrency</option>
                                                 </select>
                                             </div>
-                                            
                                         </li>
                                     </ul>
                                 </li>
                                 <li>
                                     <div class="subtotal-line">
+                                        {% csrf_token %}
                                         <b class="stt-name">total:</b>
-                                        <span class="stt-price">£190.00</span>
+                                        <span class="stt-price">£{{cart.grand_total}}</span>
+                                        <input type="hidden" value="{{cart.grand_total}}" id="finalAmount"/>
                                     </div>
                                 </li>
                             </ul>
@@ -164,7 +164,7 @@
                         </div>
                         <div class="row" style="display: flex; justify-content: center; align-items: center;flex-direction: column;">
                             <div class="place-order col-lg-2 col-md-2 col-sm-6" >
-                                <button class="btn btn-success"><strong>Place Order</strong></button>
+                                <button class="btn btn-success" id="submit-order-btn"><strong>Place Order</strong></button>
                             </div>
                             
                         </div>

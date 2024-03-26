@@ -12,6 +12,9 @@ class Cart(object):
         # coupon = self.session.get(self.coupon_id)
         self.cart = self.session[self.cart_id] = cart if cart else {}
         # self.coupon = self.session[self.coupon_id] = coupon if coupon else None
+        self.shipping_charge = 10  # Example shipping charge
+        self.tax_rate = 0.02
+
         
 
 
@@ -85,3 +88,14 @@ class Cart(object):
         #     amount -= amount * (coupon.discount / 100)
 
         return amount
+
+    def grand_total(self):
+        total_amount = self.total()
+
+        # Calculate tax amount
+        tax_amount = total_amount * self.tax_rate
+
+        # Calculate grand total including shipping charge and tax
+        grand_total = total_amount + self.shipping_charge + tax_amount
+
+        return grand_total

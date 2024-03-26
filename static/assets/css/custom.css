@@ -1,9 +1,4 @@
-/* Styling for the payment method dropdown *//* Styling for the payment method dropdown container */
-.payment-method-container {
-    position: relative; /* Positioning context for the dropdown icon */
-}
-    
-    /* Styling for the payment method dropdown */
+/* Styling for the payment method dropdown */
 .payment-method {
     width: 190px; /* Adjust width to accommodate the icon */
     padding: 0 8px; /* Add padding for better appearance */
