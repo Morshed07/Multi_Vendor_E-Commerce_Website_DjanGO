@@ -168,16 +168,17 @@ $(document).ready(function() {
     });
 });
 
-// place order
+// place-order functionality
 $(document).ready(function() {
     $('#submit-order-btn').click(function(event) {
         // Prevent default form submission
         event.preventDefault();
-        // Get values from all fields in the 
+
+        // Get values from all fields
         var f_name = $('#f_name').val();
         var l_name = $('#l_name').val();
         var email = $('#email').val();
-        var number= $('#number').val();
+        var number = $('#number').val();
         var address = $('#address').val();
         var city = $('#city').val();
         var state = $('#state').val();
@@ -189,38 +190,45 @@ $(document).ready(function() {
         var grandTotal = Math.round(parseFloat($('#finalAmount').val()));
         var csrfToken = $('input[name="csrfmiddlewaretoken"]').val();  // Fetch CSRF token from the page
 
-        // Send AJAX request to the server with form data
-        
-        $.ajax({
-            url: '/place-order/',  // Replace with your view URL
-            method: 'POST',
-            data: {
-                'grand_total': grandTotal,
-                'csrfmiddlewaretoken': csrfToken,
-                'payment_method':paymentMethod,
-                'f_name' : f_name ,
-                'l_name' : l_name ,
-                'email' : email ,
-                'mobile_number' : number ,
-                'address' : address ,
-                'city' : city ,
-                'state' : state ,
-                'country' : country ,
-                'zip_code' : zipCode    
-            },
-            success: function(response) {
-                var message = response.message; // Extract the message from the JSON response
+        if (!f_name || !l_name || !email || !number || !address || !city || !state || !country || !zipCode) {
+            alertify.error('Please fill in all required fields.'); // Display an error message
+        } else {
+            // Proceed with the AJAX request
+            $.ajax({
+                url: '/place-order/',  // Replace with your view URL
+                method: 'POST',
+                data: {
+                    'grand_total': grandTotal,
+                    'csrfmiddlewaretoken': csrfToken,
+                    'payment_method': paymentMethod,
+                    'f_name': f_name,
+                    'l_name': l_name,
+                    'email': email,
+                    'mobile_number': number,
+                    'address': address,
+                    'city': city,
+                    'state': state,
+                    'country': country,
+                    'zip_code': zipCode
+                },
+                success: function(response) {
+                    var message = response.message; // Extract the message from the JSON response
 
-                // Check if message is defined before using it
-                if (response.redirect_url) {
-                     // Display the message
-                    window.location.href = response.redirect_url; // Redirect to the URL
-                    alertify.success(response.message);
-
-                } else {
-                    alertify.alert('Error', 'Message not found in JSON response');
+                    // Check if message is defined before using it
+                    if (response.redirect_url) {
+                        // Display the message
+                        window.location.href = response.redirect_url; // Redirect to the URL
+                        alertify.success(response.message);
+                    } else {
+                        alertify.alert('Error', 'Message not found in JSON response');
+                    }
                 }
-            }
-        });
+            });
+        }
+        
+            
+        
     });
 });
+
+        

@@ -14,7 +14,7 @@
     <nav class="biolife-nav">
         <ul>
             <li class="nav-item"><a href="index-2.html" class="permal-link">Home</a></li>
-            <li class="nav-item"><span class="current-page">ShoppingCart</span></li>
+            <li class="nav-item"><span class="current-page">Checkout</span></li>
         </ul>
     </nav>
 </div>
@@ -29,27 +29,28 @@
                
                 <!--Form Sign In-->
                 <div class="col-lg-7 col-md-7 col-sm-6 col-xs-12" style="margin-top:50px;background-color: #fafafa; padding-bottom:40px;" >
-                    <div class="signin-container"style="">
-                        <h2 style="padding-bottom: 40px;margin-top: -50px;">Basic Information</h2>
+                    <div class="signin-container">
+                        <h2 style="margin-top: -50px;">Basic Information</h2>
+                        <hr>
                         <form action="#" name="frm-login" method="post" id='order-form'>
                             
                             <p class="col-md-6" style="display: flex;
                             flex-direction: column;">
                                 <label for="fid-name">First Name<span class="requite">*</span></label>
-                                <input type="text" id="f_name" name="f_name" value="" placeholder="Enter Your First Name"  class="txt-input">
+                                <input type="text" id="f_name" name="f_name" value="" placeholder="Enter Your First Name"  class="txt-input" required>
                             </p>
                             <p class="col-md-6" style="display: flex;
                             flex-direction: column;">
                                 <label for="fid-name">Last Name<span class="requite">*</span></label>
-                                <input type="text" id="l_name" name="l_name" value="" placeholder="Enter Your Last Name" class="txt-input">
+                                <input type="text" id="l_name" name="l_name" value="" placeholder="Enter Your Last Name" class="txt-input"required>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Email<span class="requite">*</span></label>
-                                <input type="text" id="email" name="email" value="" placeholder="Enter Your Valid Email" class="txt-input">
+                                <input type="text" id="email" name="email" value="" placeholder="Enter Your Valid Email" class="txt-input" required>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Mobile Number<span class="requite">*</span></label>
-                                <input type="text" id="number" name="mobile_number" placeholder="Enter Your Phone Number" class="txt-input">
+                                <input type="text" id="number" name="mobile_number" placeholder="Enter Your Phone Number" class="txt-input" required>
                             </p>
                         
                             <p class="col-md-12 " style="display: flex;flex-direction: column;">
@@ -58,19 +59,19 @@
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">City<span class="requite">*</span></label>
-                                <input type="text" id="city" name="city" placeholder="Enter  City Name"  class="txt-input">
+                                <input type="text" id="city" name="city" placeholder="Enter  City Name"  class="txt-input" required>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">State<span class="requite">*</span></label>
-                                <input type="text" id="state" name="state" placeholder="Enter State Name"  class="txt-input">
+                                <input type="text" id="state" name="state" placeholder="Enter State Name"  class="txt-input" required>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Country<span class="requite">*</span></label>
-                                <input type="text" id="country" name="country" placeholder="Enter Country Name"  class="txt-input">
+                                <input type="text" id="country" name="country" placeholder="Enter Country Name"  class="txt-input" required>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Zip Code<span class="requite">*</span></label>
-                                <input type="text" id="zip_code" name="zip_code" placeholder="Enter Zip Code"  class="txt-input">
+                                <input type="text" id="zip_code" name="zip_code" placeholder="Enter Zip Code"  class="txt-input" required>
                             </p>
                         </form>
                     </div>

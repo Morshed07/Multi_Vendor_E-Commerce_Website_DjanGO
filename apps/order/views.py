@@ -66,3 +66,5 @@ class PlaceOrder(View):
         else:
             return JsonResponse({'error': 'Invalid request method'}, status=400)
 
+class OrdersDetailView(TemplateView):
+    template_name = 'my-orders.html'
