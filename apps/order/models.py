@@ -19,15 +19,15 @@ class Order(models.Model):
     zip_code = models.CharField(max_length = 50)
     total_price = models.IntegerField(null = False)
     payment_method = models.CharField(max_length=150, null=False)
-    payment_id = models.CharField(max_length=200, null=True)
+    payment_id = models.CharField(max_length=200, null=True, blank = True)
     
     orderstatus = (
-        ('Received','Received'),
-        ('Processing', 'Processing'),
+        ('Pending','Pending'),
+        ('Order Confirm', 'Order Confirm'),
         ('Out for Delivery','Out For Delivery'),
         ('Delivered', 'Delivered')
     )
-    status  = models.CharField(max_length=250 , choices=orderstatus, default='Received')
+    status  = models.CharField(max_length=250 , choices=orderstatus, default='Pending')
     tracking_no = ShortUUIDField(
         length=10,
         max_length=40,
@@ -44,7 +44,7 @@ class Order(models.Model):
         return "{} - {}".format(self.first_name, self.tracking_no)
 
 class OrderItem(models.Model):
-    order = models.ForeignKey(Order, on_delete = models.CASCADE)
+    order = models.ForeignKey(Order, related_name = 'orderitems', on_delete = models.CASCADE)
     product = models.ForeignKey(Product,on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(null=False)
     price = models.IntegerField(null = False)

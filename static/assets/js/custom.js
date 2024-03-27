@@ -217,8 +217,9 @@ $(document).ready(function() {
                     // Check if message is defined before using it
                     if (response.redirect_url) {
                         // Display the message
-                        window.location.href = response.redirect_url; // Redirect to the URL
+                         // Redirect to the URL
                         alertify.success(response.message);
+                        window.location.href = response.redirect_url;
                     } else {
                         alertify.alert('Error', 'Message not found in JSON response');
                     }

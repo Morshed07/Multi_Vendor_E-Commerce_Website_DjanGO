@@ -9,7 +9,7 @@ from django.http import JsonResponse
 from .models import *
 from apps.cart.cart import Cart
 from apps.product.models import Product
-
+from .models import Order
 # Create your views here.
 
 
@@ -61,10 +61,19 @@ class PlaceOrder(View):
             cart = Cart(request)
             cart.clear()
             # You can return a success message or any other response
-            return JsonResponse({'redirect_url': reverse('checkout'), 'message': 'Order placed successfully'})
+            return JsonResponse({'redirect_url': reverse('order-view'), 'message': 'Order placed successfully'})
             
         else:
             return JsonResponse({'error': 'Invalid request method'}, status=400)
 
 class OrdersDetailView(TemplateView):
     template_name = 'my-orders.html'
+
+    def get_context_data(self, **kwargs):
+        context  = super().get_context_data(**kwargs)
+        context.update(
+            {
+                'orders' : Order.objects.all().order_by('-id')
+            }
+        )
+        return context
