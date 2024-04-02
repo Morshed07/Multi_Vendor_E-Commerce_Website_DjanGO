@@ -38,30 +38,32 @@ class PlaceOrder(View):
             order.payment_method = request.POST.get('payment_method')
             grand_total = request.POST.get('grand_total')
 
-            
-            order.total_price = grand_total
-            # Save the order
-            order.save()
-            
+            if order.payment_method == 'cash-on-delevery':
+                order.total_price = grand_total
+                # Save the order
+                order.save()
+                
 
-            cart = Cart(request).cart
-            products = Product.objects.filter(id__in=list(cart.keys()))
-            for product in products:
-                order_item = OrderItem.objects.create(
-                    order=order, 
-                    product=product, 
-                    quantity=cart[str(product.id)]['quantity'],
-                    price = product.price
-                    )
-                order_item.save()
+                cart = Cart(request).cart
+                products = Product.objects.filter(id__in=list(cart.keys()))
+                for product in products:
+                    order_item = OrderItem.objects.create(
+                        order=order, 
+                        product=product, 
+                        quantity=cart[str(product.id)]['quantity'],
+                        price = product.price
+                        )
+                    order_item.save()
 
-                product.quantity -= cart[str(product.id)]['quantity']
-                product.save()
+                    product.quantity -= cart[str(product.id)]['quantity']
+                    product.save()
 
-            cart = Cart(request)
-            cart.clear()
-            # You can return a success message or any other response
-            return JsonResponse({'redirect_url': reverse('order-view'), 'message': 'Order placed successfully'})
+                cart = Cart(self.request)
+                cart.clear()
+                # You can return a success message or any other response
+                return JsonResponse({'redirect_url': reverse('order-view')})
+            else:
+                return JsonResponse({'redirect_url': reverse('checkout')})
             
         else:
             return JsonResponse({'error': 'Invalid request method'}, status=400)
@@ -71,9 +73,10 @@ class OrdersDetailView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context  = super().get_context_data(**kwargs)
+        user_orders = Order.objects.filter(user=self.request.user).order_by('-id')
         context.update(
             {
-                'orders' : Order.objects.all().order_by('-id')
+                'orders' : user_orders
             }
         )
         return context

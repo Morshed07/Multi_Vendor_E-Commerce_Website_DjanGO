@@ -1,0 +1,67 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+  <!--Hero Section-->
+  <div class="hero-section hero-background">
+    <h1 class="page-title">Organic Fruits</h1>
+</div>
+
+<!--Navigation section-->
+<div class="container">
+    <nav class="biolife-nav">
+        <ul>
+            <li class="nav-item"><a href="index-2.html" class="permal-link">Home</a></li>
+            <li class="nav-item"><span class="current-page">Authentication</span></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="page-contain login-page" style="margin-bottom: 100px;">
+
+    <!-- Main content -->
+    <div id="main-content" class="main-content">
+        <div class="container">
+
+            <div class="row" style="display: flex; justify-content: center;align-items: center;">
+
+                <!--Form Sign In-->
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                    <div class="signin-container">
+                        <form action="#" name="frm-login" method="post">
+                            {% csrf_token %}
+                            <p class="form-row">
+                                <label for="fid-name">Username:<span class="requite">*</span></label>
+                                <input type="text" id="fid-name" name="username"  class="txt-input">
+                            </p>
+                            <p class="form-row">
+                                <label for="fid-name">Email Address:<span class="requite">*</span></label>
+                                <input type="text" id="fid-name" name="email"  class="txt-input">
+                            </p>
+                            <p class="form-row">
+                                <label for="fid-pass">Password:<span class="requite">*</span></label>
+                                <input type="password" id="fid-pass" name="password"  class="txt-input">
+                            </p>
+                            <p class="form-row">
+                                <label for="fid-pass">Confirm Password:<span class="requite">*</span></label>
+                                <input type="password" id="fid-pass" name="password2"  class="txt-input">
+                            </p>
+                            <p class="form-row wrap-btn" style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+                                <button class="btn btn-submit btn-bold" type="submit">REGISTER</button>
+                                <p class="register-p" style="display: flex; justify-content: center; align-items: center;">Already have an account? <a href="{% url "login" %}" style="color: #ff9702;">&nbsp;<strong>Login</strong></a>&nbsp;here</p>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+                
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}
