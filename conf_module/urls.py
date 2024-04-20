@@ -13,8 +13,10 @@ urlpatterns = [
     path('', include('apps.authentication.urls')),
     path('', include('apps.core.urls')),
     path('', include('apps.product.urls')),
+    path('', include('apps.category.urls')),
     path('', include('apps.cart.urls')),
     path('', include('apps.order.urls')),
+    
 
 
 ]+ static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

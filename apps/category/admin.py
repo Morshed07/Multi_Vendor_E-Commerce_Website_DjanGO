@@ -3,15 +3,18 @@ from .models import *
 # Register your models here.
 
 class Main_CategoryAdmin(admin.ModelAdmin):
-    list_display = ('id', 'mcategory_icon', 'title' )
+    prepopulated_fields = {"slug": ('title',)}
+    list_display = ('title', 'mcategory_icon', 'id' )
 
 
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ('id','title')
+    prepopulated_fields = {"slug": ('title',)}
+    list_display = ('title','id')
 
 
 class Sub_CategoryAdmin(admin.ModelAdmin):
-    list_display = ('id','scategory_image','title')
+    prepopulated_fields = {"slug": ('title',)}
+    list_display = ('title','scategory_image','id')
 
 admin.site.register(Main_Category, Main_CategoryAdmin)
 admin.site.register(Category, CategoryAdmin)
