@@ -68,95 +68,38 @@
                 <div class="col-lg-6 col-md-7 hidden-sm hidden-xs">
                     <div class="primary-menu">
                         <ul class="menu biolife-menu clone-main-menu clone-primary-menu" id="primary-menu" data-menuname="main menu">
-                            <li class="menu-item"><a href="#">Home</a></li>
+                            <li class="menu-item"><a href="{% url "home" %}">Home</a></li>
                             <li class="menu-item menu-item-has-children has-megamenu">
-                                <a href="#" class="menu-name" data-title="Shop" >Shop</a>
+                                <a href="#" class="menu-name" data-title="Shop" >Menu</a>
                                 <div class="wrap-megamenu lg-width-900 md-width-750">
                                     <div class="mega-content">
+                                        {% for category in categories_global|slice:"4" %}
                                         <div class="col-lg-3 col-md-3 col-xs-12 md-margin-bottom-0 xs-margin-bottom-25">
                                             <div class="wrap-custom-menu vertical-menu">
-                                                <h4 class="menu-title">Fresh Berries</h4>
+                                                <h4 class="menu-title">{{category.title}}</h4>
                                                 <ul class="menu">
-                                                    <li><a href="#">Fruit & Nut Gifts</a></li>
-                                                    <li><a href="#">Mixed Fruits</a></li>
-                                                    <li><a href="#">Oranges</a></li>
-                                                    <li><a href="#">Bananas & Plantains</a></li>
-                                                    <li><a href="#">Fresh Gala Apples</a></li>
+                                                    {% for sub_category in category.category.all|slice:"5" %}
+                                                    <li><a href="{% url "category-details" sub_category.slug %}">{{sub_category.title}}</a></li>
+                                                    {% endfor %}
                                                 </ul>
                                             </div>
                                         </div>
-                                        <div class="col-lg-3 col-md-3 col-xs-12 md-margin-bottom-0 xs-margin-bottom-25">
-                                            <div class="wrap-custom-menu vertical-menu">
-                                                <h4 class="menu-title">Vegetables</h4>
-                                                <ul class="menu">
-                                                    <li><a href="#">Berries</a></li>
-                                                    <li><a href="#">Pears</a></li>
-                                                    <li><a href="#">Chili Peppers</a></li>
-                                                    <li><a href="#">Fresh Avocado</a></li>
-                                                    <li><a href="#">Grapes</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-md-3 col-xs-12 md-margin-bottom-0 xs-margin-bottom-25">
-                                            <div class="wrap-custom-menu vertical-menu ">
-                                                <h4 class="menu-title">Fresh Fruits</h4>
-                                                <ul class="menu">
-                                                    <li><a href="#">Basket of apples</a></li>
-                                                    <li><a href="#">Strawberry</a></li>
-                                                    <li><a href="#">Blueberry</a></li>
-                                                    <li><a href="#">Orange</a></li>
-                                                    <li><a href="#">Pineapple</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-md-3 col-xs-12 md-margin-bottom-0 xs-margin-bottom-25">
-                                            <div class="wrap-custom-menu vertical-menu">
-                                                <h4 class="menu-title">Featured Products</h4>
-                                                <ul class="menu">
-                                                    <li><a href="#">Coffee Creamers</a></li>
-                                                    <li><a href="#">Mayonnaise</a></li>
-                                                    <li><a href="#">Almond Milk</a></li>
-                                                    <li><a href="#">Fruit Jam</a></li>
-                                                    <li><a href="#">Beverages</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        {% endfor %}
                                     </div>
                                 </div>
                             </li>
                             <li class="menu-item menu-item-has-children has-child">
-                                <a href="#" class="menu-name" data-title="Product">Product</a>
+                                <a href="#" class="menu-name" data-title="Product">Products</a>
                                 <ul class="sub-menu">
-                                    <li class="menu-item"><a href="#">Omelettes</a></li>
-                                    <li class="menu-item"><a href="#">Breakfast Scrambles</a></li>
-                                    <li class="menu-item menu-item-has-children has-child"><a href="#" class="menu-name" data-title="Eggs & other considerations">Eggs & other considerations</a>
-                                        <ul class="sub-menu">
-                                            <li class="menu-item"><a href="#">Classic Breakfast</a></li>
-                                            <li class="menu-item"><a href="#">Huevos Rancheros</a></li>
-                                            <li class="menu-item"><a href="#">Everything Egg Sandwich</a></li>
-                                            <li class="menu-item"><a href="#">Egg Sandwich</a></li>
-                                            <li class="menu-item"><a href="#">Vegan Burrito</a></li>
-                                            <li class="menu-item"><a href="#">Biscuits and Gravy</a></li>
-                                            <li class="menu-item"><a href="#">Bacon Avo Egg Sandwich</a></li>
-                                        </ul>
-                                    </li>
-                                    <li class="menu-item"><a href="#">Griddle</a></li>
-                                    <li class="menu-item menu-item-has-children has-child"><a href="#" class="menu-name" data-title="Sides & Extras">Sides & Extras</a>
-                                        <ul class="sub-menu">
-                                            <li class="menu-item"><a href="#">Breakfast Burrito</a></li>
-                                            <li class="menu-item"><a href="#">Crab Cake Benedict</a></li>
-                                            <li class="menu-item"><a href="#">Corned Beef Hash</a></li>
-                                            <li class="menu-item"><a href="#">Steak & Eggs</a></li>
-                                            <li class="menu-item"><a href="#">Oatmeal</a></li>
-                                            <li class="menu-item"><a href="#">Fruit & Yogurt Parfait</a></li>
-                                        </ul>
-                                    </li>
-                                    <li class="menu-item"><a href="#">Biscuits</a></li>
-                                    <li class="menu-item"><a href="#">Seasonal Fruit Plate</a></li>
+                                    {% for sub_category in sub_categories_global|slice:"10" %}
+                                    <li class="menu-item"><a href="{% url "product-list-by_category" sub_category.slug %}">{{sub_category.title}}</a></li>
+                                    {% endfor %}
+                                    <hr style="margin-top: 5px;">
+                                    <li class="menu-item" style="margin-top: -15px;"><a href="{% url "product-list" %}">All Products</a></li>
                                 </ul>
                             </li>
                             <li class="menu-item menu-item-has-children has-megamenu">
-                                <a href="#" class="menu-name" data-title="Pages">Demo</a>
+                                <a href="#" class="menu-name" data-title="Pages">Brands</a>
                                 <div class="wrap-megamenu lg-width-800 md-width-750">
                                     <div class="mega-content">
                                         <div class="col-lg-3 col-md-3 col-xs-12 md-margin-bottom-0 xs-margin-bottom-25">
@@ -172,6 +115,22 @@
                                 </div>
                             </li>
                             <li class="menu-item menu-item-has-children has-megamenu">
+                                <a href="#" class="menu-name" data-title="Pages">Vendors</a>
+                                <div class="wrap-megamenu lg-width-800 md-width-750">
+                                    <div class="mega-content">
+                                        <div class="col-lg-3 col-md-3 col-xs-12 md-margin-bottom-0 xs-margin-bottom-25">
+                                            <div class="wrap-custom-menu vertical-menu">
+                                                <h4 class="menu-title">Home Page</h4>
+                                                <ul class="menu">
+                                                    <li class="menu-item" ><a href="home-01.html">Home 01</a></li>
+                                                    
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </li>
+                            {% comment %} <li class="menu-item menu-item-has-children has-megamenu">
                                 <a href="#" class="menu-name" data-title="Blog">Blog</a>
                                 <div class="wrap-megamenu lg-width-800 md-width-750">
                                     <div class="mega-content">
@@ -242,7 +201,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </li>
+                            </li> {% endcomment %}
                             <li class="menu-item"><a href="contact.html">Contact</a></li>
                         </ul>
                     </div>

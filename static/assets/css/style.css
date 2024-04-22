@@ -10970,6 +10970,7 @@ body.open-quickview-block .biolife-quickview-block{
         left: 0;
     }
     .top-functions-area .flt-item.group-on-mobile .wrap-selectors{
+        display: none;
         position: fixed;
         top: 50%;
         left: 50%;

@@ -201,23 +201,23 @@
         }
     });
 
-    $document.on('click','.biolife-filter .check-list .check-link', function (e){
-        e.preventDefault();
-        let this_item   = $(this),
-            father      = this_item.parent(),
-            contain     = this_item.closest('ul.check-list');
-        if( !contain.hasClass('multiple')){
-            father.siblings().removeClass('selected');
-        }
-        father.toggleClass('selected');
-    });
+    // $document.on('click','.biolife-filter .check-list .check-link', function (e){
+    //     e.preventDefault();
+    //     let this_item   = $(this),
+    //         father      = this_item.parent(),
+    //         contain     = this_item.closest('ul.check-list');
+    //     if( !contain.hasClass('multiple')){
+    //         father.siblings().removeClass('selected');
+    //     }
+    //     father.toggleClass('selected');
+    // });
 
-    $document.on('click','.biolife-filter .color-list .c-link', function (e){
-        e.preventDefault();
-        let father = $(this).parent();
-        father.siblings().removeClass('selected');
-        father.toggleClass('selected');
-    });
+    // $document.on('click','.biolife-filter .color-list .c-link', function (e){
+    //     e.preventDefault();
+    //     let father = $(this).parent();
+    //     father.siblings().removeClass('selected');
+    //     father.toggleClass('selected');
+    // });
 
     // $document.on('click','.qty-input .qty-btn', function (e){
     //     e.preventDefault();

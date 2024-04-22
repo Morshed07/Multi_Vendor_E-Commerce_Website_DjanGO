@@ -5,8 +5,17 @@ from .models import *
 class ColorAdmin(admin.ModelAdmin):
     list_display = ['title', 'product_color']
 
+class BrandAdmin(admin.ModelAdmin):
+    prepopulated_fields = {"slug": ('title',)}
+    list_display = ['title','brand_icons','featured']
+
+class VendorAdmin(admin.ModelAdmin):
+    prepopulated_fields = {"slug": ('title',)}
+    list_display = ['title','vendor_image','varified','featured','phone','email']
+
 class SizeAdmin(admin.ModelAdmin):
     list_display = ['size']
+
 class AdditionalImagesAdmin(admin.TabularInline):
     model = AdditionalImages
 
@@ -29,3 +38,5 @@ admin.site.register(Product, ProductAdmin)
 admin.site.register(Section, SectionAdmin)
 admin.site.register(Size, SizeAdmin)
 admin.site.register(Color, ColorAdmin)
+admin.site.register(Brand, BrandAdmin)
+admin.site.register(Vendor, VendorAdmin)

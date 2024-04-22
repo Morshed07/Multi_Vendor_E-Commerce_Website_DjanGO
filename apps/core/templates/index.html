@@ -27,7 +27,7 @@
                                 {% for m_cat in categories %}
                                 <ul class="menu clone-main-menu">
                                     <li class="menu-item menu-item-has-children has-megamenu">
-                                        <a href="#" class="menu-name" data-title="Fruit & Nut Gifts"><i class="biolife-icon icon-fruits"></i>{{m_cat.title}}</a>
+                                        <a href="{% url "m_category-details" m_cat.slug %}" class="menu-name" data-title="Fruit & Nut Gifts"><i class="biolife-icon icon-fruits"></i>{{m_cat.title}}</a>
                                         <div class="wrap-megamenu lg-width-900 md-width-640">
                                             <div class="mega-content">
                                                 <div class="row">

@@ -36,10 +36,44 @@ class Size(models.Model):
         verbose_name_plural = 'Sizes'
     def __str__(self) -> str:
         return self.size
+    
+class Brand(models.Model):
+    title = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=100)
+    icons = models.ImageField(upload_to='brand_icons')
+    featured = models.BooleanField(default=True)
+    class Meta:
+        verbose_name_plural = 'Brands'
+    
+    def brand_icons(self):
+        return mark_safe('<img src="/media/%s" width = "50" height = "50" />' % (self.icons))
+
+    def __str__(self) -> str:
+        return self.title
+    
+class Vendor(models.Model):
+    title = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=100)
+    image = models.ImageField(upload_to='vendor_images',null=True,blank=True)
+    address = models.CharField(max_length=250)
+    phone = models.CharField(max_length=100)
+    email = models.EmailField(max_length=100)
+    website = models.URLField(max_length=100,null=True,blank=True)
+    featured = models.BooleanField(default=True)
+    varified = models.BooleanField(default=False)
+    class Meta:
+        verbose_name_plural = 'Vendors'
+
+    def vendor_image(self):
+        return mark_safe('<img src="/media/%s" width = "50" height = "50" />' % (self.image))
+ 
+    def __str__(self) -> str:
+        return self.title
 
 class Product(models.Model):
     category = models.ForeignKey(Sub_Category, on_delete=models.CASCADE, related_name="products")
-    brand = models.CharField(max_length=100,null = True, blank = True)
+    brand = models.ForeignKey(Brand, on_delete=models.CASCADE, related_name="products",null=True,blank=True)
+    vendor = models.ForeignKey(Vendor, on_delete=models.CASCADE, related_name="products",blank=True,null=True)
 
     title = models.CharField(max_length=250)
     slug= models.SlugField(max_length=250,unique=True)

@@ -72,6 +72,8 @@
                                 <tr>
                                     <th class="product-name">Product Name</th>
                                     <th class="product-price">Price</th>
+                                    <th class="product-price">Size</th>
+                                    <th class="product-price">Color</th>
                                     <th class="product-quantity">Quantity</th>
                                     <th class="product-subtotal">Total</th>
                                 </tr>
@@ -97,6 +99,16 @@
                                             {% if product.old_price %}
                                             <del><span class="price-amount"><span class="currencySymbol">£</span>{{product.old_price}}</span></del>
                                             {% endif %}
+                                        </div>
+                                    </td>
+                                    <td class="product-price" data-title="Price">
+                                        <div class="price price-contain">
+                                            <ins><span class="price-amount"><span class="currencySymbol"></span>Random</span></ins>
+                                        </div>
+                                    </td>
+                                    <td class="product-price" data-title="Price">
+                                        <div class="price price-contain">
+                                            <ins><span class="price-amount"><span class="currencySymbol"></span>Random</span></ins>   
                                         </div>
                                     </td>
                                     <td class="product-quantity" data-title="Quantity">
