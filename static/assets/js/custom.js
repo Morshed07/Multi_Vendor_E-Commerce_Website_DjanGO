@@ -238,7 +238,7 @@ $(document).ready(function() {
 // filter products
 
 $(document).ready(function(){
-    $(".filter-checkbox, #price_filter_btn").click(function(){
+    $(".filter-checkbox, #price_filter_btn").on('click', function(){
         let filter_object = {};
         $(".filter-checkbox").each(function(){
             let filter_value = $(this).val();
@@ -248,16 +248,16 @@ $(document).ready(function(){
             filter_object.minPrice = minPrice;
             filter_object.maxPrice = maxPrice;  
             // Use jQuery to select checked checkboxes
-            filter_object[filter_key] = Array.from(document.querySelectorAll('input[data-filter = '+ filter_key +']:checked')).map(function(el) {
+            filter_object[filter_key] = Array.from(document.querySelectorAll('input[data-filter="' + filter_key + '"]:checked')).map(function(el) {
                 return el.value;
             });
         });
-        console.log(filter_object)
+        console.log(filter_object);
         $.ajax({
             url: '/filter-products/',
             type: 'GET',
             data: filter_object,
-            dataType : 'json',
+            dataType: 'json',
             success: function(response) {
                 // Handle successful response
                 if (response && response.data) {
@@ -267,8 +267,8 @@ $(document).ready(function(){
                     // Handle empty or invalid response
                     console.error('Empty or invalid response from server');
                 }
-            },
-        })
+            }
+        });
     });
 });
 

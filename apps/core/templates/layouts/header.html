@@ -98,110 +98,27 @@
                                     <li class="menu-item" style="margin-top: -15px;"><a href="{% url "product-list" %}">All Products</a></li>
                                 </ul>
                             </li>
-                            <li class="menu-item menu-item-has-children has-megamenu">
-                                <a href="#" class="menu-name" data-title="Pages">Brands</a>
-                                <div class="wrap-megamenu lg-width-800 md-width-750">
-                                    <div class="mega-content">
-                                        <div class="col-lg-3 col-md-3 col-xs-12 md-margin-bottom-0 xs-margin-bottom-25">
-                                            <div class="wrap-custom-menu vertical-menu">
-                                                <h4 class="menu-title">Home Page</h4>
-                                                <ul class="menu">
-                                                    <li class="menu-item" ><a href="home-01.html">Home 01</a></li>
-                                                    
-                                            </div>
-                                        </div>
-                                        
-                                    </div>
-                                </div>
+                            <li class="menu-item menu-item-has-children has-child">
+                                <a href="#" class="menu-name" data-title="Product">Brands</a>
+                                <ul class="sub-menu">
+                                    {% for brand in brand_global|slice:"10" %}
+                                    <li class="menu-item"><a href="{% url "brand_detail" brand.slug %}">{{brand.title}}</a></li>
+                                    {% endfor %}
+                                    <hr style="margin-top: 5px;">
+                                    <li class="menu-item" style="margin-top: -15px;"><a href="{% url "brand_list"%}">All Brands</a></li>
+                                </ul>
                             </li>
-                            <li class="menu-item menu-item-has-children has-megamenu">
-                                <a href="#" class="menu-name" data-title="Pages">Vendors</a>
-                                <div class="wrap-megamenu lg-width-800 md-width-750">
-                                    <div class="mega-content">
-                                        <div class="col-lg-3 col-md-3 col-xs-12 md-margin-bottom-0 xs-margin-bottom-25">
-                                            <div class="wrap-custom-menu vertical-menu">
-                                                <h4 class="menu-title">Home Page</h4>
-                                                <ul class="menu">
-                                                    <li class="menu-item" ><a href="home-01.html">Home 01</a></li>
-                                                    
-                                            </div>
-                                        </div>
-                                        
-                                    </div>
-                                </div>
+                            <li class="menu-item menu-item-has-children has-child">
+                                <a href="#" class="menu-name" data-title="Product">Vendors</a>
+                                <ul class="sub-menu">
+                                    {% for sub_category in sub_categories_global|slice:"10" %}
+                                    <li class="menu-item"><a href="{% url "product-list-by_category" sub_category.slug %}">{{sub_category.title}}</a></li>
+                                    {% endfor %}
+                                    <hr style="margin-top: 5px;">
+                                    <li class="menu-item" style="margin-top: -15px;"><a href="{% url "product-list" %}">All Products</a></li>
+                                </ul>
                             </li>
-                            {% comment %} <li class="menu-item menu-item-has-children has-megamenu">
-                                <a href="#" class="menu-name" data-title="Blog">Blog</a>
-                                <div class="wrap-megamenu lg-width-800 md-width-750">
-                                    <div class="mega-content">
-                                        <div class="col-lg-3 col-md-3 col-xs-6">
-                                            <div class="wrap-custom-menu vertical-menu">
-                                                <h4 class="menu-title">Blog Categories</h4>
-                                                <ul class="menu">
-                                                    <li><a href="#">Beauty (30)</a></li>
-                                                    <li><a href="#">Fashion (50)</a></li>
-                                                    <li><a href="#">Food (10)</a></li>
-                                                    <li><a href="#">Life Style (60)</a></li>
-                                                    <li><a href="#">Travel (10)</a></li>
-                                                    <li><a href="#">Nutrition (35)</a></li>
-                                                    <li><a href="#">Food Decoration (45)</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-md-3 col-xs-6">
-                                            <div class="wrap-custom-menu vertical-menu">
-                                                <h4 class="menu-title">Featured Posts</h4>
-                                                <ul class="menu">
-                                                    <li><a href="#">Post example<sup>#1</sup></a></li>
-                                                    <li><a href="#">Post example<sup>#2</sup></a></li>
-                                                    <li><a href="#">Post example<sup>#3</sup></a></li>
-                                                    <li><a href="#">Post example<sup>#4</sup></a></li>
-                                                    <li><a href="#">Post example<sup>#5</sup></a></li>
-                                                    <li><a href="#">Post example<sup>#6</sup></a></li>
-                                                    <li><a href="#">Post example<sup>#7</sup></a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-6 col-md-6 col-xs-12 md-margin-top-0 xs-margin-top-25px">
-                                            <div class="block-posts">
-                                                <h4 class="menu-title">Recent Posts</h4>
-                                                <ul class="posts">
-                                                    <li>
-                                                        <div class="block-post-item">
-                                                            <div class="thumb"><a href="#"><img src="{% static 'assets/images/megamenu/thumb-05.jpg' %}" width="100" height="73" alt=""></a></div>
-                                                            <div class="left-info">
-                                                                <h4 class="post-name"><a href="#">Ashwagandha: The #1 Herb in the World for Anxiety?</a></h4>
-                                                                <span class="p-date">Jan 05, 2019</span>
-                                                                <span class="p-comment">2 Comments</span>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="block-post-item">
-                                                            <div class="thumb"><a href="#"><img src="{% static 'assets/images/megamenu/thumb-06.jpg' %}" width="100" height="73" alt=""></a></div>
-                                                            <div class="left-info">
-                                                                <h4 class="post-name"><a href="#">Ashwagandha: The #1 Herb in the World for Anxiety?</a></h4>
-                                                                <span class="p-date">May 15, 2019</span>
-                                                                <span class="p-comment">8 Comments</span>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="block-post-item">
-                                                            <div class="thumb"><a href="#"><img src="{% static 'assets/images/megamenu/thumb-07.jpg' %}" width="100" height="73" alt=""></a></div>
-                                                            <div class="left-info">
-                                                                <h4 class="post-name"><a href="#">Ashwagandha: The #1 Herb in the World for Anxiety?</a></h4>
-                                                                <span class="p-date">Apr 26, 2019</span>
-                                                                <span class="p-comment">10 Comments</span>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li> {% endcomment %}
+                            
                             <li class="menu-item"><a href="contact.html">Contact</a></li>
                         </ul>
                     </div>

@@ -1,0 +1,212 @@
+{% extends "layouts/base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+ <!--Hero Section-->
+ <div class="hero-section hero-background">
+    <h1 class="page-title">{{category.title}}</h1>
+</div>
+
+<!--Navigation section-->
+<div class="container">
+    <nav class="biolife-nav">
+        <ul>
+            <li class="nav-item"><a href="index-2.html" class="permal-link">Home</a></li>
+            <li class="nav-item"><a href="#" class="permal-link">Natural Organic</a></li>
+            <li class="nav-item"><span class="current-page">Fresh Fruit</span></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="page-contain category-page left-sidebar">
+    <div class="container">
+        <div class="row">
+            <!-- Main content -->
+            <div id="main-content" class="main-content col-lg-9 col-md-8 col-sm-12 col-xs-12">
+
+                
+
+                <div class="product-category grid-style">
+
+                    <div id="top-functions-area" class="top-functions-area" >
+                        <div class="flt-item to-left group-on-mobile">
+                            <span class="flt-title">Refine</span>
+                            <a href="#" class="icon-for-mobile">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </a>
+                            
+                            <div class="wrap-selectors" >
+                                <form action="#" name="frm-refine" method="get">
+                                    <span class="title-for-mobile">Refine Products By</span>
+                                    <div data-title="Price:" class="selector-item">
+                                        <select name="price" class="selector">
+                                            <option value="all">Price</option>
+                                            <option value="class-1st">Less than 5$</option>
+                                            <option value="class-2nd">$5-10$</option>
+                                            <option value="class-3rd">$10-20$</option>
+                                            <option value="class-4th">$20-45$</option>
+                                            <option value="class-5th">$45-100$</option>
+                                            <option value="class-6th">$100-150$</option>
+                                            <option value="class-7th">More than 150$</option>
+                                        </select>
+                                    </div>
+                                    <div data-title="Brand:" class="selector-item">
+                                        <select name="brad" class="selector">
+                                            <option value="all">Top brands</option>
+                                            {% for brand in brand_global|slice:"5" %}
+                                            <option value="br2">{{brand.title}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div data-title="Avalability:" class="selector-item">
+                                        <select name="ability" class="selector">
+                                            <option value="all">Vendors</option>
+                                            {% for vendor in vendor_global|slice:"5" %}
+                                            <option value="vl2">{{vendor.title}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <p class="btn-for-mobile"><button type="submit" class="btn-submit">Go</button></p>
+                                </form>
+                            </div>
+                            
+                        </div>
+                        <div class="flt-item to-right">
+                            
+                            <div class="wrap-selectors">
+                                
+                                <div class="selector-item viewmode-selector">
+                                    <a href="category-grid-left-sidebar.html" class="viewmode grid-mode active"><i class="biolife-icon icon-grid"></i></a>
+                                    <a href="category-list-left-sidebar.html" class="viewmode detail-mode"><i class="biolife-icon icon-list"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+
+                    <div class="row">
+                        <ul class="products-list" id="product-list-container">
+                            
+                            {% for product in products %}
+                            <li class="product-item col-lg-4 col-md-4 col-sm-4 col-xs-6">
+                                <div class="contain-product layout-default">
+                                    <div class="product-thumb">
+                                        <a href="#" class="link-to-product">
+                                            <img src="{{product.thumbnail}}" style="width: 270px;height: 270px;" alt="dd" width="270" height="270" class="product-thumnail">
+                                        </a>
+                                    </div>
+                                    <div class="info">
+                                        <b class="categories">{{product.brand}}</b>
+                                        <h4 class="product-title"><a href="#" class="pr-name">{{product.title|title|truncatechars:30}}</a></h4>
+                                        <div class="price">
+                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>{{product.price}}</span></ins>
+                                            {% if product.old_price %}
+                                            <del><span class="price-amount"><span class="currencySymbol">£</span>{{product.old_price}}</span></del>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="slide-down-box">
+                                            <p class="message">All products are carefully selected to ensure quality.</p>
+                                            <div class="buttons">
+                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
+                                                <a href="#" class="btn add-to-cart-btn"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
+                                                <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="biolife-panigations-block">
+                        <ul class="panigation-contain">
+                            <button class="btn btn-info">Load More</button>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar col-lg-3 col-md-4 col-sm-12 col-xs-12">
+                <div class="biolife-mobile-panels">
+                    <span class="biolife-current-panel-title">Sidebar</span>
+                    <a class="biolife-close-btn" href="#" data-object="open-mobile-filter">&times;</a>
+                </div>
+                <div class="sidebar-contain">
+                    
+
+                    <div class="widget price-filter biolife-filter">
+                        <h4 class="wgt-title">Price</h4> 
+                        
+                        <div class="price-input-container" style="margin-left: 5px;"> 
+                            <div class="price-input"> 
+                                <div class="price-field"> 
+                                    <span>Minimum Price</span> 
+                                    <input type="number" id="price_min" class="min-input" value="{{min_max_price.price__min}}"style="width:50px!important;margin-left:50px;"> 
+                                </div> 
+                                <div class="price-field"> 
+                                    <span>Maximum Price</span> 
+                                    <input type="number" id="price_max" class="max-input" value="{{min_max_price.price__max}}"style="width:50px!important;margin-left:46px;"> 
+                                </div> 
+                            </div> 
+                            <div class="slider-container"> 
+                                <div class="price-slider"> 
+                                </div> 
+                            </div> 
+                        </div> 
+                        <!-- Slider -->
+                        <div class="range-input"> 
+                            <input type="range" class="min-range" min={{min_max_price.price__min}} max={{min_max_price.price__max}} value="292" step="1"> 
+                            <input type="range" class="max-range" min={{min_max_price.price__min}} max={{min_max_price.price__max}} value="880" step="1"> 
+                        </div> 
+                        <button class="btn btn-success" id="price_filter_btn" style="margin-top: 15px;width: 70px;height: 30px;display: flex;justify-content: center!important;align-items: center;margin-left: 5px;">Fiter</button>
+                        <br>
+                    </div>
+                    <div class="widget biolife-filter">
+                        <h4 class="wgt-title">Colors</h4>
+                        <div class="wgt-content">
+                            <ul class="check-list multiple" style="margin-left: 5px;">
+                                {% for color in color_global|slice:"6" %}
+                                <li class="check-list-item">
+                                    <div class="form-check" style="display: flex; align-items: center;">
+                                        <input class="form-check-input filter-checkbox" data-filter="color" type="checkbox" value="{{color.id}}" name ="brand" id="flexCheckDefault">
+                                        <label style="margin-left: 10px; background: {{color.color_code}} !important; width: 40px;height:20px; line-height: 20px; text-align: center;border:2px solid #eeee;margin-top: 10px;border-radius : 10px;" class="form-check-label" for="flexCheckDefault"></label>
+                                    </div> 
+                                </li>
+                                
+                                {% endfor %} 
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="widget biolife-filter">
+                        <h4 class="wgt-title">Popular Sizes</h4>
+                        <div class="wgt-content">
+                            <ul class="check-list bold multiple" style="margin-left: 5px;">
+                                {% for size in size_global|slice:"6" %}
+                                <li class="check-list-item">
+                                    <div class="form-check">
+                                        <input class="form-check-input filter-checkbox" data-filter="size" type="checkbox" value="{{size.id}}" name ="brand" id="flexCheckDefault">
+                                        <label style="margin-left: 10px;" class="form-check-label" for="flexCheckDefault">
+                                          {{size.size}}
+                                        </label>
+                                      </div>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>  
+                </div>
+
+            </aside>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

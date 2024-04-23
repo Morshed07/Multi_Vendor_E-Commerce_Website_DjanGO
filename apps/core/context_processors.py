@@ -19,6 +19,7 @@ def custom_context(request):
         'color_global': Color.objects.all().order_by('-id'),
         'size_global': Size.objects.all().order_by('-id'),
         'min_max_price': Product.objects.aggregate(Min('price'), Max('price')),
+        'brand_global' : Brand.objects.filter(featured = True)
         
     }
     
