@@ -38,19 +38,19 @@
                     {% else %}
                     <li class="horz-menu">
                         <div class="dropdown show">
-                        <a class="btn dropdown-toggle" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="biolife-icon icon-login"></i>&nbsp;&nbsp;&nbsp;hi,&nbsp;{{user.username}}
+                        <a class="btn dropdown-toggle" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="biolife-icon icon-login"></i>&nbsp;&nbsp;&nbsp;hi,&nbsp;{{user.username}}&nbsp;&nbsp;<i class="fa-solid fa-caret-down"></i>
                          
                         </a>
                       
                         <ul  class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                            <li style="display: flex; justify-content: center;align-items: center; flex-direction: column;font-weight: 700;color: #ff9702;background: transparent;" class="dropdown-item">Profile</li>    
-                            <li style="display: flex; justify-content: center;align-items: center; flex-direction: column;margin-top: 8px;" class="dropdown-item"><a style="color: #ff9702;font-weight: 700;background: transparent;" href="{% url "order-view" %}">Orders</a> </li>
+                            <li style="display: flex; justify-content: center;align-items: center; flex-direction: column;font-weight: 700;color: #ff9702;background: transparent;flex-direction: row;" class="dropdown-item"><i class="fa-solid fa-user"></i>&nbsp;Profile</li>    
+                            <li style="display: flex; justify-content: center;align-items: center; flex-direction: column;margin-top: 8px;" class="dropdown-item"><a style="color: #ff9702;font-weight: 700;background: transparent;flex-direction: row;" href="{% url "order-view" %}"><i class="fa-solid fa-list"></i>&nbsp;Orders</a> </li>
                             <hr style="border: none;
                             height: 2px;
-                            background-color: #ff9702;
+                            background-color: #36454F;
                             font-weight: bold;width: 50%;
                             ">
-                            <li style="display: flex; justify-content: center;align-items: center; flex-direction: column;font-weight: 700;margin-top: -10px;color: #ff9702;margin-bottom: 10px;" class="dropdown-item" > <a style="display: flex; justify-content: center;align-items: center; flex-direction: column;margin-top: 8px;" class="dropdown-item"><a style="color: #ff9702;font-weight: 700;background: transparent;" href="{% url "logout" %}">Logout</a></li>
+                            <li style="display: flex; justify-content: center;align-items: center; flex-direction: column;font-weight: 700;margin-top: -5px;color: #ff9702;margin-bottom: 10px;" class="dropdown-item" > <a style="display: flex; justify-content: center;align-items: center; flex-direction: column;margin-top: -8px;" class="dropdown-item"><a style="color: #ff9702;font-weight: 700;background: transparent;" href="{% url "logout" %}"><i class="fa-solid fa-right-from-bracket"></i>&nbsp;Logout</a></li>
                         </ul>
                       </div>
                     </li>
@@ -63,7 +63,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-3 col-md-2 col-md-6 col-xs-6">
-                    <a href="{% url "home" %}" class="biolife-logo"><img src="{% static 'assets/images/organic-4.png' %}" alt="biolife logo" width="135" height="36"></a>
+                    <a href="{% url "home" %}" class="biolife-logo"><img src="{% static 'assets/images/logo.png' %}" alt="biolife logo" width="135" height="36"></a>
                 </div>
                 <div class="col-lg-6 col-md-7 hidden-sm hidden-xs">
                     <div class="primary-menu">
@@ -100,7 +100,7 @@
                             </li>
                             <li class="menu-item menu-item-has-children has-child">
                                 <a href="#" class="menu-name" data-title="Product">Brands</a>
-                                <ul class="sub-menu">
+                                <ul class="sub-menu" style="width: 150px;">
                                     {% for brand in brand_global|slice:"10" %}
                                     <li class="menu-item"><a href="{% url "brand_detail" brand.slug %}">{{brand.title}}</a></li>
                                     {% endfor %}
@@ -110,12 +110,12 @@
                             </li>
                             <li class="menu-item menu-item-has-children has-child">
                                 <a href="#" class="menu-name" data-title="Product">Vendors</a>
-                                <ul class="sub-menu">
-                                    {% for sub_category in sub_categories_global|slice:"10" %}
-                                    <li class="menu-item"><a href="{% url "product-list-by_category" sub_category.slug %}">{{sub_category.title}}</a></li>
+                                <ul class="sub-menu" style="width: 120px;">
+                                    {% for vendor in vendor_global|slice:"10" %}
+                                    <li class="menu-item"><a href="{% url "vendor_detail" vendor.slug %}">{{vendor.title}}</a></li>
                                     {% endfor %}
                                     <hr style="margin-top: 5px;">
-                                    <li class="menu-item" style="margin-top: -15px;"><a href="{% url "product-list" %}">All Products</a></li>
+                                    <li class="menu-item" style="margin-top: -15px;"><a href="{% url "vendor_list" %}">All Vendors</a></li>
                                 </ul>
                             </li>
                             

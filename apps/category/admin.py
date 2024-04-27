@@ -4,7 +4,7 @@ from .models import *
 
 class Main_CategoryAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ('title',)}
-    list_display = ('title', 'mcategory_icon', 'id' )
+    list_display = ('title','icon_class', 'id' )
 
 
 class CategoryAdmin(admin.ModelAdmin):

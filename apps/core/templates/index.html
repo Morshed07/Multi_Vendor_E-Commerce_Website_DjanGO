@@ -24,11 +24,12 @@
                                 <span class="angle" data-tgleclass="fa fa-caret-down"><i class="fa fa-caret-up" aria-hidden="true"></i></span>
                             </div>
                             <div class="wrap-menu">
-                                {% for m_cat in categories %}
+                                
                                 <ul class="menu clone-main-menu">
+                                    {% for m_cat in categories %}
                                     <li class="menu-item menu-item-has-children has-megamenu">
-                                        <a href="{% url "m_category-details" m_cat.slug %}" class="menu-name" data-title="Fruit & Nut Gifts"><i class="biolife-icon icon-fruits"></i>{{m_cat.title}}</a>
-                                        <div class="wrap-megamenu lg-width-900 md-width-640">
+                                        <a href="{% url "m_category-details" m_cat.slug %}" class="menu-name" data-title="Fruit & Nut Gifts"><i style="font-size: x-large;" class="{{m_cat.icon_class|safe}}"></i>&nbsp;&nbsp;&nbsp;{{m_cat.title}}</a></i>
+                                        <div class="wrap-megamenu lg-width-900 md-width-640" style="width: 700px;">
                                             <div class="mega-content">
                                                 <div class="row">
                                                     {% for cat in m_cat.main_category.all|slice:":2" %}
@@ -45,7 +46,7 @@
                                                     {% endfor %}
                                                     
                                                     <div class="col-lg-6 col-md-4 col-sm-12 lg-padding-left-50 xs-margin-bottom-25 md-margin-bottom-0">
-                                                        <div class="biolife-products-block max-width-270">
+                                                        <div class="biolife-products-block max-width-270" style="width: 180px; height: 350px;">
                                                             <h4 class="menu-title">Bestseller Products</h4>
                                                             <ul class="products-list default-product-style biolife-carousel nav-none-after-1k2 nav-center" data-slick='{"rows":1,"arrows":true,"dots":false,"infinite":false,"speed":400,"slidesMargin":30,"slidesToShow":1, "responsive":[{"breakpoint":767, "settings":{ "arrows": false}}]}' >
                                                                 {% for bestseller_product in bestseller_products|slice:":5" %}
@@ -53,14 +54,14 @@
                                                                     <div class="contain-product none-overlay">
                                                                         <div class="product-thumb">
                                                                             <a href="#" class="link-to-product">
-                                                                                <img src="{{bestseller_product.thumbnail}}" style = "width:270px;height:270px;" alt="dd" width="270" height="270" class="product-thumnail">
+                                                                                <img src="{{bestseller_product.thumbnail}}" style = "width:170px;height:170px;" alt="dd" width="270" height="270" class="product-thumnail">
                                                                             </a>
                                                                         </div>
                                                                         <div class="info">
                                                                             <b class="categories" >{{bestseller_product.category}}</b>
-                                                                            <h4 class="product-title"><a href="#" class="pr-name">{{bestseller_product.title}}</a></h4>
+                                                                            <h4 style="font-size: 15px;" class="product-title"><a href="#" class="pr-name">{{bestseller_product.title}}</a></h4>
                                                                             <div class="price">
-                                                                                <ins><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.price}}</span></ins>
+                                                                                <ins><span style="font-size: 15px;" class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.price}}</span></ins>
                                                                                 {% if bestseller_product.old_price %}
                                                                                 <del><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.old_price}}</span></del>
                                                                                 {% endif %}
@@ -77,10 +78,10 @@
                                                     <div class="col-lg-12 col-md-12 col-sm-12 md-margin-top-9">
                                                         <div class="biolife-brand" >
                                                             <ul class="brands">
-                                                                <li><a href="#"><img src="{% static 'assets/images/megamenu/brand-organic.png' %}" width="161" height="136" alt="organic"></a></li>
-                                                                <li><a href="#"><img src="{% static 'assets/images/megamenu/brand-explore.png' %}" width="160" height="136" alt="explore"></a></li>
-                                                                <li><a href="#"><img src="{% static 'assets/images/megamenu/brand-organic-2.png' %}" width="99" height="136" alt="organic 2"></a></li>
-                                                                <li><a href="#"><img src="{% static 'assets/images/megamenu/brand-eco-teas.png' %}" width="164"  height="136" alt="eco teas"></a></li>
+                                                                <li><a href="#"><img style="height: 120px;width: 100px;" src="{% static 'assets/images/megamenu/brand-organic.png' %}" width="161" height="136" alt="organic"></a></li>
+                                                                <li><a href="#"><img style="height: 120px;width: 100px;" src="{% static 'assets/images/megamenu/brand-explore.png' %}" width="160" height="136" alt="explore"></a></li>
+                                                                <li><a href="#"><img style="height: 120px;width: 100px;" src="{% static 'assets/images/megamenu/brand-organic-2.png' %}" width="99" height="136" alt="organic 2"></a></li>
+                                                                <li><a href="#"><img style="height: 120px;width: 100px;" src="{% static 'assets/images/megamenu/brand-eco-teas.png' %}" width="164"  height="136" alt="eco teas"></a></li>
                                                             </ul>
                                                         </div>
                                                     </div>
@@ -88,9 +89,9 @@
                                             </div>
                                         </div>
                                     </li>
-
+                                    {% endfor %}
                                 </ul>
-                                {% endfor %}
+                                
                             </div>
                         </div>
                     </div>
@@ -98,48 +99,34 @@
                 <div class="col-lg-9 col-md-8 col-xs-12">
                     <div class="main-slide block-slider nav-change hover-main-color type02">
                         <ul class="biolife-carousel" data-slick='{"arrows": true, "dots": false, "slidesMargin": 0, "slidesToShow": 1, "infinite": true, "speed": 800}' >
+                            {% for slider in sliders %}
                             <li>
                                 <div class="slide-contain slider-opt04__layout01 light-version first-slide">
-                                    <div class="media"></div>
+                                    <div class="media-image">
+                                        <img class="media" src="{{slider.image.url}}" alt="">
+                                    </div>
                                     <div class="text-content">
-                                        <i class="first-line">Pomegranate</i>
-                                        <h3 class="second-line">Vegetables 100% Organic</h3>
-                                        <p class="third-line">A blend of freshly squeezed green apple & fruits</p>
+                                        {% if slider.category %}
+                                        <i class="first-line">{{slider.category}}</i>
+                                        {% endif %}
+                                        <h3 class="second-line">{{slider.heading|title}}</h3>
+                                        <p class="third-line">{{slider.title|title}}</p>
                                         <p class="buttons">
-                                            <a href="#" class="btn btn-bold">Shop now</a>
-                                            <a href="#" class="btn btn-thin">View lookbook</a>
+                                            {% if slider.product %}
+                                            <a href="{% url "product-detail" slider.product.slug %}" class="btn btn-bold">Shop now</a>
+                                            {% elif slider.main_category %}
+                                            <a href="{% url "m_category-details" slider.main_category.slug %}" class="btn btn-bold">Shop now</a>
+                                            {% elif slider.brand %}
+                                            <a href="{% url "brand_detail" slider.brand.slug %}" class="btn btn-bold">Shop now</a>
+                                            {% else %}
+                                            <a href="{% url "vendor_detail" slider.vendor.slug %}" class="btn btn-bold">Shop now</a>
+                                            {% endif %}                                           
                                         </p>
                                     </div>
                                 </div>
                             </li>
-                            <li>
-                                <div class="slide-contain slider-opt04__layout01 light-version second-slide">
-                                    <div class="media"></div>
-                                    <div class="text-content">
-                                        <i class="first-line">Pomegranate</i>
-                                        <h3 class="second-line">Vegetables 100% Organic</h3>
-                                        <p class="third-line">A blend of freshly squeezed green apple & fruits</p>
-                                        <p class="buttons">
-                                            <a href="#" class="btn btn-bold">Shop now</a>
-                                            <a href="#" class="btn btn-thin">View lookbook</a>
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="slide-contain slider-opt04__layout01 light-version third-slide">
-                                    <div class="media"></div>
-                                    <div class="text-content">
-                                        <i class="first-line">Pomegranate</i>
-                                        <h3 class="second-line">Vegetables 100% Organic</h3>
-                                        <p class="third-line">A blend of freshly squeezed green apple & fruits</p>
-                                        <p class="buttons">
-                                            <a href="#" class="btn btn-bold">Shop now</a>
-                                            <a href="#" class="btn btn-thin">View lookbook</a>
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
+                            {% endfor %}
+                           
                         </ul>
                     </div>
                 </div>
@@ -151,46 +138,51 @@
         <div class="banner-block sm-margin-bottom-57px xs-margin-top-80px sm-margin-top-30px">
             <div class="container">
                 <ul class="biolife-carousel nav-center-bold nav-none-on-mobile" data-slick='{"rows":1,"arrows":true,"dots":false,"infinite":false,"speed":400,"slidesMargin":30,"slidesToShow":3, "responsive":[{"breakpoint":1200, "settings":{ "slidesToShow": 3}},{"breakpoint":992, "settings":{ "slidesToShow": 2}},{"breakpoint":768, "settings":{ "slidesToShow": 2}}, {"breakpoint":500, "settings":{ "slidesToShow": 1}}]}'>
+                    {% for top_banner in top_ad_banners %}
+                    {% if forloop.counter == 1 %}
                     <li>
-                        <div class="biolife-banner biolife-banner__style-08">
+                        <div class="biolife-banner biolife-banner__style-08" style="background-color: #edf5fd !important;">
                             <div class="banner-contain">
                                 <div class="media">
-                                    <a href="#" class="bn-link"><img src="{% static 'assets/images/home-04/bn_style08.png' %}" width="193" height="185" alt=""></a>
+                                    <a href="{% url "product-detail" top_banner.product.slug %}" class="bn-link"><img src="{{top_banner.image.url}}" width="193" height="185" alt=""></a>
                                 </div>
                                 <div class="text-content">
-                                    <span class="text1">Sumer Fruit</span>
-                                    <b class="text2">100% Pure Natural Fruit Juice</b>
+                                    <span class="text1">{{top_banner.product.category}}</span>
+                                    <b class="text2">{{top_banner.title}}</b>
                                 </div>
                             </div>
                         </div>
                     </li>
+                    {% elif forloop.counter == 2 %}
                     <li>
-                        <div class="biolife-banner biolife-banner__style-09">
-                            <div class="banner-contain">
+                        <div class="biolife-banner biolife-banner__style-08" style="background-color: #e9ebfb!important;">
+                            <div class="banner-contain" >
                                 <div class="media">
-                                    <a href="#" class="bn-link"><img src="{% static 'assets/images/home-04/bn_style09.png' %}" width="191" height="185" alt=""></a>
+                                    <a href="{% url "product-detail" top_banner.product.slug %}" class="bn-link"><img src="{{top_banner.image.url}}" width="193" height="185" alt=""></a>
                                 </div>
                                 <div class="text-content">
-                                    <span class="text1">California</span>
-                                    <b class="text2">Fresh Fruit</b>
-                                    <span class="text3">Association</span>
+                                    <span class="text1">{{top_banner.product.category}}</span>
+                                    <b class="text2">{{top_banner.title|title}}</b>
                                 </div>
                             </div>
                         </div>
                     </li>
+                    {% else %}
                     <li>
-                        <div class="biolife-banner biolife-banner__style-10">
-                            <div class="banner-contain">
+                        <div class="biolife-banner biolife-banner__style-08" style="background-color: #cfedd15c !important;">
+                            <div class="banner-contain" >
                                 <div class="media">
-                                    <a href="#" class="bn-link"><img src="{% static 'assets/images/home-04/bn_style10.png' %}" width="185" height="185" alt=""></a>
+                                    <a href="{% url "product-detail" top_banner.product.slug %}" class="bn-link"><img src="{{top_banner.image.url}}" width="193" height="185" alt=""></a>
                                 </div>
                                 <div class="text-content">
-                                    <span class="text1">Naturally fresh taste</span>
-                                    <p class="text2">With <span>25% Off</span> All Teas</p>
+                                    <span class="text1">{{top_banner.product.category}}</span>
+                                    <b class="text2">{{top_banner.title}}</b>
                                 </div>
                             </div>
                         </div>
                     </li>
+                    {% endif %}
+                    {% endfor %}
                 </ul>
             </div>
         </div>
@@ -199,9 +191,9 @@
         <div class="wrap-category xs-margin-top-80px">
             <div class="container">
                 <div class="biolife-title-box style-02 xs-margin-bottom-33px">
-                    <span class="subtitle">Hot Categories 2019</span>
+                    <span class="subtitle">Hot Categories 2024</span>
                     <h3 class="main-title">Featured Categories</h3>
-                    <p class="desc">Natural food is taken from the world's most modern farms with strict safety cycles</p>
+                    <p class="desc">Discover curated quality, style, and innovation in our selection</p>
                 </div>
                 <ul class="biolife-carousel nav-center-bold nav-none-on-mobile" data-slick='{"arrows":true,"dots":false,"infinite":false,"speed":400,"slidesMargin":30,"slidesToShow":4, "responsive":[{"breakpoint":1200, "settings":{ "slidesToShow": 3}},{"breakpoint":992, "settings":{ "slidesToShow": 3}},{"breakpoint":768, "settings":{ "slidesToShow": 2, "slidesMargin":10}}, {"breakpoint":500, "settings":{ "slidesToShow": 1}}]}'>
                     {% for f_cat in featured_categories %}
@@ -398,7 +390,7 @@
                         <div class="text-content">
                             <span class="sub-line">Special Offer!</span>
                             <b class="first-line">Special discount<br>for all fruit products</b>
-                            <div class="biolife-countdown" data-datetime="2020-01-18 00:00 +00:00"></div>
+                            <div class="biolife-countdown" data-datetime="2024-04-18 00:00 +00:00"></div>
                             <p class="buttons">
                                 <a href="#" class="btn btn-bold">See Offer Now!</a>
                             </p>
@@ -413,50 +405,32 @@
             <div class="row">
                 <div class="col-lg-4 sm-margin-top-60px ">
                     <div class="row">
-                        <div class="col-lg-12 col-md-4 col-sm-6 col-xs-12">
-                            <div class="biolife-banner style-05 biolife-banner__style-05">
-                                <div class="banner-contain">
-                                    <div class="media">
-                                        <a href="#" class="bn-link"><img src="{% static 'assets/images/home-04/bn_style05.png' %}" width="197" height="230" alt=""></a>
-                                    </div>
-                                    <div class="text-content">
-                                        <b class="text1">Mid June Royal Lee cherries</b>
-                                        <b class="text-pr"><span>Only:</span>£8.00</b>
-                                        <a href="#" class="btn btn-shopnow">shop now</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        {% for left_ad_banner in left_ad_banners %}
                         <div class="col-lg-12 col-md-4 col-sm-6 col-xs-12 xs-margin-top-30px sm-margin-top-0 lg-margin-top-30px">
+                            
                             <div class="biolife-banner style-06 biolife-banner__style-06">
-                                <div class="banner-contain">
+                            
+                        
+                           
+                            {% if forloop.counter == 1 %}
+                                <div class="banner-contain"style="background-color: #c2dbd35c;">
+                                    {% elif forloop.counter == 2 %}
+                                    <div class="banner-contain"style="background-color: #efc7c75c;">
+                                        {% else %}
+                                        <div class="banner-contain"style="background-color: #d2c7ef5c;">
+                                    {% endif %}
                                     <div class="media">
-                                        <a href="#" class="bn-link"><img src="{% static 'assets/images/home-04/bn_style06.png' %}" width="214" height="230" alt=""></a>
+                                        <a href="{% url "product-detail" left_ad_banner.product.slug %}" class="bn-link"><img src="{{left_ad_banner.image.url}}" style="width: 214px; height: 230px;" width="214" height="230" alt=""></a>
                                     </div>
                                     <div class="text-content">
-                                        <b class="text1">California</b>
-                                        <b class="text2">Peaches</b>
-                                        <b class="text-pr"><span>Only:</span>£8.00</b>
-                                        <a href="#" class="btn btn-shopnow">shop now</a>
+                                        <b class="text2">{{left_ad_banner.title}}</b>
+                                        <b class="text-pr"><span>Only:</span>£{{left_ad_banner.product.price}}</b>
+                                        <a href="{% url "product-detail" left_ad_banner.product.slug %}" class="btn btn-shopnow">shop now</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-12 col-md-4 col-sm-12 col-xs-12 xs-margin-top-30px md-margin-top-0 lg-margin-top-30px">
-                            <div class="biolife-banner style-07 biolife-banner__style-07">
-                                <div class="banner-contain">
-                                    <div class="media">
-                                        <a href="#" class="bn-link"><img src="{% static 'assets/images/home-04/bn_style07.png' %}" width="204" height="230" alt=""></a>
-                                    </div>
-                                    <div class="text-content">
-                                        <b class="text1">Grapes</b>
-                                        <span class="text2">Make the plate</span>
-                                        <b class="text-pr"><span>Only:</span>£18.00</b>
-                                        <a href="#" class="btn btn-shopnow">shop now</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        {% endfor %}
                     </div>
                 </div>
                 <div class="col-lg-8 sm-margin-top-64px">
@@ -648,7 +622,7 @@
                                         </a>
                                     </div>
                                     <div class="info">
-                                        <h4 class="product-title"><a href="{% url "product-detail" bestseller_product.slug  %}" class="pr-name">{{bestseller_product.title|truncatechars:20}}</a></h4>
+                                        <h4 class="product-title"><a href="{% url "product-detail" bestseller_product.slug  %}" class="pr-name">{{bestseller_product.title|truncatechars:150}}</a></h4>
                                         <div class="price ">
                                             <ins><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.price}}</span></ins>
                                             <del><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.old_price}}</span></del>
@@ -666,232 +640,21 @@
                 </div>
             </div>
         </div>
-
-        <!--Block 09: Blog Post-->
-        <div class="blog-posts xs-margin-top-80px sm-margin-top-61px sm-padding-top-54px xs-padding-bottom-50px">
-            <div class="container">
-                <div class="biolife-title-box link-all">
-                    <h3 class="main-title">Our Latest Articles</h3>
-                    <a href="#" class="blog-link">View All Articles</a>
-                </div>
-                <ul class="biolife-carousel nav-center xs-margin-top-33px nav-none-on-mobile" data-slick='{"rows":1,"arrows":true,"dots":false,"infinite":false,"speed":400,"slidesMargin":30,"slidesToShow":3, "responsive":[{"breakpoint":1200, "settings":{ "slidesToShow": 3}},{"breakpoint":992, "settings":{ "slidesToShow": 2}},{"breakpoint":768, "settings":{ "slidesToShow": 2}},{"breakpoint":600, "settings":{ "slidesToShow": 1}}]}'>
-                    <li>
-                        <div class="post-item style-bottom-info layout-02 ">
-                            <div class="thumbnail">
-                                <a href="#" class="link-to-post"><img src="{% static 'assets/images/our-blog/post-thumb-01.jpg' %}" width="370" height="270" alt=""></a>
-                                <div class="post-date">
-                                    <span class="date">26</span>
-                                    <span class="month">dec</span>
-                                </div>
-                            </div>
-                            <div class="post-content">
-                                <h4 class="post-name"><a href="#" class="linktopost">Ashwagandha: The #1 Herb in the World for Anxiety?</a></h4>
-                                <div class="post-meta">
-                                    <a href="#" class="post-meta__item author"><img src="{% static 'assets/images/home-03/post-author.png' %}" width="28" height="28" alt=""><span>Admin</span></a>
-                                    <a href="#" class="post-meta__item btn liked-count">2<span class="biolife-icon icon-comment"></span></a>
-                                    <a href="#" class="post-meta__item btn comment-count">6<span class="biolife-icon icon-like"></span></a>
-                                    <div class="post-meta__item post-meta__item-social-box">
-                                        <span class="tbn"><i class="fa fa-share-alt" aria-hidden="true"></i></span>
-                                        <div class="inner-content">
-                                            <ul class="socials">
-                                                <li><a href="#" title="twitter" class="socail-btn"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="facebook" class="socail-btn"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="pinterest" class="socail-btn"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="youtube" class="socail-btn"><i class="fa fa-youtube" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="instagram" class="socail-btn"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="excerpt">Did you know that red-staining foods are excellent lymph-movers? In fact, many plants that were historically used as dyes...</p>
-                                <div class="group-buttons">
-                                    <a href="#" class="btn readmore">continue reading</a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="post-item style-bottom-info layout-02">
-                            <div class="thumbnail">
-                                <a href="#" class="link-to-post"><img src="{% static 'assets/images/our-blog/post-thumb-02.jpg' %}" width="370" height="270" alt=""></a>
-                                <div class="post-date">
-                                    <span class="date">26</span>
-                                    <span class="month">dec</span>
-                                </div>
-                            </div>
-                            <div class="post-content">
-                                <h4 class="post-name"><a href="#" class="linktopost">Ashwagandha: The #1 Herb in the World for Anxiety?</a></h4>
-                                <div class="post-meta">
-                                    <a href="#" class="post-meta__item author"><img src="{% static 'assets/images/home-03/post-author.png' %}" width="28" height="28" alt=""><span>Admin</span></a>
-                                    <a href="#" class="post-meta__item btn liked-count">2<span class="biolife-icon icon-comment"></span></a>
-                                    <a href="#" class="post-meta__item btn comment-count">6<span class="biolife-icon icon-like"></span></a>
-                                    <div class="post-meta__item post-meta__item-social-box">
-                                        <span class="tbn"><i class="fa fa-share-alt" aria-hidden="true"></i></span>
-                                        <div class="inner-content">
-                                            <ul class="socials">
-                                                <li><a href="#" title="twitter" class="socail-btn"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="facebook" class="socail-btn"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="pinterest" class="socail-btn"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="youtube" class="socail-btn"><i class="fa fa-youtube" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="instagram" class="socail-btn"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="excerpt">Did you know that red-staining foods are excellent lymph-movers? In fact, many plants that were historically used as dyes...</p>
-                                <div class="group-buttons">
-                                    <a href="#" class="btn readmore">continue reading</a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="post-item style-bottom-info layout-02">
-                            <div class="thumbnail">
-                                <a href="#" class="link-to-post"><img src="{% static 'assets/images/our-blog/post-thumb-04.jpg' %}" width="370" height="270" alt=""></a>
-                                <div class="post-date">
-                                    <span class="date">26</span>
-                                    <span class="month">dec</span>
-                                </div>
-                            </div>
-                            <div class="post-content">
-                                <h4 class="post-name"><a href="#" class="linktopost">Ashwagandha: The #1 Herb in the World for Anxiety?</a></h4>
-                                <div class="post-meta">
-                                    <a href="#" class="post-meta__item author"><img src="{% static 'assets/images/home-03/post-author.png' %}" width="28" height="28" alt=""><span>Admin</span></a>
-                                    <a href="#" class="post-meta__item btn liked-count">2<span class="biolife-icon icon-comment"></span></a>
-                                    <a href="#" class="post-meta__item btn comment-count">6<span class="biolife-icon icon-like"></span></a>
-                                    <div class="post-meta__item post-meta__item-social-box">
-                                        <span class="tbn"><i class="fa fa-share-alt" aria-hidden="true"></i></span>
-                                        <div class="inner-content">
-                                            <ul class="socials">
-                                                <li><a href="#" title="twitter" class="socail-btn"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="facebook" class="socail-btn"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="pinterest" class="socail-btn"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="youtube" class="socail-btn"><i class="fa fa-youtube" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="instagram" class="socail-btn"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="excerpt">Did you know that red-staining foods are excellent lymph-movers? In fact, many plants that were historically used as dyes...</p>
-                                <div class="group-buttons">
-                                    <a href="#" class="btn readmore">continue reading</a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="post-item style-bottom-info layout-02">
-                            <div class="thumbnail">
-                                <a href="#" class="link-to-post"><img src="{% static 'assets/images/our-blog/post-thumb-03.jpg' %}" width="370" height="270" alt=""></a>
-                                <div class="post-date">
-                                    <span class="date">26</span>
-                                    <span class="month">dec</span>
-                                </div>
-                            </div>
-                            <div class="post-content">
-                                <h4 class="post-name"><a href="#" class="linktopost">Ashwagandha: The #1 Herb in the World for Anxiety?</a></h4>
-                                <div class="post-meta">
-                                    <a href="#" class="post-meta__item author"><img src="{% static 'assets/images/home-03/post-author.png' %}" width="28" height="28" alt=""><span>Admin</span></a>
-                                    <a href="#" class="post-meta__item btn liked-count">2<span class="biolife-icon icon-comment"></span></a>
-                                    <a href="#" class="post-meta__item btn comment-count">6<span class="biolife-icon icon-like"></span></a>
-                                    <div class="post-meta__item post-meta__item-social-box">
-                                        <span class="tbn"><i class="fa fa-share-alt" aria-hidden="true"></i></span>
-                                        <div class="inner-content">
-                                            <ul class="socials">
-                                                <li><a href="#" title="twitter" class="socail-btn"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="facebook" class="socail-btn"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="pinterest" class="socail-btn"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="youtube" class="socail-btn"><i class="fa fa-youtube" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="instagram" class="socail-btn"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="excerpt">Did you know that red-staining foods are excellent lymph-movers? In fact, many plants that were historically used as dyes...</p>
-                                <div class="group-buttons">
-                                    <a href="#" class="btn readmore">continue reading</a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="post-item style-bottom-info layout-02">
-                            <div class="thumbnail">
-                                <a href="#" class="link-to-post"><img src="{% static 'assets/images/our-blog/post-thumb-05.jpg' %}" width="370" height="270" alt=""></a>
-                                <div class="post-date">
-                                    <span class="date">26</span>
-                                    <span class="month">dec</span>
-                                </div>
-                            </div>
-                            <div class="post-content">
-                                <h4 class="post-name"><a href="#" class="linktopost">Ashwagandha: The #1 Herb in the World for Anxiety?</a></h4>
-                                <div class="post-meta">
-                                    <a href="#" class="post-meta__item author"><img src="{% static 'assets/images/home-03/post-author.png' %}" width="28" height="28" alt=""><span>Admin</span></a>
-                                    <a href="#" class="post-meta__item btn liked-count">2<span class="biolife-icon icon-comment"></span></a>
-                                    <a href="#" class="post-meta__item btn comment-count">6<span class="biolife-icon icon-like"></span></a>
-                                    <div class="post-meta__item post-meta__item-social-box">
-                                        <span class="tbn"><i class="fa fa-share-alt" aria-hidden="true"></i></span>
-                                        <div class="inner-content">
-                                            <ul class="socials">
-                                                <li><a href="#" title="twitter" class="socail-btn"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="facebook" class="socail-btn"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="pinterest" class="socail-btn"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="youtube" class="socail-btn"><i class="fa fa-youtube" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="instagram" class="socail-btn"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="excerpt">Did you know that red-staining foods are excellent lymph-movers? In fact, many plants that were historically used as dyes...</p>
-                                <div class="group-buttons">
-                                    <a href="#" class="btn readmore">continue reading</a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="post-item style-bottom-info layout-02">
-                            <div class="thumbnail">
-                                <a href="#" class="link-to-post"><img src="{% static 'assets/images/our-blog/post-thumb-06.jpg' %}" width="370" height="270" alt=""></a>
-                                <div class="post-date">
-                                    <span class="date">26</span>
-                                    <span class="month">dec</span>
-                                </div>
-                            </div>
-                            <div class="post-content">
-                                <h4 class="post-name"><a href="#" class="linktopost">Ashwagandha: The #1 Herb in the World for Anxiety?</a></h4>
-                                <div class="post-meta">
-                                    <a href="#" class="post-meta__item author"><img src="{% static 'assets/images/home-03/post-author.png' %}" width="28" height="28" alt=""><span>Admin</span></a>
-                                    <a href="#" class="post-meta__item btn liked-count">2<span class="biolife-icon icon-comment"></span></a>
-                                    <a href="#" class="post-meta__item btn comment-count">6<span class="biolife-icon icon-like"></span></a>
-                                    <div class="post-meta__item post-meta__item-social-box">
-                                        <span class="tbn"><i class="fa fa-share-alt" aria-hidden="true"></i></span>
-                                        <div class="inner-content">
-                                            <ul class="socials">
-                                                <li><a href="#" title="twitter" class="socail-btn"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="facebook" class="socail-btn"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="pinterest" class="socail-btn"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="youtube" class="socail-btn"><i class="fa fa-youtube" aria-hidden="true"></i></a></li>
-                                                <li><a href="#" title="instagram" class="socail-btn"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="excerpt">Did you know that red-staining foods are excellent lymph-movers? In fact, many plants that were historically used as dyes...</p>
-                                <div class="group-buttons">
-                                    <a href="#" class="btn readmore">continue reading</a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
+        <br>
+        <div class="container">
+            <hr>
+        </div>
+        <div class="container">
+            <div class="ending-text" style="display: flex;justify-content: center;align-items: center;flex-direction: column;">
+                <h1>Thank You For Visiting ALLMart</h1>
+                <p>Happy Shopping</p>
             </div>
         </div>
-
+        
     </div>
 
 </div>
+<br><br>
 
 {% endblock content %}
     

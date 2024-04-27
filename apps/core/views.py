@@ -1,9 +1,11 @@
 from django.shortcuts import render
-from apps.category.models import Sub_Category, Main_Category
-from apps.product.models import Product
 from django.views.generic import (
     TemplateView,
 )
+from apps.category.models import Sub_Category, Main_Category
+from apps.product.models import Product
+from apps.banner.models import *
+
 # Create your views here.
 
 
@@ -21,6 +23,9 @@ class HomeView(TemplateView):
                 "top_rated_products" : Product.objects.filter(section__title = 'Top Rated'),  
                 "on_sale_products" : Product.objects.filter(section__title = 'On Sale'),  
                 "bestseller_products" : Product.objects.filter(section__title = 'Best Sellers'),
+                "top_ad_banners" : TopAdBanner.objects.filter(is_active = True).order_by('-id')[:3],
+                "sliders" : Slider.objects.filter(is_active = True).order_by('-id')[:5],
+                "left_ad_banners" : LeftAdBanner.objects.filter(is_active = True).order_by('-id')[:3],
             }
         )
         return context

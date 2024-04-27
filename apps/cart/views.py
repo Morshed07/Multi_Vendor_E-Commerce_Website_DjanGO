@@ -17,9 +17,10 @@ class AddToCartView(View):
             product = get_object_or_404(Product, id=product_id)
             cart = Cart(request)
             cart.update(product.id, 1)  # Assuming always adding one quantity
-            return JsonResponse({'message': 'Product added to cart successfully'})
+            return JsonResponse({'type': 'success', 'message': 'Product added to cart successfully'})
         except Exception as e:
-            return JsonResponse({'message': 'Error adding product to cart' + str(e)}, status=500)
+            return JsonResponse({'type': 'error', 'message': 'Error adding product to cart' + str(e)}, status=500)
+
         
 class CartItemsView(TemplateView):
     template_name = 'cart_detail.html'

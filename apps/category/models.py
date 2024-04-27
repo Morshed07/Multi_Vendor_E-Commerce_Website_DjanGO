@@ -4,13 +4,10 @@ from django.utils.safestring import mark_safe
 class Main_Category(models.Model):
     title  =  models.CharField(max_length= 150, unique=True)
     slug = models.SlugField(max_length=150, unique=True)
-    icon = models.ImageField(upload_to='main_category_icons',null=True, blank=True)
+    icon_class = models.CharField(max_length=150,null=True,blank=True)
     class Meta:
-        ordering = ['title']
+        ordering = ['id']
         verbose_name_plural =  'Main Categories'
-
-    def mcategory_icon(self):
-        return mark_safe('<img src="/media/%s" width = "50" height = "50" />' % (self.icon))
     
     def __str__(self) -> str:
         return self.title
@@ -20,7 +17,7 @@ class Category(models.Model):
     title  = models.CharField(max_length = 150, unique=True)
     slug = models.SlugField(max_length=150, unique=True)
     class Meta:
-        ordering = ['title']
+        ordering = ['-id']
         verbose_name_plural =  'Categories'
 
     def __str__(self) -> str:
@@ -33,7 +30,7 @@ class Sub_Category(models.Model):
     image = models.ImageField(upload_to='sub_category_images', null=True, blank=True)
     is_featured = models.BooleanField(default=True)
     class Meta:
-        ordering = ['title']
+        ordering = ['id']
         verbose_name_plural =  'Sub Categories'
 
     def scategory_image(self):

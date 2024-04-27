@@ -16,6 +16,7 @@ urlpatterns = [
     path('', include('apps.category.urls')),
     path('', include('apps.cart.urls')),
     path('', include('apps.order.urls')),
+    path('', include('apps.banner.urls')),
     
 
 

@@ -91,7 +91,7 @@
                         <ul class="products-list" id="product-list-container">
                             
                             {% for product in products.all %}
-                            <li class="product-item col-lg-4 col-md-4 col-sm-4 col-xs-6">
+                            <li class="product-item col-lg-4 col-md-4 col-sm-4 col-xs-6 product-box">
                                 <div class="contain-product layout-default">
                                     <div class="product-thumb">
                                         <a href="#" class="link-to-product">
@@ -125,7 +125,7 @@
 
                     <div class="biolife-panigations-block">
                         <ul class="panigation-contain">
-                            <button class="btn btn-info">Load More</button>
+                            <button id="loadmore" data-total="{{total_products}}" data-limit="3" style="background-color: black;color: aliceblue;" class="btn btn-dark">Load More&nbsp;<i class="fa fa-sync load-more-icon"></i></button>
                         </ul>
                     </div>
 

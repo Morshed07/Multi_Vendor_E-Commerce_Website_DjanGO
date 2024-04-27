@@ -20,9 +20,16 @@ class ProductListView(ListView):
     context_object_name = 'products'
 
     def get_queryset(self):
-        # Return all products
-        queryset = Product.objects.all().order_by('-id')
+        # Return a limited queryset of products
+        queryset = Product.objects.all().order_by('-id')[:12]
         return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Add the total count of products to the context
+        context['total_products'] = Product.objects.count()
+        return context
+
 
 class ProductListByCategoryView(ListView):
     model = Product
@@ -53,7 +60,45 @@ class ProductDetail(DetailView):
         context = super().get_context_data(**kwargs)
         context['related_products'] = self.get_object().related
         return context
-    
+class BrandListView(ListView):
+    model = Brand
+    template_name = 'brand/brand_list.html'
+    context_object_name = 'brands'
+
+    def get_queryset(self):
+        queryset = Brand.objects.filter(featured = True)
+        return queryset
+
+class BrandDetailView(DetailView):
+    model = Brand
+    slug_url_kwarg = 'slug'
+    template_name = 'brand/brand_detail.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        brand = self.get_object()
+        context['products'] = brand.products.all()  # Assuming there's a related name 'products' for the brand-product relationship
+        return context
+
+class VendorListView(ListView):
+    model = Vendor
+    template_name = 'vendor/vendor_list.html'
+    context_object_name = 'vendors'
+
+    def get_queryset(self):
+        queryset = Vendor.objects.filter(featured = True)
+        return queryset
+
+class VendorDetailView(DetailView):
+    model = Vendor
+    slug_url_kwarg = 'slug'
+    template_name = 'vendor/vendor_detail.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        vendor = self.get_object()
+        context['products'] = vendor.products.all()  # Assuming there's a related name 'products' for the brand-product relationship
+        return context   
 
 class FilterProductsView(View):
     def get(self, request):
@@ -90,24 +135,14 @@ class FilterProductsView(View):
         # Return JSON response with filtered product list HTML
         return JsonResponse({'data': product_list_html})
 
-class BrandListView(ListView):
-    model = Brand
-    template_name = 'brand/brand_list.html'
-    context_object_name = 'brands'
-
-    def get_queryset(self):
-        queryset = Brand.objects.filter(featured = True)
-        return queryset
-
-class BrandDetailView(DetailView):
-    model = Brand
-    slug_url_kwarg = 'slug'
-    template_name = 'brand/brand_detail.html'
-    context_object_name = 'products'
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        brand = self.get_object()
-        context['products'] = brand.products.all()  # Assuming there's a related name 'products' for the brand-product relationship
-        return context
-    
+class LoadMoreProducts(View):
+    def get(self, request):
+        offset = int(request.GET['offset'])
+        limit = int(request.GET['limit'])
+        
+        # Retrieve all products
+        all_products = Product.objects.all().order_by('-id')[offset:offset+limit]
+        product_list_html = render_to_string('ajax/product-list.html', {'products': all_products})
+        
+        # Return JSON response with filtered product list HTML
+        return JsonResponse({'data': product_list_html})

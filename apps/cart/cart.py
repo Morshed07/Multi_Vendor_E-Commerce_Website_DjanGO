@@ -14,10 +14,8 @@ class Cart(object):
         # self.coupon = self.session[self.coupon_id] = coupon if coupon else None
         self.shipping_charge = 10  # Example shipping charge
         self.tax_rate = 0.02
-
+    
         
-
-
     def update(self,product_id,quantity=1):
         product = Product.objects.get(id=product_id)
         self.session[self.cart_id].setdefault(str(product_id),{'quantity':0})

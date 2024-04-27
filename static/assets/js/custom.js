@@ -1,6 +1,34 @@
-function changeSize(size) {
-    document.getElementById('sizeInput').value = size;
+////showtoast
+// Define the showToast function globally
+function showToast(type, message) {
+    let icon;
+    if (type === 'success') {
+        icon = 'fa-solid fa-circle-check';
+    } else if (type === 'error') {
+        icon = 'fa-solid fa-circle-exclamation';
+    } else if (type === 'warning') {
+        icon = 'fa-solid fa-triangle-exclamation';
+    } else if (type === 'info') {
+        icon = 'fa-solid fa-circle-info';
+    }
+
+    let notifications = document.querySelector('.notifications');
+    let newToast = document.createElement('div');
+    newToast.innerHTML = `
+        <div class="toast ${type}">
+            <i class="${icon}"></i>
+            <div class="content">
+                <div class="title">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+                <span>${message}</span>
+            </div>
+            <i class="fa-solid fa-xmark" onclick="(this.parentElement).remove()"></i>
+        </div>`;
+    notifications.appendChild(newToast);
+    newToast.timeOut = setTimeout(
+        () => newToast.remove(), 5000
+    );
 }
+
 $(document).ready(function() {
     // Increment quantity
     $(document).on('click', '.btn-up', function(e) {
@@ -36,16 +64,10 @@ $(document).ready(function() {
         type: 'POST',
         dataType: 'json',
         success: function(response) {
-            var message = response.message; // Extract the message from the JSON response
-    
-            // Check if message is defined before using it
-            if (message) {
-                // Display the message in an Alertify alert
-                alertify.success( message);
-            } else {
-                alertify.alert('Error', 'Message not found in JSON response');
+            showToast(response.type, response.message);
+            if (response.type === 'success') {
+                $('#cart-container').load(location.href + ' #cart-container');
             }
-            $('#cart-container').load(location.href + ' #cart-container');
         },
         error: function(xhr, status, error) {
             alert('Error: ' + error);
@@ -81,6 +103,7 @@ $(document).ready(function() {
             success: function(response) {
                 // Update the cart item display and recalcul
                 $('.cart-data').load(location.href + ' .cart-data');
+                showToast('error', 'Cart item updated successfully');
             },
             error: function(xhr, status, error) {
                 alert('Error updating quantity: ' + error);
@@ -367,3 +390,36 @@ for (let i = 0; i < priceInputvalue.length; i++) {
         }); 
     } 
 }
+
+// load more products
+
+$(document).ready(function(){
+    $("#loadmore").on('click', function(){
+        var currentProducts = $(".product-box").length;
+        // var nextProducts = currentProducts + 4;
+        var limit = $(this).attr('data-limit');
+        var total = $(this).attr('data-total');
+        $.ajax({
+            url: '/load-more-products/',
+            data: {
+                limit : limit,
+                offset : currentProducts,
+            },
+            dataType: 'json',
+            beforeSend: function(){
+                $("#loadmore").attr('disabled',true);
+                $(".load-more-icon").addClass("fa-spin");
+            },
+            success: function(response) {
+                $("#product-list-container").append(response.data);
+                $("#loadmore").attr('disabled', false);
+                $(".load-more-icon").removeClass('fa-spin', true);
+            
+                var totalShowing = $(".product-box").length;
+                if (totalShowing == total) {
+                    $("#loadmore").hide();
+                }
+            }
+        });
+    });
+});
