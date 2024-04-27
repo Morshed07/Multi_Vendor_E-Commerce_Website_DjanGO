@@ -70,7 +70,7 @@
                         <ul class="menu biolife-menu clone-main-menu clone-primary-menu" id="primary-menu" data-menuname="main menu">
                             <li class="menu-item"><a href="{% url "home" %}">Home</a></li>
                             <li class="menu-item menu-item-has-children has-megamenu">
-                                <a href="#" class="menu-name" data-title="Shop" >Menu</a>
+                                <a style="cursor: pointer;" class="menu-name" data-title="Shop" >Menu</a>
                                 <div class="wrap-megamenu lg-width-900 md-width-750">
                                     <div class="mega-content">
                                         {% for category in categories_global|slice:"4" %}

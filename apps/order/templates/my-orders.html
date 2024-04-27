@@ -11,13 +11,14 @@
        
         <header class="card-header" style="text-align:center; font-size: 21px"> My Orders / Tracking </header>
         <br>
+        <h1>hello</h1>
         {% for order in orders %}
         <article class="card">
             <div class="card-body">
-
                 
+                {% for orderitem in order.orderitems.all %}
                 <ul class="row" style="margin-left:20px;margin-top:20px;">
-                    {% for orderitem in order.orderitems.all %}
+                    
                     <li class="col-md-4">
                         <figure class="itemside mb-3">
                             <div class="aside"><img src="{{orderitem.product.thumbnail}}" class="img-sm border"></div>
@@ -37,9 +38,9 @@
                         </div> <br>
                         {% comment %} <h4><a style="text-decoration:none;" href="invoice_link"><button class="btn btn-danger btn-sm">Download Invoice</button></a></h4> {% endcomment %}
                     </li>
-                    {% endfor %}
+                    
                 </ul>
-               
+                {% endfor %}
                 <hr>
 
                 <div class="track">
