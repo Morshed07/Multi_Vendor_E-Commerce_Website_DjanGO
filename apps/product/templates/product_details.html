@@ -1,7 +1,7 @@
 {% extends "layouts/base.html" %}
 {% load static %}
 
-
+{% block title %} product detail page {% endblock title %}
 {% block content %}
 
  <!--Hero Section-->
@@ -52,9 +52,12 @@
                     <div class="product-attribute">
                         <h3 class="title">{{product.title}}</h3>
                         <div class="rating">
-                            <p class="star-rating"><span class="width-80percent"></span></p>
-                            <span class="review-count">(04 Reviews)</span>
-                            <span class="qa-text">Q&A</span>
+                            {% if average_rating_percentage %}
+                            <p class="star-rating"><span class="width-{{average_rating_percentage}}percent"></span></p>
+                            {% else %}
+                            <p class="star-rating"></p>
+                            {% endif %}
+                            <span class="review-count">({{reviews.count}} Reviews)</span>
                             <b class="category">By: {{product.brand}}</b>
                         </div>
                         <span class="sku">Sku: #{{product.sku}}</span>
@@ -91,39 +94,41 @@
                             <p style="text-transform: capitalize; font-size: 16px; " class="shipping-day">Tags : {% for tag in product.tags.all %} <a style="text-transform: lowercase;" href="">#{{tag.name}}</a> {% endfor %}</p>
                         </div>
                         <div style="margin-top: 20px;
-                        width: 20%;display: flex;background-color: #2b2b2b;justify-content: center;align-items: center;border-bottom-right-radius: 10px;border-top-left-radius: 10px;"><h5 style="position: relative;display: flex;font-size: 1.3rem;color: #ffffff;font-weight: blod;font-weight: 700;">In Stock</h5></div>
+                        width: 20%;display: flex;background-color: #2b2b2b;justify-content: center;align-items: center;border-bottom-right-radius: 10px;border-top-left-radius: 10px;">
+                        {% if product.quantity == 0 %}
+                        <h5 style="position: relative;display: flex;font-size: 1.3rem;color: #ffffff;font-weight: blod;font-weight: 700;">Out Of Stock</h5>
+                        {% else %}
+                        <h5 style="position: relative;display: flex;font-size: 1.3rem;color: #ffffff;font-weight: blod;font-weight: 700;">In Stock</h5>
+                        {% endif %}</div>
                         
                     </div>
                     <div class="action-form">
-                        <div class="quantity-box">
+                        {% comment %} <div class="quantity-box">
                             <span class="title">Quantity:</span>
                             <div class="qty-input">
-                                <input type="text" name="qty12554" value="1" data-max_value="20" data-min_value="1" data-step="1">
-                                <a href="#" class="qty-btn btn-up"><i class="fa fa-caret-up" aria-hidden="true"></i></a>
-                                <a href="#" class="qty-btn btn-down"><i class="fa fa-caret-down" aria-hidden="true"></i></a>
+                                {% csrf_token %}
+                                <input type="hidden" class="product_id" value="{{product.id}}">
+                                <input type="text" name="qty12554" class="prod_qty" {% if product.quantity == 0 %}value="0"{% else %}value="1"{% endif %}  data-max_value="20" data-min_value="1" data-step="1">
+                                <a href="#" class="qty-btn btn-up" id="change-qty"><i class="fa fa-caret-up" aria-hidden="true"></i></a>
+                                <a href="#" class="qty-btn btn-down" id="change-qty"><i class="fa fa-caret-down" aria-hidden="true"></i></a>
                             </div>
-                        </div>
+                        </div> {% endcomment %}
                         <div class="total-price-contain">
-                            <span class="title">Total Price:</span>
-                            <p class="price">£199.99</p>
+                            <span class="title">Price:</span>
+                            <p class="price">£{{product.price}}</p>
                         </div>
                         <div class="buttons">
+                            {% if not product.quantity == 0 %}
                             <a href="#" class="btn add-to-cart-btn" data-product-id="{{ product.id }}">add to cart</a>
+                            {% else %}
+
+                            {% endif %}
                             <p class="pull-row">
                                 <a href="#" class="btn wishlist-btn">wishlist</a>
-                                <a href="#" class="btn compare-btn">compare</a>
+                                
                             </p>
                         </div>
-                        <div class="location-shipping-to">
-                            <span class="title">Ship to:</span>
-                            <select name="shipping_to" class="country">
-                                <option value="-1">Select Country</option>
-                                <option value="america">America</option>
-                                <option value="france">France</option>
-                                <option value="germany">Germany</option>
-                                <option value="japan">Japan</option>
-                            </select>
-                        </div>
+                        
                         <div class="social-media">
                             <ul class="social-list">
                                 <li><a href="#" class="social-link"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
@@ -151,7 +156,7 @@
                             <li class="tab-element active"><a href="#tab_1st" class="tab-link">Products Descriptions</a></li>
                             <li class="tab-element" ><a href="#tab_2nd" class="tab-link">Addtional information</a></li>
                             <li class="tab-element" ><a href="#tab_3rd" class="tab-link">Shipping & Delivery</a></li>
-                            <li class="tab-element" ><a href="#tab_4th" class="tab-link">Customer Reviews <sup>(3)</sup></a></li>
+                            <li class="tab-element" ><a href="#tab_4th" class="tab-link">Customer Reviews <sup>({{total_reviews}})</sup></a></li>
                         </ul>
                     </div>
                     <div class="tab-content">
@@ -225,171 +230,96 @@
                             </div>
                         </div>
                         <div id="tab_4th" class="tab-contain review-tab">
-                            <div class="container">
+                            <div class="container" id="review_section">
                                 <div class="row">
                                     <div class="col-lg-5 col-md-5 col-sm-6 col-xs-12">
                                         <div class="rating-info">
-                                            <p class="index"><strong class="rating">4.4</strong>out of 5</p>
-                                            <div class="rating"><p class="star-rating"><span class="width-80percent"></span></p></div>
-                                            <p class="see-all">See all 68 reviews</p>
-                                            <ul class="options">
-                                                <li>
-                                                    <div class="detail-for">
-                                                        <span class="option-name">5stars</span>
-                                                        <span class="progres">
-                                                            <span class="line-100percent"><span class="percent width-90percent"></span></span>
-                                                        </span>
-                                                        <span class="number">90</span>
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div class="detail-for">
-                                                        <span class="option-name">4stars</span>
-                                                        <span class="progres">
-                                                            <span class="line-100percent"><span class="percent width-30percent"></span></span>
-                                                        </span>
-                                                        <span class="number">30</span>
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div class="detail-for">
-                                                        <span class="option-name">3stars</span>
-                                                        <span class="progres">
-                                                            <span class="line-100percent"><span class="percent width-40percent"></span></span>
-                                                        </span>
-                                                        <span class="number">40</span>
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div class="detail-for">
-                                                        <span class="option-name">2stars</span>
-                                                        <span class="progres">
-                                                            <span class="line-100percent"><span class="percent width-20percent"></span></span>
-                                                        </span>
-                                                        <span class="number">20</span>
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div class="detail-for">
-                                                        <span class="option-name">1star</span>
-                                                        <span class="progres">
-                                                            <span class="line-100percent"><span class="percent width-10percent"></span></span>
-                                                        </span>
-                                                        <span class="number">10</span>
-                                                    </div>
-                                                </li>
-                                            </ul>
+                                            {% if average_rating %}
+                                            <p class="index"><strong class="rating">{{average_rating|floatformat:1}}</strong>out of 5</p>
+                                            {% else %}
+                                            <p class="index"><strong class="rating">0</strong>out of 5</p>
+                                            {% endif %}
+                                            {% if average_rating_percentage %}
+                                            <div class="rating"><p class="star-rating"><span class="width-{{average_rating_percentage}}percent"></span></p></div>
+                                            {% else %}
+                                            <div class="rating"><p class="star-rating"></p></div>
+                                            {% endif %}
+                                            <p class="see-all">See all {{reviews.count}} reviews</p>
+                                            
                                         </div>
                                     </div>
                                     <div class="col-lg-7 col-md-7 col-sm-6 col-xs-12">
                                         <div class="review-form-wrapper">
                                             <span class="title">Submit your review</span>
-                                            <form action="#" name="frm-review" method="post">
+                                            <form action="{% url "add_review" product.id %}" id= "review_form" name="frm-review" method="POST">
+                                                {% csrf_token %}
                                                 <div class="comment-form-rating">
-                                                    <label>1. Your rating of this products:</label>
+                                                    <label>Your rating of this products:</label>
                                                     <p class="stars">
                                                         <span>
-                                                            <a class="btn-rating" data-value="star-1" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
-                                                            <a class="btn-rating" data-value="star-2" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
-                                                            <a class="btn-rating" data-value="star-3" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
-                                                            <a class="btn-rating" data-value="star-4" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
-                                                            <a class="btn-rating" data-value="star-5" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
+                                                            <a class="btn-rating" name="rating" data-value="1" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
+                                                            <a class="btn-rating" name="rating" data-value="2" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
+                                                            <a class="btn-rating" name="rating" data-value="3" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
+                                                            <a class="btn-rating" name="rating" data-value="4" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
+                                                            <a class="btn-rating" name="rating" data-value="5" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
                                                         </span>
                                                     </p>
                                                 </div>
-                                                <p class="form-row wide-half">
-                                                    <input type="text" name="name" value="" placeholder="Your name">
-                                                </p>
-                                                <p class="form-row wide-half">
-                                                    <input type="email" name="email" value="" placeholder="Email address">
-                                                </p>
+                                                <input type="hidden" id="rating-input" name="rating" value="">
                                                 <p class="form-row">
                                                     <textarea name="comment" id="txt-comment" cols="30" rows="10" placeholder="Write your review here..."></textarea>
                                                 </p>
+                                                {% if user.is_authenticated %}
+                                                {% if user_has_purchased %}
+                                                {% if not user_reviewed %}
                                                 <p class="form-row">
-                                                    <button type="submit" name="submit">submit review</button>
+                                                    <button type="submit"  name="submit">submit review</button>
                                                 </p>
+                                                {% else %}
+                                                <p>You have already reviewed this product.</p>
+                                                {% endif %}
+                                                {% else %}
+                                                <p>You must purchase this product before you can review it.</p>
+                                                {% endif %}
+                                                {% endif %}
                                             </form>
                                         </div>
                                     </div>
                                 </div>
                                 <div id="comments">
                                     <ol class="commentlist">
+                                        {% for review in reviews %}
                                         <li class="review">
                                             <div class="comment-container">
                                                 <div class="row">
+                                                    
                                                     <div class="comment-content col-lg-8 col-md-9 col-sm-8 col-xs-12">
-                                                        <p class="comment-in"><span class="post-name">Quality is our way of life</span><span class="post-date">01/04/2018</span></p>
-                                                        <div class="rating"><p class="star-rating"><span class="width-80percent"></span></p></div>
-                                                        <p class="author">by: <b>Shop organic</b></p>
-                                                        <p class="comment-text">There are few things in life that please people more than the succulence of quality fresh fruit and vegetables.  At Fresh Fruits we work to deliver the world’s freshest, choicest, and juiciest produce to discerning customers across the UAE and GCC.</p>
+                                                        <p class="comment-in"><span class="post-date">{{review.created_at}}</span></p>
+                                                        <div class="rating"><p class="star-rating"><span class="width-{{review.rating_percentage|floatformat:0}}percent"></span></p></div>
+                                                     
+                                                        <p class="author">by: <b>{{review.user.username}}</b></p>
+                                                        <p class="comment-text">{{review.comment}}</p>
                                                     </div>
+                                                    
                                                     <div class="comment-review-form col-lg-3 col-lg-offset-1 col-md-3 col-sm-4 col-xs-12">
                                                         <span class="title">Was this review helpful?</span>
                                                         <ul class="actions">
-                                                            <li><a href="#" class="btn-act like" data-type="like"><i class="fa fa-thumbs-up" aria-hidden="true"></i>Yes (100)</a></li>
-                                                            <li><a href="#" class="btn-act hate" data-type="dislike"><i class="fa fa-thumbs-down" aria-hidden="true"></i>No (20)</a></li>
-                                                            <li><a href="#" class="btn-act report" data-type="dislike"><i class="fa fa-flag" aria-hidden="true"></i>Report</a></li>
+                                                            <li><a href="#" class="btn-act like" data-type="like" data-review-id="{{ review.id }}"><i class="fa fa-thumbs-up" aria-hidden="true"></i>Yes (<span class="like-count">0</span>)</a></li>
+                                                            <li><a href="#" class="btn-act dislike" data-type="dislike" data-review-id="{{ review.id }}"><i class="fa fa-thumbs-down" aria-hidden="true"></i>No (<span class="dislike-count">0</span>)</a></li>
+                                                           
                                                         </ul>
                                                     </div>
                                                 </div>
                                             </div>
                                         </li>
-                                        <li class="review">
-                                            <div class="comment-container">
-                                                <div class="row">
-                                                    <div class="comment-content col-lg-8 col-md-9 col-sm-8 col-xs-12">
-                                                        <p class="comment-in"><span class="post-name">Quality is our way of life</span><span class="post-date">01/04/2018</span></p>
-                                                        <div class="rating"><p class="star-rating"><span class="width-80percent"></span></p></div>
-                                                        <p class="author">by: <b>Shop organic</b></p>
-                                                        <p class="comment-text">There are few things in life that please people more than the succulence of quality fresh fruit and vegetables.  At Fresh Fruits we work to deliver the world’s freshest, choicest, and juiciest produce to discerning customers across the UAE and GCC.</p>
-                                                    </div>
-                                                    <div class="comment-review-form col-lg-3 col-lg-offset-1 col-md-3 col-sm-4 col-xs-12">
-                                                        <span class="title">Was this review helpful?</span>
-                                                        <ul class="actions">
-                                                            <li><a href="#" class="btn-act like" data-type="like"><i class="fa fa-thumbs-up" aria-hidden="true"></i>Yes (100)</a></li>
-                                                            <li><a href="#" class="btn-act hate" data-type="dislike"><i class="fa fa-thumbs-down" aria-hidden="true"></i>No (20)</a></li>
-                                                            <li><a href="#" class="btn-act report" data-type="dislike"><i class="fa fa-flag" aria-hidden="true"></i>Report</a></li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li class="review">
-                                            <div class="comment-container">
-                                                <div class="row">
-                                                    <div class="comment-content col-lg-8 col-md-9 col-sm-8 col-xs-12">
-                                                        <p class="comment-in"><span class="post-name">Quality is our way of life</span><span class="post-date">01/04/2018</span></p>
-                                                        <div class="rating"><p class="star-rating"><span class="width-80percent"></span></p></div>
-                                                        <p class="author">by: <b>Shop organic</b></p>
-                                                        <p class="comment-text">There are few things in life that please people more than the succulence of quality fresh fruit and vegetables.  At Fresh Fruits we work to deliver the world’s freshest, choicest, and juiciest produce to discerning customers across the UAE and GCC.</p>
-                                                    </div>
-                                                    <div class="comment-review-form col-lg-3 col-lg-offset-1 col-md-3 col-sm-4 col-xs-12">
-                                                        <span class="title">Was this review helpful?</span>
-                                                        <ul class="actions">
-                                                            <li><a href="#" class="btn-act like" data-type="like"><i class="fa fa-thumbs-up" aria-hidden="true"></i>Yes (100)</a></li>
-                                                            <li><a href="#" class="btn-act hate" data-type="dislike"><i class="fa fa-thumbs-down" aria-hidden="true"></i>No (20)</a></li>
-                                                            <li><a href="#" class="btn-act report" data-type="dislike"><i class="fa fa-flag" aria-hidden="true"></i>Report</a></li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
+                                        {% endfor %}
                                     </ol>
-                                    <div class="biolife-panigations-block version-2">
-                                        <ul class="panigation-contain">
-                                            <li><span class="current-page">1</span></li>
-                                            <li><a href="#" class="link-page">2</a></li>
-                                            <li><a href="#" class="link-page">3</a></li>
-                                            <li><span class="sep">....</span></li>
-                                            <li><a href="#" class="link-page">20</a></li>
-                                            <li><a href="#" class="link-page next"><i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
-                                        </ul>
-                                        <div class="result-count">
-                                            <p class="txt-count"><b>1-5</b> of <b>126</b> reviews</p>
-                                            <a href="#" class="link-to">See all<i class="fa fa-caret-right" aria-hidden="true"></i></a>
-                                        </div>
-                                    </div>
+
+
+                                    {% comment %} pagination {% endcomment %}
+
+
+
                                 </div>
                             </div>
                         </div>

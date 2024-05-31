@@ -18,12 +18,18 @@ class Order(models.Model):
     country = models.CharField(max_length = 50)
     zip_code = models.CharField(max_length = 50)
     total_price = models.IntegerField(null = False)
+    coupon = models.CharField(max_length=150, blank= True, null= True)
     payment_method = models.CharField(max_length=150, null=False)
     payment_id = models.CharField(max_length=200, null=True, blank = True)
-    
+    payment_status_choices = (
+        ('Not Paid', 'Not Paid'),
+        ('Paid', 'Paid'),
+    )
+    payment_status = models.CharField(max_length=250 , choices=payment_status_choices, default='Not Paid')
+    payable_amount = models.CharField(max_length=250, blank= True, null= True)
     orderstatus = (
         ('Pending','Pending'),
-        ('Order Confirm', 'Order Confirm'),
+        ('Order Confirmed', 'Order Confirmed'),
         ('Out for Delivery','Out For Delivery'),
         ('Delivered', 'Delivered')
     )
@@ -31,7 +37,7 @@ class Order(models.Model):
     tracking_no = ShortUUIDField(
         length=10,
         max_length=40,
-        alphabet="1234567890",
+        alphabet="1234567890NAYEEM",
     )
     # date and time of the order placement
     created_at = models.DateTimeField(auto_now_add= True)

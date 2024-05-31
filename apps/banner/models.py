@@ -8,7 +8,7 @@ class Slider(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE,null=True,blank=True)
     main_category = models.ForeignKey(Main_Category, on_delete= models.CASCADE,null=True,blank=True)
     brand = models.ForeignKey(Brand, on_delete=models.CASCADE,null=True,blank=True)
-    vendor  =  models.ForeignKey(Vendor, on_delete=models.CASCADE,null=True,blank=True)
+    # vendor  =  models.ForeignKey(Vendor, on_delete=models.CASCADE,null=True,blank=True)
     category = models.CharField(max_length=50,null= True, blank= True)
     heading = models.CharField(max_length= 100)
     title = models.CharField(max_length=150,null=True,blank=True)

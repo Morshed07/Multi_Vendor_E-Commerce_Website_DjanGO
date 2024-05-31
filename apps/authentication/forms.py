@@ -2,7 +2,7 @@ import threading
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import PasswordResetForm
-
+from .models import Profile
 
 User = get_user_model()
 
@@ -189,3 +189,18 @@ class ResetPasswordConfirmForm(forms.Form):
             self.user.save()
 
         return self.user
+    
+class ProfileForm(forms.ModelForm):
+    first_name = forms.CharField(widget=forms.TextInput(attrs={"placeholder": "First Name"}))
+    last_name = forms.CharField(widget=forms.TextInput(attrs={"placeholder": "Last Name"}))
+    email = forms.EmailField(widget=forms.EmailInput(attrs={"placeholder": "Email"}))
+    phone = forms.CharField(widget=forms.TextInput(attrs={"placeholder": "Phone Number"}))
+    address = forms.CharField(widget=forms.Textarea(attrs={"placeholder": "Address"}))
+    city = forms.CharField(widget=forms.TextInput(attrs={"placeholder": "City"}))
+    state = forms.CharField(widget=forms.TextInput(attrs={"placeholder": "State"}))
+    country = forms.CharField(widget=forms.TextInput(attrs={"placeholder": "Country"}))
+    zip_code = forms.CharField(widget=forms.TextInput(attrs={"placeholder": "Zip Code"}))
+
+    class Meta:
+        model = Profile
+        fields = "__all__"

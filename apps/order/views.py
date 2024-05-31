@@ -3,9 +3,11 @@ from django.views.generic import (
     TemplateView,
     View
 )
-from django.views.decorators.csrf import csrf_exempt
-from django.utils.decorators import method_decorator
 from django.http import JsonResponse
+from django.conf import settings
+from django.views.decorators.csrf import csrf_exempt
+import json
+import stripe
 from .models import *
 from apps.cart.cart import Cart
 from apps.product.models import Product
@@ -15,11 +17,12 @@ from .models import Order
 
 class CheckoutView(TemplateView):
     template_name = 'checkout.html'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['stripe_publishable_key'] = settings.STRIPE_PUBLISHABLE_KEY
+        return context
 
-
-
-
-class PlaceOrder(View):
+class CODPlaceOrder(View):
     def post(self, request, *args, **kwargs):
         if request.method == "POST":
             user = request.user
@@ -67,6 +70,71 @@ class PlaceOrder(View):
             
         else:
             return JsonResponse({'error': 'Invalid request method'}, status=400)
+        
+@csrf_exempt
+def stripe_session_checkout(request):
+    data = json.loads(request.body)
+    cart = Cart(request).cart
+    product_ids = list(cart.keys())
+    products = Product.objects.filter(id__in=product_ids)
+
+    items = []
+    total_price = 0
+    
+    
+    for product in products:
+        quantity = cart[str(product.id)]['quantity']
+        total_price += int(quantity) * int(product.price)
+
+        items.append({
+            'price_data': {
+                'currency': 'USD',
+                'product_data': {
+                    'name': product.title
+                },
+                'unit_amount': int(product.price) * 100
+            },
+            'quantity': quantity
+        })
+    stripe.api_key = settings.STRIPE_SECRET_KEY
+    session = stripe.checkout.Session.create(
+        payment_method_types = ['card'],
+        line_items=items,
+        mode='payment',
+        success_url='https://localhost:8000/order-view/',
+        cancel_url='https://localhost:8000/',
+    )
+    payment_intent = session.payment_intent
+    order = Order.objects.create(
+        user = request.user,
+        first_name = data['f_name'],
+        last_name = data['l_name'],
+        email = data['email'],
+        mobile_number = data['mobile_number'],
+        address = data['address'],
+        city = data['city'],
+        state = data['state'],
+        country = data['country'],
+        zip_code = data['zip'],
+        payment_method = data['payment_method'],
+        total_price = total_price,
+        payment_status = 'Paid'
+    )
+    cart = Cart(request).cart
+    products = Product.objects.filter(id__in=list(cart.keys()))
+    for product in products:
+        order_item = OrderItem.objects.create(
+            order=order, 
+            product=product, 
+            quantity=cart[str(product.id)]['quantity'],
+            price = product.price
+            )
+        order_item.save()
+
+        product.quantity -= cart[str(product.id)]['quantity']
+        product.save()
+    cart.clear()
+    return JsonResponse({'session': session, 'order':payment_intent})
 
 class OrdersDetailView(TemplateView):
     template_name = 'my-orders.html'

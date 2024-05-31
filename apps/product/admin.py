@@ -9,9 +9,9 @@ class BrandAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ('title',)}
     list_display = ['title','brand_icons','featured']
 
-class VendorAdmin(admin.ModelAdmin):
-    prepopulated_fields = {"slug": ('title',)}
-    list_display = ['title','vendor_image','varified','featured','phone','email']
+# class VendorAdmin(admin.ModelAdmin):
+#     prepopulated_fields = {"slug": ('title',)}
+#     list_display = ['title','vendor_image','varified','featured','phone','email']
 
 class SizeAdmin(admin.ModelAdmin):
     list_display = ['size']
@@ -29,7 +29,11 @@ class ProductAdmin(admin.ModelAdmin):
     ]
     prepopulated_fields = {"slug": ('title',)}
     list_display = ['title','price','in_stock','featured']
-    
+
+class ProductReviewAdmin(admin.ModelAdmin):
+    list_display = ('product', 'user', 'rating', 'created_at')
+    list_filter = ('rating', 'created_at', 'product')
+    search_fields = ('product__name', 'user__username', 'review_text')
 
 class SectionAdmin(admin.ModelAdmin):
     list_display = ['title']
@@ -39,4 +43,5 @@ admin.site.register(Section, SectionAdmin)
 admin.site.register(Size, SizeAdmin)
 admin.site.register(Color, ColorAdmin)
 admin.site.register(Brand, BrandAdmin)
-admin.site.register(Vendor, VendorAdmin)
+# admin.site.register(Vendor, VendorAdmin)
+admin.site.register(ProductReview, ProductReviewAdmin)

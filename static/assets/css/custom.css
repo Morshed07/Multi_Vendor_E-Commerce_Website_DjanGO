@@ -1,3 +1,39 @@
+/* review */
+.rate {
+    float: left;
+    height: 46px;
+    padding: 0 10px;
+}
+.rate:not(:checked) > input {
+    position:absolute;
+    top:-9999px;
+}
+.rate:not(:checked) > label {
+    float:right;
+    width:1em;
+    overflow:hidden;
+    white-space:nowrap;
+    cursor:pointer;
+    font-size:30px;
+    color:#ccc;
+}
+.rate:not(:checked) > label:before {
+    content: '★ ';
+}
+.rate > input:checked ~ label {
+    color: #ffc700;    
+}
+.rate:not(:checked) > label:hover,
+.rate:not(:checked) > label:hover ~ label {
+    color: #deb217;  
+}
+.rate > input:checked + label:hover,
+.rate > input:checked + label:hover ~ label,
+.rate > input:checked ~ label:hover,
+.rate > input:checked ~ label:hover ~ label,
+.rate > label:hover ~ input:checked ~ label {
+    color: #c59b08;
+}
 /* message-alert */
 .notifications{
     position: fixed;
@@ -452,3 +488,162 @@ input[type="range"]::-webkit-slider-thumb {
         margin-bottom: 10px; 
     } 
 }
+/* 
+profile css */
+
+.profile-card {
+    display: flex;
+    background-color: white;
+    border: none;   
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+}
+.info-section {
+    width: 40%;
+    padding: 20px;
+    background-color: #f0f0f0;
+    text-align: left;
+    padding-top: 60px;
+
+}
+.info-section label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.info-section label i {
+    margin-right: 10px;
+}
+.info-section img {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    justify-content: center;
+    margin-left: 30px;
+    border: #8d8c8c 5px solid;
+}
+.info-section h2, .info-section p {
+    margin: 10px 0;
+}
+.separator {
+    width: 2px;  
+    height: auto;
+    background-color: rgb(160, 156, 156);
+}
+.form-section {
+    width: 60%;
+    padding: 20px;
+}
+.image-upload-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f0f0;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    position: relative;
+    border-radius: 50%;
+}
+.image-upload {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+.image-upload input {
+    display: none;
+}
+.image-upload label {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: hidden;
+}
+.image-upload label .fas {
+    font-size: 1em;
+    color: white;
+    z-index: 1;
+}
+.image-upload img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.details-section {
+    width: 100%;
+}
+.details-section h2 {
+    margin: 0 0 20px 0;
+}
+.details-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-align: left;
+}
+.details-section input[type="text"], 
+.details-section input[type="email"], 
+.details-section input[type="tel"], 
+.details-section input[type="password"], 
+.details-section textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.details-section textarea {
+    resize: vertical;
+}
+.details-section button {
+    padding: 10px 20px;
+    background-color: #e6d055;
+    color: rgb(77, 74, 76);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.details-section button:hover {
+    background-color: #e6a255;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+}
+.modal-content {
+    background-color: #696969;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+}
+.cropper-container {
+    width: 100%;
+}
+.cropper-container img {
+    width: 100%;
+}
+

@@ -179,6 +179,7 @@
         e.preventDefault();
         $('body').removeClass('open-overlay open-mobile-search');
     });
+    
 
     $document.on('click','.mobile-search .open-searchbox, .dsktp-open-searchbox',function (e){
         e.preventDefault();

@@ -22,7 +22,8 @@ from .forms import (
 from .mixins import (
     LogoutRequiredMixin
 )
-
+from django.views.generic import TemplateView
+from .models import *
 
 
 @method_decorator(never_cache, name='dispatch')
@@ -107,3 +108,69 @@ class ResetPasswordConfirm(PasswordResetConfirmView):
     def form_valid(self, form):
         messages.success(self.request, "Password reset successfully !")
         return super().form_valid(form)
+    
+
+
+# profiles/views.py
+
+def profile_view(request):
+    try:
+        profile = Profile.objects.get(user=request.user)
+    except Profile.DoesNotExist:
+        profile = None
+
+    user = request.user  # Accessing the user details directly
+
+    context = {
+        "user": user,
+        "profile": profile
+    }
+    return render(request, 'profile.html', context)
+
+
+        
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+@csrf_exempt
+
+def update_profile(request):
+    user = request.user
+    if request.method == 'POST':
+        first_name = request.POST.get('first_name')
+        last_name = request.POST.get('last_name')
+        phone = request.POST.get('phone')
+        address = request.POST.get('address')
+        city = request.POST.get('city')
+        state = request.POST.get('state')
+        country = request.POST.get('country')
+        zip_code = request.POST.get('zip')
+        profile_image = request.POST.get('profile_image')
+
+        # Print all the values to the console
+        print("First Name:", first_name)
+        print("Last Name:", last_name)
+        print("Phone:", phone)
+        print("Address:", address)
+        print("City:", city)
+        print("State:", state)
+        print("Country:", country)
+        print("Zip Code:", zip_code)
+        print("Profile Image URL:", profile_image)
+
+        profile, created = Profile.objects.get_or_create(user=request.user)
+
+        profile.first_name = first_name
+        profile.last_name = last_name
+        profile.mobile_number = phone
+        profile.address = address
+        profile.city = city
+        profile.state = state
+        profile.country = country
+        profile.Zip_code = zip_code
+        profile.image = profile_image  # Assuming you have an image_url field for the profile image
+
+        profile.save()
+
+        return JsonResponse({'status': 'success', 'message': 'Profile updated successfully'})
+
+    return JsonResponse({'status': 'error', 'message': 'Invalid request method'})

@@ -37,7 +37,7 @@ class UpdateCartItemView(View):
             
             cart= Cart(request)
             cart.update(int(product_id),int(quantity))
-            return JsonResponse({'message': 'Item deleted Successfully !'}, safe=False)
+            return JsonResponse({'type': 'success', 'message': 'Item Deleted Successfully !'})
             subtotal = quantity * product.price
             
             return JsonResponse({'subtotal': subtotal})
@@ -55,7 +55,7 @@ class DeleteCart(View):
             if clear_cart == "True":
                 cart = Cart(request)
                 cart.clear()
-                return JsonResponse({ 'message': 'Cart cleared successfully'})
+                return JsonResponse({'type': 'success', 'message': 'Cart cleared successfully'})
             else:
                 return JsonResponse({ 'message': 'Invalid request.'}, status=400)
         except Cart.DoesNotExist:

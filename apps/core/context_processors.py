@@ -15,12 +15,12 @@ def custom_context(request):
         'categories_global': Category.objects.all().order_by('-id'),
         'sub_categories_global': Sub_Category.objects.all().order_by('-id'),
         'brand_global': Brand.objects.filter(featured=True).order_by('-id'),
-        'vendor_global': Vendor.objects.filter(featured=True).order_by('-id'),
+        # 'vendor_global': Vendor.objects.filter(featured=True).order_by('-id'),
         'color_global': Color.objects.all().order_by('-id'),
         'size_global': Size.objects.all().order_by('-id'),
         'min_max_price': Product.objects.aggregate(Min('price'), Max('price')),
         'brand_global' : Brand.objects.filter(featured = True).order_by('-id'),
-        'vendor_global' : Vendor.objects.filter(featured = True).order_by('-id'),
+        # 'vendor_global' : Vendor.objects.filter(featured = True).order_by('-id'),
         'products_global' : Product.objects.all().order_by('-id'),
         
     }

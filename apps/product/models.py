@@ -1,9 +1,11 @@
 from django.db import models
 from apps.category.models import Sub_Category
 from shortuuid.django_fields import ShortUUIDField
-from ckeditor.fields import RichTextField
+from django_ckeditor_5.fields import CKEditor5Field
 from taggit.managers import TaggableManager
 from django.utils.safestring import mark_safe
+from django.core.validators import MaxValueValidator, MinValueValidator
+from apps.authentication.models import User
 # Create your models here.
 LABEL_CHOICES = [
         ('Mall', 'Mall'),
@@ -51,34 +53,34 @@ class Brand(models.Model):
     def __str__(self) -> str:
         return self.title
     
-class Vendor(models.Model):
-    title = models.CharField(max_length=100)
-    slug = models.SlugField(max_length=100)
-    image = models.ImageField(upload_to='vendor_images',null=True,blank=True)
-    address = models.CharField(max_length=250)
-    phone = models.CharField(max_length=100)
-    email = models.EmailField(max_length=100)
-    website = models.URLField(max_length=100,null=True,blank=True)
-    featured = models.BooleanField(default=True)
-    varified = models.BooleanField(default=False)
-    class Meta:
-        verbose_name_plural = 'Vendors'
+# class Vendor(models.Model):
+#     title = models.CharField(max_length=100)
+#     slug = models.SlugField(max_length=100)
+#     image = models.ImageField(upload_to='vendor_images',null=True,blank=True)
+#     address = models.CharField(max_length=250)
+#     phone = models.CharField(max_length=100)
+#     email = models.EmailField(max_length=100)
+#     website = models.URLField(max_length=100,null=True,blank=True)
+#     featured = models.BooleanField(default=True)
+#     varified = models.BooleanField(default=False)
+#     class Meta:
+#         verbose_name_plural = 'Vendors'
 
-    def vendor_image(self):
-        return mark_safe('<img src="/media/%s" width = "50" height = "50" />' % (self.image))
+#     def vendor_image(self):
+#         return mark_safe('<img src="/media/%s" width = "50" height = "50" />' % (self.image))
  
-    def __str__(self) -> str:
-        return self.title
+#     def __str__(self) -> str:
+#         return self.title
 
 class Product(models.Model):
     category = models.ForeignKey(Sub_Category, on_delete=models.CASCADE, related_name="products")
     brand = models.ForeignKey(Brand, on_delete=models.CASCADE, related_name="products",null=True,blank=True)
-    vendor = models.ForeignKey(Vendor, on_delete=models.CASCADE, related_name="products",blank=True,null=True)
+    # vendor = models.ForeignKey(Vendor, on_delete=models.CASCADE, related_name="products",blank=True,null=True)
 
     title = models.CharField(max_length=250)
     slug= models.SlugField(max_length=250,unique=True)
     thumbnail = models.URLField()
-    description = RichTextField(blank=True, null= True, default="N/A")
+    description = CKEditor5Field(blank=True, null= True, default="N/A",config_name='extends')
     price = models.IntegerField(default="0")
     old_price = models.IntegerField(default="0",blank = True)
     featured = models.BooleanField(default=False)
@@ -136,3 +138,14 @@ class AdditionalInformations(models.Model):
     details = models.CharField(max_length=100,null=True,blank=True)
     class Meta:
         verbose_name_plural = 'Additional Informations'
+
+class ProductReview(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    comment = models.TextField()
+    rating = models.FloatField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'{self.product.title} - {self.rating} by {self.user.username}'

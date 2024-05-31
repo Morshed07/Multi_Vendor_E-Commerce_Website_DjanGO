@@ -2,6 +2,8 @@
 
 {% load static %}
 
+{% block title %}checkout page{% endblock title %}
+
 {% block content %}
 
  <!--Hero Section-->
@@ -145,7 +147,7 @@
                                                 <select class="payment-method" id="payment-method">
                                                     <option value="-1">-Select Payment Method</option>
                                                     <option value="cash-on-delevery">Cash On Delivery</option>
-                                                    <option value="sslcommerz">SSLcommerz</option>
+                                                    <option value="credit-card">Credit/Debit Card</option>
                                                     <option value="paypal">PayPal</option>
                                                 </select>
                                             </div>
@@ -165,7 +167,8 @@
                         </div>
                         <div class="row" style="display: flex; justify-content: center; align-items: center;flex-direction: column;">
                             <div class="place-order col-lg-2 col-md-2 col-sm-6" >
-                                <button class="btn btn-success" id="submit-order-btn"><strong>Place Order</strong></button>
+                                <button class="btn btn-success" id="submit-order-btn">Place Order</button>
+                                <button class="btn btn-success" id="checkout-button">Continue</button>
                             </div>
                             
                         </div>
@@ -179,3 +182,61 @@
 </div>
 
 {% endblock content %}
+
+{% block scripts %}
+<script src="https://js.stripe.com/v3/"></script>
+
+<script>
+    document.getElementById('checkout-button').addEventListener('click', function(event) {
+        event.preventDefault(); // Prevent default form submission
+        
+        if (!f_name || !l_name || !email || !number || !address || !city || !state || !country || !zip_code) {
+            alertify.error('Please fill in all required fields.'); // Display an error message
+        }
+        // Gather form data
+        let data = {
+            'f_name' : document.querySelector('input[name="f_name"]').value, 
+            'l_name' : document.querySelector('input[name="l_name"]').value,
+            'email' : document.querySelector('input[name="email"]').value,
+            'mobile_number' : document.querySelector('input[name="mobile_number"]').value,
+            'address' : document.querySelector('textarea[name="address"]').value,
+            'city' : document.querySelector('input[name="city"]').value,
+            'state' : document.querySelector('input[name="state"]').value,
+            'country' : document.querySelector('input[name="country"]').value,
+            'zip' : document.querySelector('input[name="zip_code"]').value,
+            'payment_method': document.querySelector('#payment-method').value,
+        };
+        console.log(data)
+
+        // Example: Proceed with Stripe integration
+        var stripe = Stripe("{{stripe_publishable_key}}");
+    
+        // Make the fetch request to your server
+        fetch('/stripe-checkout/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'same-origin', // Ensure cookies are sent
+            body: JSON.stringify(data)
+        })
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(session) {
+            return stripe.redirectToCheckout({ sessionId: session.session.id });
+        })
+        .then(function(result) {
+            if (result.error) {
+                alert(result.error.message);
+            }
+        })
+        .catch(function(error) {
+            console.log(error);
+        });
+    });
+    
+
+</script>
+
+{% endblock scripts %}

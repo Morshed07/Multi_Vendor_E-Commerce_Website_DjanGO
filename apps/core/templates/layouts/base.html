@@ -7,7 +7,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Biolife - Organic Food</title>
+    <title>AllMart - {% block title %} {% endblock title %}</title>
     <link href="https://fonts.googleapis.com/css?family=Cairo:400,600,700&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Poppins:600&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400i,700i" rel="stylesheet">
@@ -17,6 +17,8 @@
     <!-- Default theme -->
     <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css">
     
     <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/images/favicon128.png' %}" />
     <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
@@ -69,10 +71,24 @@
     <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
     <script src="{% static 'assets/js/functions.js' %}"></script>
     <script src="{% static 'assets/js/custom.js' %}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
     <script>
         alertify.set('notifier','position', 'top-right');
     </script>
+    <script>
+        const djangoMessages = [];
+        {% for message in messages %}
+            djangoMessages.push({
+                message: "{{ message }}",
+                tags: "{{ message.tags }}",
+            });
+        {% endfor %}
+        const messages_json = JSON.stringify(djangoMessages);
+    </script>
+
+    {% block scripts %}
     
+    {% endblock scripts %}
     
 </body>
     

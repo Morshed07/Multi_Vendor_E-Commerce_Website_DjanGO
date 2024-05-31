@@ -10,7 +10,9 @@ from .views import (
     Registration,
     ChangePassword,
     SendEmailToResetPassword,
-    ResetPasswordConfirm
+    ResetPasswordConfirm,
+    profile_view,
+    update_profile
 )
 
 
@@ -22,6 +24,8 @@ urlpatterns = [
     path('password_reset/', SendEmailToResetPassword.as_view(), name='password_reset'),
     path('password_reset/done/', PasswordResetDoneView.as_view(template_name='account/password_reset_done.html'), name='password_reset_done'),
     path('reset/<uidb64>/<token>/', ResetPasswordConfirm.as_view(), name='password_reset_confirm'),
+    path('profile/', profile_view, name='profile'),
+    path('profile-update/', update_profile, name='update_profile'),
 
 
 ]

@@ -1,0 +1,123 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card" style="display: flex;justify-content: center;align-items: center;padding: 10px;border: none;">
+                <div class="profile-card">
+                    <div class="info-section">
+                        <div class="image">
+                            {% if profile.image %}
+                            <img id="display-profile-image" src="{{profile.image}}" alt="Profile Image">
+                            {% else %}
+                            <img id="display-profile-image" src="{% static 'assets/images/home-04/profile.png' %}" alt="Profile Image">
+                            {% endif %}
+                        </div>
+                        <label>
+                            <i class="fas fa-user"></i>
+                            <h4 id="display-name">{{profile.first_name}}&nbsp;{{profile.last_name}}</h4>
+                        </label>
+                        <label>
+                            <i class="fas fa-envelope"></i>
+                            <p id="display-email">{{user.email}}</p>
+                        </label>
+                        <label>
+                            <i class="fas fa-phone"></i>
+                            <p id="display-phone">{{profile.mobile_number}}</p>
+                        </label>
+                        <label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p id="display-address">{{profile.address}}</p>
+                        </label>
+                        <label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p id="display-address">{{profile.city}}</p>
+                        </label>
+                        
+                        <label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p id="display-address">{{profile.Zip_code}}</p>
+                        </label>
+                        <label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p id="display-address">{{profile.country}}</p>
+                        </label>
+                        
+                       
+                        
+                    </div>
+                    <div class="separator"></div>
+                    <div class="form-section">
+                        <form id="update-form" method="post" action="" enctype="multipart/form-data">
+                            {% csrf_token %}
+                        <div class="image-upload-section">
+                            <div class="image-upload">
+                                <input type="file" id="file-input" name="image" >
+                                <label for="file-input">
+                                    <i class="fas fa-camera"></i>
+                                    <img id="profile-image" src="{% static 'assets/images/home-04/profile.png' %}"  alt="Profile Image" >
+                                </label>
+                            </div>
+                        </div>
+                        <div class="details-section">
+                            <h2>Update Profile</h2>                         
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="name"><i class="fas fa-user"></i>&nbsp;First Name</label>
+                                        <input type="text" id="first_name" value="{{profile.first_name}}" name="first_name">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="name"><i class="fas fa-user"></i>&nbsp;Last Name</label>
+                                <input type="text" id="last_name" value="{{profile.last_name}}" name="last_name">
+                                    </div>
+                                </div>
+                                
+                                
+                                
+                                <label for="phone"><i class="fas fa-phone"></i> Phone</label>
+                                <input type="tel" id="phone" value="{{profile.mobile_number}}" name="phone">
+                                
+                                <label for="address"><i class="fas fa-map-marker-alt"></i> Address</label>
+                                <input type="text" id="address" value="{{profile.address}}" name="address">
+                                
+                                
+                                
+                                <label for="city"><i class="fas fa-map-marker-alt"></i> City</label> 
+                                <input type="text" id="city" value="{{profile.city}}" name="city">
+                                
+                                <label for="state"><i class="fas fa-map-marker-alt"></i> State</label>
+                                <input type="text" id="state" value="{{profile.state}}" name="state">
+                                
+                                <label for="country"><i class="fas fa-map-marker-alt"></i> Counrty</label>
+                                <input type="text" id="country" value="{{profile.country}}" name="country">
+                                
+                                <label for="zip"><i class="fas fa-map-marker-alt"></i> Zip Code</label>
+                                <input type="text" id="zip" value="{{profile.Zip_code}}" name="zip">
+                                
+                                <button id="update-button">Update</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div id="modal" class="modal">
+                <div class="modal-content">
+                    <div class="cropper-container">
+                        <img id="cropper-image" src="#">
+                    </div>
+                    <br>
+                    <div class="btn"style="display:flex;justify-content:center;align-items:center;">
+                        <button id="crop-button"class="btn btn-info">Crop</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+<br>
+{% endblock content %}

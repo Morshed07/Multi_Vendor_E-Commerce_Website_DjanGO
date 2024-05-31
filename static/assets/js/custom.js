@@ -29,6 +29,14 @@ function showToast(type, message) {
     );
 }
 
+// document.addEventListener('DOMContentLoaded', () => {
+//     const messages = JSON.parse('{{ messages_json|safe }}');
+//     messages.forEach(message => {
+//         showToast(message.tags, message.message);
+//     });
+// });
+
+// increment/decrement quantity
 $(document).ready(function() {
     // Increment quantity
     $(document).on('click', '.btn-up', function(e) {
@@ -75,6 +83,7 @@ $(document).ready(function() {
     });
 });
 
+//cart-view-update cart
 $(document).ready(function() {
     $(document).on('click', '.qty-btn', function(e) {
         e.preventDefault();
@@ -103,7 +112,7 @@ $(document).ready(function() {
             success: function(response) {
                 // Update the cart item display and recalcul
                 $('.cart-data').load(location.href + ' .cart-data');
-                showToast('error', 'Cart item updated successfully');
+                showToast('success', 'Quantity updated successfully');
             },
             error: function(xhr, status, error) {
                 alert('Error updating quantity: ' + error);
@@ -136,7 +145,7 @@ $(document).ready(function() {
                 // Check if message is defined before using it
                 if (message) {
                     // Display the message in an Alertify alert
-                    alertify.warning(message);
+                    showToast('success', 'Cart item deleted successfully');
                 } else {
                     alertify.alert('Error', 'Message not found in JSON response');
                 }
@@ -169,7 +178,7 @@ $(document).ready(function() {
                 // Check if message is defined before using it
                 if (message) {
                     // Display the message in an Alertify alert
-                    alertify.success(message);
+                    showToast('success', 'Cart cleared successfully');
                 } else {
                     alertify.alert('Error', 'Message not found in JSON response');
                 }
@@ -194,7 +203,7 @@ $(document).ready(function() {
     });
 });
 
-// place-order functionality
+// place-cod-order functionality
 $(document).ready(function() {
     $('#submit-order-btn').click(function(event) {
         // Prevent default form submission
@@ -244,22 +253,20 @@ $(document).ready(function() {
                     if (response.redirect_url) {
                         // Display the message
                          // Redirect to the URL
-                        alertify.success(response.message);
+                         showToast('success', 'Your Order Placed Successfully');
                         window.location.href = response.redirect_url;
                     } else {
-                        alertify.alert('Error', 'Message not found in JSON response');
+                        showToast('warning', 'Your Order Has Been Cancelled !');
                     }
                 }
             });
         }
-        
-            
-        
     });
 });
 
-// filter products
 
+
+// filter products
 $(document).ready(function(){
     $(".filter-checkbox, #price_filter_btn").on('click', function(){
         let filter_object = {};
@@ -296,7 +303,6 @@ $(document).ready(function(){
 });
 
 // price range slider
-
 const rangevalue =  
     document.querySelector(".slider-container .price-slider"); 
 const rangeInputvalue =  
@@ -392,7 +398,6 @@ for (let i = 0; i < priceInputvalue.length; i++) {
 }
 
 // load more products
-
 $(document).ready(function(){
     $("#loadmore").on('click', function(){
         var currentProducts = $(".product-box").length;
@@ -423,3 +428,202 @@ $(document).ready(function(){
         });
     });
 });
+
+// submit review
+$(document).ready(function() {
+    // Capture the rating click
+    $(".btn-rating").click(function(event) {
+        event.preventDefault();
+        var ratingValue = $(this).data("value");
+        $("#rating-input").val(ratingValue); // Set the hidden input value
+    });
+
+    $("#review_form").submit(function(event) {
+        event.preventDefault(); // Prevent the default form submission
+
+        // Get the selected rating value
+        var rating = $("#rating-input").val();
+        
+        // Get the comment value
+        var comment = $("#txt-comment").val();
+        
+        // Print the values to console
+        console.log('Rating:', rating);
+        console.log('Comment:', comment);
+        
+       // Optionally, you can send the data via AJAX as well
+        $.ajax({
+            type: "POST",
+            url: $(this).attr("action"),
+            data: $(this).serialize(),
+            success: function(response) {
+                // Handle success response
+                console.log(response);
+                // Optionally update the UI or provide feedback to the user
+                $("#review_section").load(location.href + " #review_section>*", "");
+            },
+            error: function(xhr, status, error) {
+                // Handle error response
+                console.error(xhr.responseText);
+            }
+        });
+    });
+});
+
+//review like/dislike
+$(document).ready(function() {
+    // Function to retrieve count from localStorage
+    function getCount(reviewId, type) {
+        var key = type + '-' + reviewId;
+        var count = localStorage.getItem(key);
+        return count ? parseInt(count) : 0;
+    }
+
+    // Function to update count in localStorage
+    function updateCount(reviewId, type, count) {
+        var key = type + '-' + reviewId;
+        localStorage.setItem(key, count);
+    }
+
+    // Click event handler
+    $('.btn-act').on('click', function(e) {
+        e.preventDefault();
+        var reviewId = $(this).data('review-id');
+        var type = $(this).data('type');
+        var $countElement = $(this).find('.like-count, .dislike-count'); // Find the count element
+        
+        // Increment the count in the UI
+        var count = getCount(reviewId, type) + 1;
+        $countElement.text(count);
+
+        // Update the count in localStorage
+        updateCount(reviewId, type, count);
+    });
+
+    // Initialize counts from localStorage on page load
+    $('.btn-act').each(function() {
+        var reviewId = $(this).data('review-id');
+        var type = $(this).data('type');
+        var $countElement = $(this).find('.like-count, .dislike-count'); // Find the count element
+        var count = getCount(reviewId, type);
+        $countElement.text(count);
+    });
+});
+
+
+
+// crop profile image js
+const fileInput = document.getElementById('file-input');
+const cropperImage = document.getElementById('cropper-image');
+const profileImage = document.getElementById('profile-image'); // Reference to the profile image element
+const modal = document.getElementById('modal');
+let cropper;
+
+fileInput.addEventListener('change', function(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      cropperImage.src = e.target.result;
+      modal.style.display = 'block';
+      cropper = new Cropper(cropperImage, {
+        aspectRatio: 1,
+        viewMode: 1,
+        autoCropArea: 1
+      });
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+document.getElementById('crop-button').addEventListener('click', function() {
+  const canvas = cropper.getCroppedCanvas({
+    width: 120,
+    height: 120,
+  });
+  const croppedImageURL = canvas.toDataURL();
+
+  // Update the profile image source with the cropped image URL
+  profileImage.src = croppedImageURL;
+
+  modal.style.display = 'none';
+  cropper.destroy();
+});
+
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+    cropper.destroy();
+  }
+};
+
+
+// ajax
+
+$(document).ready(function() {
+    const fileInput = $('#file-input');
+    const profileImage = $('#profile-image');
+    const updateButton = $('#update-button');
+
+    fileInput.change(function(event) {
+        const selectedFile = event.target.files[0];
+        if (selectedFile) {
+            if (!selectedFile.type.match('image.*')) {
+                alert("Please select an image file!");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                profileImage.attr('src', e.target.result);
+            };
+            reader.readAsDataURL(selectedFile);
+        }
+    });
+
+    updateButton.click(function(e) {
+        e.preventDefault();
+        
+        const profileImageSrc = profileImage.attr('src');
+        console.log("Profile Image URL:", profileImageSrc);
+
+        // Capture all form fields
+        const firstName = $('#first_name').val();
+        const lastName = $('#last_name').val();
+        const phone = $('#phone').val();
+        const address = $('#address').val();
+        const city = $('#city').val();
+        const state = $('#state').val();
+        const country = $('#country').val();
+        const zip = $('#zip').val();
+
+        // Send AJAX request with form data
+        $.ajax({
+            url: '/profile-update/', // Replace with your Django view URL
+            type: 'POST',
+            data: {
+                first_name: firstName,
+                last_name: lastName,
+                phone: phone,
+                address: address,
+                city: city,
+                state: state,
+                country: country,
+                zip: zip,
+                profile_image: profileImageSrc
+            },
+            success: function(response) {
+                console.log('Profile updated successfully:', response);
+                if (response.status === 'success') {
+                    // Reload the page
+                    window.location.reload();
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('An error occurred while updating the profile:', error);
+            }
+        });
+    });
+});
+
+
+
