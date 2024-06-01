@@ -13,7 +13,8 @@ class Cart(object):
         self.cart = self.session[self.cart_id] = cart if cart else {}
         # self.coupon = self.session[self.coupon_id] = coupon if coupon else None
         self.shipping_charge = 10  # Example shipping charge
-        self.tax_rate = 0.02
+        self.tax_rate = .10
+
     
         
     def update(self,product_id,quantity=1):

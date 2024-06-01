@@ -219,11 +219,10 @@ $(document).ready(function() {
         var state = $('#state').val();
         var country = $('#country').val();
         var zipCode = $('#zip_code').val();
-        // Get the selected payment method value
-        var paymentMethod = $('#payment-method').val();
         // Get the grand total value
         var grandTotal = Math.round(parseFloat($('#finalAmount').val()));
-        var csrfToken = $('input[name="csrfmiddlewaretoken"]').val();  // Fetch CSRF token from the page
+        var csrfToken = $('input[name="csrfmiddlewaretoken"]').val();
+        var paymentMethod = $('input[name="payment"]:checked').val();  // Fetch CSRF token from the page
 
         if (!f_name || !l_name || !email || !number || !address || !city || !state || !country || !zipCode) {
             alertify.error('Please fill in all required fields.'); // Display an error message
@@ -247,13 +246,7 @@ $(document).ready(function() {
                     'zip_code': zipCode
                 },
                 success: function(response) {
-                    var message = response.message; // Extract the message from the JSON response
-
-                    // Check if message is defined before using it
                     if (response.redirect_url) {
-                        // Display the message
-                         // Redirect to the URL
-                         showToast('success', 'Your Order Placed Successfully');
                         window.location.href = response.redirect_url;
                     } else {
                         showToast('warning', 'Your Order Has Been Cancelled !');
@@ -262,6 +255,37 @@ $(document).ready(function() {
             });
         }
     });
+});
+
+
+// radiobutton show in payment system
+document.addEventListener('DOMContentLoaded', (event) => {
+    const cashOnDeliveryRadio = document.getElementById('cod');
+    const bankCreditCardRadio = document.getElementById('bank');
+    const paypalRadio = document.getElementById('paypal');
+    const submitOrderButton = document.getElementById('submit-order-btn');
+    const checkoutButton = document.getElementById('checkout-button');
+
+    function updateButtonVisibility() {
+        if (cashOnDeliveryRadio.checked) {
+            submitOrderButton.style.display = 'block';
+            checkoutButton.style.display = 'none';
+        } else if (bankCreditCardRadio.checked || paypalRadio.checked) {
+            submitOrderButton.style.display = 'none';
+            checkoutButton.style.display = 'block';
+        } else {
+            submitOrderButton.style.display = 'block';
+            checkoutButton.style.display = 'none';
+        }
+    }
+
+    // Add event listeners to radio buttons
+    cashOnDeliveryRadio.addEventListener('change', updateButtonVisibility);
+    bankCreditCardRadio.addEventListener('change', updateButtonVisibility);
+    paypalRadio.addEventListener('change', updateButtonVisibility);
+
+    // Initial button visibility based on initial radio button state
+    updateButtonVisibility();
 });
 
 
@@ -513,10 +537,10 @@ $(document).ready(function() {
 
 
 // crop profile image js
-const fileInput = document.getElementById('file-input');
-const cropperImage = document.getElementById('cropper-image');
-const profileImage = document.getElementById('profile-image'); // Reference to the profile image element
-const modal = document.getElementById('modal');
+const fileInput = document.getElementById('file-input'); // Check ID
+const cropperImage = document.getElementById('cropper-image'); // Check ID
+const profileImage = document.getElementById('profile-image'); // Check ID
+const modal = document.getElementById('modal'); // Check ID
 let cropper;
 
 fileInput.addEventListener('change', function(event) {
@@ -558,7 +582,7 @@ window.onclick = function(event) {
 };
 
 
-// ajax
+// ajax for updating profile
 
 $(document).ready(function() {
     const fileInput = $('#file-input');

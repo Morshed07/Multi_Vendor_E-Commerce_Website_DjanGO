@@ -647,3 +647,179 @@ profile css */
     width: 100%;
 }
 
+/* order-detail page */
+
+.order-body {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.header p {
+    font-size: 16px;
+    color: #888;
+    margin: 0;
+}
+
+section {
+    margin-bottom: 20px;
+}
+
+section h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.order-summary ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.order-summary li {
+    margin-bottom: 5px;
+}
+
+.order-summary .label {
+    font-weight: bold;
+    display: inline-block;
+    width: 150px;
+    margin-top: 2px;
+    color: #000;
+    font-size: 15px;
+    text-align: left;
+}
+
+.order-summary .value {
+    display: inline-block;
+    margin-left: -10px;
+}
+
+.order-items table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.order-items th,
+.order-items td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.order-items th {
+    background-color: #f5f5f5;
+}
+
+.order-items img {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.order-items .order-totals {
+    margin-top: 20px;
+}
+
+.order-items .order-totals p {
+    margin-bottom: 5px;
+}
+
+.order-items .order-totals p:last-child {
+    margin-bottom: 0;
+}
+
+.order-totals span {
+    font-weight: bold;
+}
+
+.actions {
+    text-align: center;
+}
+
+.actions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.actions li {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.actions a {
+    color: #333;
+    text-decoration: none;
+}
+
+.actions a:hover {
+    text-decoration: underline;
+}
+
+/* payment radio button */
+.custom-radio input[type="radio"] {
+    display: none;
+}
+
+.custom-radio label {
+    position: relative;
+    padding-left: 25px;
+    margin-right: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 13px;
+}
+
+.custom-radio label:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #000;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.custom-radio input[type="radio"]:checked + label:before {
+    background-color: grey;
+}
+
+.custom-radio label:after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    transition: background 0.3s;
+}
+
+.custom-radio input[type="radio"]:checked + label:after {
+    background: #000;
+}
+
+/* Additional styling if needed */
+.hidden {
+    display: none;
+}

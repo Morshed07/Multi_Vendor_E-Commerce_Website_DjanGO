@@ -1,0 +1,41 @@
+{% extends "layouts/base.html" %}
+{% block title %} Order List {% endblock title %}
+
+{% block content %}
+<br><br>
+<div class="container" style="display: flex; justify-content: center;width: 50%;align-items: center;flex-direction: column;">
+  <h1>Orders List</h1>
+  <p>See All Of Your Orders</p>
+  
+</div>
+<div class="container"><hr></div>
+<br>
+<div class="container" style="display: flex; justify-content: center;width: 50%;align-items: center;">
+  
+    <div class="order-list" >
+        <table>
+            <thead>
+              <tr>
+                <th>Tracking Number</th>
+                <th>Shipping Address</th>
+                <th>Payment Method</th>
+                <th>Order Status</th>
+                <th>View Order</th>
+              </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+              <tr>
+                <td>#{{order.tracking_no}}</td>
+                <td>{{order.address}}</td>
+                <td>{{order.payment_method}}</td>
+                <td>{{order.status}}</td>
+                <td style="text-align: center;"><a href="{% url "order_details" order.id%}"><i class="fa fa-eye"></i></a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+    </div>
+</div>
+<br><br>
+{% endblock content %}

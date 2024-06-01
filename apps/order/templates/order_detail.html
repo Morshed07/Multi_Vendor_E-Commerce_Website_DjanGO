@@ -1,0 +1,86 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Order Details {% endblock title %}
+
+{% block content %}
+
+<div class="order-body">
+    
+    <header class="header">
+        <h1>Order Details</h1>
+        <p>Tracking Number #{{order.tracking_no}}</p>
+    </header>
+
+    <section class="order-summary">
+        <h2>Order Summary</h2>
+        <ul>
+            <li>
+                <span class="label">Shipping Address:</span>
+                <span class="value">{{order.address}}</span>
+            </li>
+            
+            <li>
+                <span class="label">Payment Method:</span>
+                <span class="value">{{order.payment_method}}</span>
+            </li>
+            <li>
+                <span class="label">Date:</span>
+                <span class="value">{{order.created_at}}</span>
+            </li>
+            <li>
+                <span class="label">Order Status:</span>
+                <span style="padding: 5px;border-radius: 4px;" class="value label-warning">{{order.status}}</span>
+            </li>
+            
+        </ul>
+    </section>
+
+    <section class="order-items">
+        <h2>Order Items</h2>
+        <table>
+            <thead>
+               
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order_item in order.orderitems.all%}
+                <tr>
+                    <td>
+                        <img src="{{order_item.product.thumbnail}}" alt="Product 1">
+                        <span>{{order_item.product.title|truncatechars:20}}</span>
+                    </td>
+                    <td>{{order_item.quantity}}</td>
+                    <td>${{order_item.product.price}}</td>
+                    <td>${{order_item.price}}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+        </table>
+        <div class="order-totals">
+            
+            {% if not order.payment_method == "cash-on-delevery" %}
+            <p>Subtotal: $<span id="subtotal">&nbsp;{{order.total_price}}</span></p>
+            {% endif %}
+            <p>Shipping: $<span id="shipping">&nbsp;{{cart.shipping_charge}}</span></p>
+            <p>Tax: <span id="tax">&nbsp;10%</span> (estimated)</p>
+            <hr>
+            <p><strong>Total: $<span id="total">&nbsp;{{order.payable_amount}}</span></strong></p>
+            
+        </div>
+    </section>
+
+    {% comment %} <section class="actions">
+        <h2>Actions</h2>
+        <ul>
+            <li><a  href="#"><strong>Track Order</strong></a></li>
+            <li><a  href="#"> <strong>Request a Return</strong> </a></li>
+        </ul>
+    </section> {% endcomment %}
+</div>
+<br><br>
+{% endblock content %}

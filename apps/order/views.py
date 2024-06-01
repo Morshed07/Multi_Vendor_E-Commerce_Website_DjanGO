@@ -1,7 +1,9 @@
 from django.urls import reverse
 from django.views.generic import (
     TemplateView,
-    View
+    View,
+    DetailView,
+    ListView
 )
 from django.http import JsonResponse
 from django.conf import settings
@@ -37,25 +39,24 @@ class CODPlaceOrder(View):
             order.state = request.POST.get('state')
             order.country = request.POST.get('country')
             order.zip_code = request.POST.get('zip_code')
-
             order.payment_method = request.POST.get('payment_method')
             grand_total = request.POST.get('grand_total')
 
-            if order.payment_method == 'cash-on-delevery':
+            if order.payment_method == 'Cash-on-Delivery':
                 order.total_price = grand_total
+                order.payable_amount = grand_total
                 # Save the order
                 order.save()
-                
 
                 cart = Cart(request).cart
                 products = Product.objects.filter(id__in=list(cart.keys()))
                 for product in products:
                     order_item = OrderItem.objects.create(
-                        order=order, 
-                        product=product, 
+                        order=order,
+                        product=product,
                         quantity=cart[str(product.id)]['quantity'],
-                        price = product.price
-                        )
+                        price=product.price
+                    )
                     order_item.save()
 
                     product.quantity -= cart[str(product.id)]['quantity']
@@ -63,11 +64,12 @@ class CODPlaceOrder(View):
 
                 cart = Cart(self.request)
                 cart.clear()
-                # You can return a success message or any other response
-                return JsonResponse({'redirect_url': reverse('order-view')})
+
+                # Redirect to the order success view with the order ID
+                redirect_url = reverse('order_success', kwargs={'pk': order.id})
+                return JsonResponse({'redirect_url': redirect_url})
             else:
                 return JsonResponse({'redirect_url': reverse('checkout')})
-            
         else:
             return JsonResponse({'error': 'Invalid request method'}, status=400)
         
@@ -116,8 +118,9 @@ def stripe_session_checkout(request):
         state = data['state'],
         country = data['country'],
         zip_code = data['zip'],
-        payment_method = data['payment_method'],
+        payment_method = data['selectedPayment'],
         total_price = total_price,
+        payable_amount = data['grandTotal'],
         payment_status = 'Paid'
     )
     cart = Cart(request).cart
@@ -136,15 +139,42 @@ def stripe_session_checkout(request):
     cart.clear()
     return JsonResponse({'session': session, 'order':payment_intent})
 
-class OrdersDetailView(TemplateView):
-    template_name = 'my-orders.html'
+class OrderDetailView(DetailView):
+    model = Order
+    template_name = 'order_detail.html'
+    context_object_name = 'order'
 
     def get_context_data(self, **kwargs):
-        context  = super().get_context_data(**kwargs)
-        user_orders = Order.objects.filter(user=self.request.user).order_by('-id')
-        context.update(
-            {
-                'orders' : user_orders
-            }
-        )
+        # Call the base implementation first to get a context
+        context = super().get_context_data(**kwargs)
+        # Add in any extra context variables here
+        order = self.get_object()
+        context['orderitems'] = OrderItem.objects.filter(order = order)
+        # You can add more custom context here as needed
+        return context
+    
+class OrderListView(ListView):
+    model = Order
+    template_name = 'order_list.html'
+    context_object_name = 'orders'
+
+    def get_context_data(self, **kwargs):
+        # Call the base implementation first to get a context
+        context = super().get_context_data(**kwargs)
+        # Add any additional context if needed
+        context['additional_info'] = 'This is some additional context data for the list view'
+        return context
+    
+class OrderSuccessView(DetailView):
+    model = Order
+    template_name = 'order_success.html'
+    context_object_name = 'order'
+
+    def get_context_data(self, **kwargs):
+        # Call the base implementation first to get a context
+        context = super().get_context_data(**kwargs)
+        # Add in any extra context variables here
+        order = self.get_object()
+        context['orderitems'] = OrderItem.objects.filter(order = order)
+        # You can add more custom context here as needed
         return context

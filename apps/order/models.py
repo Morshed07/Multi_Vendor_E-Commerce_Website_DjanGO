@@ -31,13 +31,14 @@ class Order(models.Model):
         ('Pending','Pending'),
         ('Order Confirmed', 'Order Confirmed'),
         ('Out for Delivery','Out For Delivery'),
-        ('Delivered', 'Delivered')
+        ('Delivered', 'Delivered'),
+        ('Canceled', 'Canceled')
     )
     status  = models.CharField(max_length=250 , choices=orderstatus, default='Pending')
     tracking_no = ShortUUIDField(
         length=10,
         max_length=40,
-        alphabet="1234567890NAYEEM",
+        alphabet="1234567890",
     )
     # date and time of the order placement
     created_at = models.DateTimeField(auto_now_add= True)

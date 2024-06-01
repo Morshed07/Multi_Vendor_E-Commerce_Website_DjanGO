@@ -275,7 +275,7 @@
                                                     {% elif featured_product.label == "New" %}
                                                     <span class="sale-label" style="background-color: #e715b2;">{{featured_product.label}}</span>
                                                     {% elif featured_product.label == "Mall" %}
-                                                    <span class="sale-label" style="background-color: #1515e7;">{{featured_product.label}}</span>
+                                                    <span class="sale-label" style="background-color: #1747e9;">{{featured_product.label}}</span>
                                                     {% elif  featured_product.label == "Sale" %}
                                                     <span class="sale-label" style="background-color: #e7e715;">{{featured_product.label}}</span>
                                                     {% endif %}
@@ -318,7 +318,15 @@
                                             <a href="{% url "product-detail" top_rated_product.slug  %}" class="link-to-product">
                                                 <img src="{{top_rated_product.thumbnail}}" alt="Vegetables" width="270" height="270" class="product-thumnail">
                                                 <div class="labels">
-                                                    <span class="sale-label">{{top_rated_product.label}}</span>
+                                                    {% if top_rated_product.label == "Hot" %}
+                                                    <span class="sale-label" >{{top_rated_product.label}}</span>
+                                                    {% elif top_rated_product.label == "New" %}
+                                                    <span class="sale-label" style="background-color: #e715b2;">{{top_rated_product.label}}</span>
+                                                    {% elif top_rated_product.label == "Mall" %}
+                                                    <span class="sale-label" style="background-color: #1747e9;">{{top_rated_product.label}}</span>
+                                                    {% elif  top_rated_product.label == "Sale" %}
+                                                    <span class="sale-label" style="background-color: #e7e715;">{{top_rated_product.label}}</span>
+                                                    {% endif %}
                                                 </div>
                                             </a>
                                             <a class="lookup btn_call_quickview-{{top_rated_product.id}}" href="#"><i class="biolife-icon icon-search"></i></a>
@@ -355,7 +363,15 @@
                                             <a href="{% url "product-detail" on_sale_product.slug  %}" class="link-to-product">
                                                 <img src="{{on_sale_product.thumbnail}}" alt="Vegetables" width="270" height="270" class="product-thumnail">
                                                 <div class="labels">
-                                                    <span class="sale-label">{{on_sale_product.label}}</span>
+                                                    {% if on_sale_product.label == "Hot" %}
+                                                    <span class="sale-label" >{{on_sale_product.label}}</span>
+                                                    {% elif on_sale_product.label == "New" %}
+                                                    <span class="sale-label" style="background-color: #e715b2;">{{on_sale_product.label}}</span>
+                                                    {% elif on_sale_product.label == "Mall" %}
+                                                    <span class="sale-label" style="background-color: #1747e9;">{{on_sale_product.label}}</span>
+                                                    {% elif  on_sale_product.label == "Sale" %}
+                                                    <span class="sale-label" style="background-color: #e7e715;">{{on_sale_product.label}}</span>
+                                                    {% endif %}
                                                 </div>
                                             </a>
                                             <a class="lookup btn_call_quickview" data-counter="{{ forloop.counter }}" data-bs-toggle="modal" data-bs-target="#biolife-quickview-block-{{ forloop.counter }}" href="#"><i class="biolife-icon icon-search"></i></a>
@@ -462,7 +478,15 @@
                                         <a href="{% url "product-detail" bestseller_product.slug  %}" class="link-to-product">
                                             <img src="{{bestseller_product.thumbnail}}" style="width: 230px;height: 240px;" alt="Vegetables" width="270" height="270" class="product-thumnail">
                                             <div class="labels">
-                                                <span class="sale-label">{{bestseller_product.label}}</span>
+                                                {% if bestseller_product.label == "Hot" %}
+                                                <span class="sale-label" >{{bestseller_product.label}}</span>
+                                                {% elif bestseller_product.label == "New" %}
+                                                <span class="sale-label" style="background-color: #e715b2;">{{bestseller_product.label}}</span>
+                                                {% elif on_salebestseller_product_product.label == "Mall" %}
+                                                <span class="sale-label" style="background-color: #1747e9;">{{bestseller_product.label}}</span>
+                                                {% elif  bestseller_product.label == "Sale" %}
+                                                <span class="sale-label" style="background-color: #e7e715;">{{bestseller_product.label}}</span>
+                                                {% endif %}
                                             </div>
                                         </a>
                                         <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
