@@ -10,16 +10,27 @@ from django.utils.decorators import method_decorator
 from apps.product.models import Product
 from .cart import Cart  # Assuming you have a Cart class defined
 
+
 @method_decorator(csrf_exempt, name='dispatch')
 class AddToCartView(View):
     def post(self, request, product_id, *args, **kwargs):
         try:
             product = get_object_or_404(Product, id=product_id)
+            size = request.POST.get('size', 'no size')
+            color = request.POST.get('color', 'no color')
+            print(size)
+            print(color)
             cart = Cart(request)
-            cart.update(product.id, 1)  # Assuming always adding one quantity
+
+            if cart.has_product(product.id, size, color):
+                cart.update(product.id, 1, size=size, color=color)
+                return JsonResponse({'type': 'info', 'message': 'Product with selected options is already in your cart, updating quantity and options.'})
+
+            cart.update(product.id, 1, size=size, color=color)
             return JsonResponse({'type': 'success', 'message': 'Product added to cart successfully'})
+
         except Exception as e:
-            return JsonResponse({'type': 'error', 'message': 'Error adding product to cart' + str(e)}, status=500)
+            return JsonResponse({'type': 'error', 'message': 'Error adding product to cart: ' + str(e)}, status=500)
 
         
 class CartItemsView(TemplateView):
@@ -32,19 +43,20 @@ class UpdateCartItemView(View):
             product_id = request.POST.get('product_id')
             
             quantity = int(request.POST.get('quantity'))
+
+            size = request.POST.get('size')
+            color = request.POST.get('color')
             
             product = get_object_or_404(Product, id=product_id)
             
             cart= Cart(request)
-            cart.update(int(product_id),int(quantity))
+            cart.update(int(product_id),int(quantity),size=size,color=color)
             return JsonResponse({'type': 'success', 'message': 'Item Deleted Successfully !'})
             subtotal = quantity * product.price
-            
             return JsonResponse({'subtotal': subtotal})
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
-        
-
+    
 
 
 @method_decorator(csrf_exempt, name='dispatch')
@@ -57,7 +69,7 @@ class DeleteCart(View):
                 cart.clear()
                 return JsonResponse({'type': 'success', 'message': 'Cart cleared successfully'})
             else:
-                return JsonResponse({ 'message': 'Invalid request.'}, status=400)
+                return JsonResponse({'type': 'error', 'message': "Cart can't be cleared !"}, status=400)
         except Cart.DoesNotExist:
             return JsonResponse({ 'message': 'Cart does not exist.'}, status=404)
         except Exception as e:

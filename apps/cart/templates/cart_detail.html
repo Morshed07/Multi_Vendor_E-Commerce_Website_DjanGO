@@ -1,6 +1,7 @@
 {% extends "layouts/base.html" %}
 {% load static %}
 
+{% block title %} Cart Details {% endblock title %}
 {% block content %}
  <!--Hero Section-->
  <div class="hero-section">
@@ -72,7 +73,9 @@
                                 <tr>
                                     <th class="product-name">Product Name</th>
                                     <th class="product-price">Price</th>
+                                    
                                     <th class="product-price">Size</th>
+                                   
                                     <th class="product-price">Color</th>
                                     <th class="product-quantity">Quantity</th>
                                     <th class="product-subtotal">Total</th>
@@ -101,16 +104,24 @@
                                             {% endif %}
                                         </div>
                                     </td>
-                                    <td class="product-price" data-title="Price">
+                                    
+                                    <td class="product-price" >
                                         <div class="price price-contain">
-                                            <ins><span class="price-amount"><span class="currencySymbol"></span>Random</span></ins>
+                                            <ins><span class="price-amount">{{product.size}}</span></ins>
+                                            <input type="hidden" class="prod-size" value="{{product.size}}">
                                         </div>
                                     </td>
-                                    <td class="product-price" data-title="Price">
+                                 
+                                    <td class="product-price" value="{{ product.color }}">
                                         <div class="price price-contain">
-                                            <ins><span class="price-amount"><span class="currencySymbol"></span>Random</span></ins>   
+                                            <ins><span class="price-amount">{{product.color}}</span></ins>   
+                                            <input type="hidden" class="prod-color" value="{{product.color}}">
                                         </div>
                                     </td>
+                                    
+                                   
+                                    
+                          
                                     <td class="product-quantity" data-title="Quantity">
                                         <div class="quantity-box type1">
                                             <div class="qty-input">

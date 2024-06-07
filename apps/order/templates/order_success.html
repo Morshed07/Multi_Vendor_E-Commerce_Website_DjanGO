@@ -47,28 +47,43 @@
     <section class="order-items">
         <h2>Order Items</h2>
         <table>
+            {% for order_item in order.orderitems.all%}
             <thead>
                
                 <tr>
                     <th>Product</th>
                     <th>Quantity</th>
+                    
+                    {% if not order_item.color == "no color" %}
+                    <th>Color</th>
+                    {% endif %}
+                    {% if not order_item.size == "no size" %}
+                    <th>Size</th>
+                    {% endif %}
                     <th>Price</th>
                     <th>Subtotal</th>
                 </tr>
             </thead>
             <tbody>
-                {% for order_item in order.orderitems.all%}
+                
                 <tr>
                     <td>
                         <img src="{{order_item.product.thumbnail}}" alt="Product 1">
                         <span>{{order_item.product.title|truncatechars:20}}</span>
                     </td>
                     <td>{{order_item.quantity}}</td>
+                    {% if not order_item.color == "no color" %}
+                    <td>{{order_item.color}}</td>
+                    {% endif %}
+                    {% if not order_item.size == "no size" %}
+                    <td>{{order_item.size}}</td>
+                    {% endif %}
                     <td>${{order_item.product.price}}</td>
                     <td>${{order_item.price}}</td>
                 </tr>
-                {% endfor %}
+                
                 </tbody>
+                {% endfor %}
         </table>
         <div class="order-totals">
             

@@ -161,28 +161,23 @@
         <div class="glb-item my-account">
             <b class="title">My Account</b>
             <ul class="list">
-                <li class="list-item"><a href="#">Login/register</a></li>
-                <li class="list-item"><a href="#">Wishlist <span class="index">(8)</span></a></li>
-                <li class="list-item"><a href="#">Checkout</a></li>
+                {% if not user.is_authenticated %}
+                <li class="list-item"><a href="{% url "login" %}">Login/register</a></li>
+                {% else %}
+                <li class="list-item">hi,&nbsp;{{user.username}}&nbsp;&nbsp;</li>
+                {% endif %}
+                <li class="list-item"><a href="{% url "profile" %}">Profile</li> </a></li>
+                <li class="list-item"><a href="{% url "order_list" %}">Orders</li> </a></li>
+                <li class="list-item"><a href="{% url "wishlist" %}">Wishlist</a></li>
+                <li class="list-item"><a href="{% url "checkout" %}">Checkout</a></li>
+                
             </ul>
         </div>
-        <div class="glb-item currency">
-            <b class="title">Currency</b>
-            <ul class="list">
-                <li class="list-item"><a href="#">€ EUR (Euro)</a></li>
-                <li class="list-item"><a href="#">$ USD (Dollar)</a></li>
-                <li class="list-item"><a href="#">£ GBP (Pound)</a></li>
-                <li class="list-item"><a href="#">¥ JPY (Yen)</a></li>
-            </ul>
-        </div>
+        
         <div class="glb-item languages">
-            <b class="title">Language</b>
-            <ul class="list inline">
-                <li class="list-item"><a href="#"><img src="{% static 'assets/images/languages/us.jpg' %}" alt="flag" width="24" height="18"></a></li>
-                <li class="list-item"><a href="#"><img src="{% static 'assets/images/languages/fr.jpg' %}" alt="flag" width="24" height="18"></a></li>
-                <li class="list-item"><a href="#"><img src="{% static 'assets/images/languages/ger.jpg' %}" alt="flag" width="24" height="18"></a></li>
-                <li class="list-item"><a href="#"><img src="{% static 'assets/images/languages/jap.jpg' %}" alt="flag" width="24" height="18"></a></li>
-            </ul>
+            {% if user.is_authenticated %}
+            <b class="title"><a href="{% url "logout" %}"><i class="fa-solid fa-right-from-bracket"></i>&nbsp;Logout</a></b>
+            {% endif %}
         </div>
     </div>
 </div>

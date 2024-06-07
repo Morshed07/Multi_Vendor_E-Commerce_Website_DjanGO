@@ -98,12 +98,17 @@
                                             </a>
                                         </div>
                                         <div class="info">
-                                            <span class="txt-quantity">{{item.quantity}}X</span>
                                             <a href="{% url "product-detail" product.slug %}" class="pr-name">{{product.title|truncatechars:20}}</a>
+                                            <span class="txt-quantity">x&nbsp;{{item.quantity}}</span>
+                                            {% if not product.color == "no color" %}
+                                            <span class="txt-quantity" id="txt-color">{{product.color}}</span>
+                                            {% endif %}
+                                            {% if not product.sizes == "no size" %}
+                                            <span class="txt-quantity" id="txt-size">{{product.size}}</span>
+                                            {% endif %}
                                         </div>
                                         <div class="price price-contain">
                                             <ins><span class="price-amount"><span class="currencySymbol">£</span>{{item.subtotal}}</span></ins>
-                                          
                                         </div>
                                     </div>
                                 </li>
@@ -129,6 +134,7 @@
                                         <span class="stt-price">£{{cart.tax_rate}}</span>
                                     </div>
                                 </li>
+                                
                                 <li>
                                     <div class="subtotal">
                                         <p style="color: coral;cursor: pointer;" class="link-forward">Promo/Gift Certificate</p>
@@ -161,10 +167,11 @@
                                             <label for="bank"><strong>Bank/Credit Card</strong></label>
                                         </div>
 
-                                        <div class="custom-radio">
+                                        {% comment %} <div class="custom-radio">
                                             <input type="radio" id="paypal" name="payment" value="PayPal">
                                             <label for="paypal"><strong>PayPal</strong></label>
-                                        </div>
+                                        </div> {% endcomment %}
+                                        
                                 </li>
                             </ul>
                             <br>
@@ -173,6 +180,7 @@
                             <div class="place-order col-lg-2 col-md-2 col-sm-6" >
                                 <button class="btn btn-success" id="submit-order-btn">Place Order</button>
                                 <button class="btn btn-success" id="checkout-button">Continue</button>
+                                
                             </div>
                             
                         </div>
@@ -193,10 +201,11 @@
 <script>
     document.getElementById('checkout-button').addEventListener('click', function(event) {
         event.preventDefault(); // Prevent default form submission
-        
+        var checkOutbtn = document.getElementById('checkout-button')
         if (!f_name || !l_name || !email || !number || !address || !city || !state || !country || !zip_code) {
             alertify.error('Please fill in all required fields.'); // Display an error message
         }
+        checkOutbtn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i>";
         const selectedPayment = document.querySelector('input[name="payment"]:checked');
         // Gather form data
         let data = {

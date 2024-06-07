@@ -5,10 +5,12 @@ from django.views.generic import (
     DetailView,
     ListView
 )
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import JsonResponse
 from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 import json
+from django.shortcuts import get_object_or_404
 import stripe
 from .models import *
 from apps.cart.cart import Cart
@@ -17,11 +19,19 @@ from .models import Order
 # Create your views here.
 
 
-class CheckoutView(TemplateView):
+class CheckoutView(LoginRequiredMixin, TemplateView):
     template_name = 'checkout.html'
+    login_url = '/login/'  # Replace with your custom login URL
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['stripe_publishable_key'] = settings.STRIPE_PUBLISHABLE_KEY
+        user = self.request.user
+        if user.is_authenticated:
+            order = Order.objects.filter(user=user, payment_status='Pending').first()
+        else:
+            order = None
+        context['order'] = order
         return context
 
 class CODPlaceOrder(View):
@@ -41,6 +51,7 @@ class CODPlaceOrder(View):
             order.zip_code = request.POST.get('zip_code')
             order.payment_method = request.POST.get('payment_method')
             grand_total = request.POST.get('grand_total')
+            
 
             if order.payment_method == 'Cash-on-Delivery':
                 order.total_price = grand_total
@@ -48,21 +59,32 @@ class CODPlaceOrder(View):
                 # Save the order
                 order.save()
 
+                
                 cart = Cart(request).cart
-                products = Product.objects.filter(id__in=list(cart.keys()))
-                for product in products:
+                products = Product.objects.filter(id__in=[key.split('-')[0] for key in cart.keys()])
+
+                for key, item in cart.items():
+                    product_id, size, color = key.split('-')
+                    product = Product.objects.get(id=product_id)
+                    quantity = cart[key]['quantity']
+                    size = cart[key]['size']
+                    color = cart[key]['color']
+
                     order_item = OrderItem.objects.create(
                         order=order,
                         product=product,
-                        quantity=cart[str(product.id)]['quantity'],
-                        price=product.price
+                        quantity=quantity,
+                        price=product.price,
+                        size=size,
+                        color=color
                     )
                     order_item.save()
 
-                    product.quantity -= cart[str(product.id)]['quantity']
+                    # Update product quantity
+                    product.quantity -= quantity
                     product.save()
 
-                cart = Cart(self.request)
+                cart = Cart(request)
                 cart.clear()
 
                 # Redirect to the order success view with the order ID
@@ -77,15 +99,15 @@ class CODPlaceOrder(View):
 def stripe_session_checkout(request):
     data = json.loads(request.body)
     cart = Cart(request).cart
-    product_ids = list(cart.keys())
-    products = Product.objects.filter(id__in=product_ids)
-
+    products = Product.objects.filter(id__in=[key.split('-')[0] for key in cart.keys()])
     items = []
     total_price = 0
     
     
-    for product in products:
-        quantity = cart[str(product.id)]['quantity']
+    for key, item in cart.items():
+        product_id, size, color = key.split('-')
+        product = Product.objects.get(id=product_id)
+        quantity = cart[key]['quantity']
         total_price += int(quantity) * int(product.price)
 
         items.append({
@@ -98,15 +120,6 @@ def stripe_session_checkout(request):
             },
             'quantity': quantity
         })
-    stripe.api_key = settings.STRIPE_SECRET_KEY
-    session = stripe.checkout.Session.create(
-        payment_method_types = ['card'],
-        line_items=items,
-        mode='payment',
-        success_url='https://localhost:8000/order-view/',
-        cancel_url='https://localhost:8000/',
-    )
-    payment_intent = session.payment_intent
     order = Order.objects.create(
         user = request.user,
         first_name = data['f_name'],
@@ -121,23 +134,49 @@ def stripe_session_checkout(request):
         payment_method = data['selectedPayment'],
         total_price = total_price,
         payable_amount = data['grandTotal'],
-        payment_status = 'Paid'
+        payment_status = 'Paid',
     )
-    cart = Cart(request).cart
-    products = Product.objects.filter(id__in=list(cart.keys()))
-    for product in products:
+    stripe.api_key = settings.STRIPE_SECRET_KEY
+    session = stripe.checkout.Session.create(
+        payment_method_types = ['card'],
+        line_items=items,
+        mode='payment',
+        success_url=request.build_absolute_uri(reverse('order_success', args=[order.id])) + "?session_id={CHECKOUT_SESSION_ID}",
+        cancel_url=request.build_absolute_uri(reverse('home'))
+    )
+    payment_intent = session.payment_intent
+    for key, item in cart.items():
+        product_id, size, color = key.split('-')
+        product = Product.objects.get(id=product_id)
         order_item = OrderItem.objects.create(
             order=order, 
             product=product, 
-            quantity=cart[str(product.id)]['quantity'],
-            price = product.price
+            quantity= cart[key]['quantity'],
+            price = product.price,
+            size=size,
+            color=color
             )
         order_item.save()
-
-        product.quantity -= cart[str(product.id)]['quantity']
+        product.quantity -= cart[key]['quantity']
         product.save()
     cart.clear()
     return JsonResponse({'session': session, 'order':payment_intent})
+
+class OrderListView(LoginRequiredMixin, ListView):
+    model = Order
+    template_name = 'order_list.html'
+    context_object_name = 'orders'
+    
+    def get_queryset(self):
+        # Filter the orders to only those belonging to the currently logged-in user
+        return Order.objects.filter(user=self.request.user)
+
+    def get_context_data(self, **kwargs):
+        # Call the base implementation first to get a context
+        context = super().get_context_data(**kwargs)
+        # Add any additional context if needed
+        context['additional_info'] = 'This is some additional context data for the list view'
+        return context
 
 class OrderDetailView(DetailView):
     model = Order
@@ -153,17 +192,7 @@ class OrderDetailView(DetailView):
         # You can add more custom context here as needed
         return context
     
-class OrderListView(ListView):
-    model = Order
-    template_name = 'order_list.html'
-    context_object_name = 'orders'
 
-    def get_context_data(self, **kwargs):
-        # Call the base implementation first to get a context
-        context = super().get_context_data(**kwargs)
-        # Add any additional context if needed
-        context['additional_info'] = 'This is some additional context data for the list view'
-        return context
     
 class OrderSuccessView(DetailView):
     model = Order

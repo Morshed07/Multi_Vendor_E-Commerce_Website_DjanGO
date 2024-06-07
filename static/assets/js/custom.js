@@ -63,25 +63,55 @@ $(document).ready(function() {
     });
 });
 
- // AJAX function to add product to cart
- $(document).on('click', '.add-to-cart-btn', function(e) {
-    e.preventDefault();
-    var productId = $(this).data('product-id');
-    $.ajax({
-        url: '/add-to-cart/' + productId + '/',
-        type: 'POST',
-        dataType: 'json',
-        success: function(response) {
-            showToast(response.type, response.message);
-            if (response.type === 'success') {
-                $('#cart-container').load(location.href + ' #cart-container');
+// test 
+
+// end test
+
+// AJAX function to add product to cart
+$(document).ready(function() {
+    var selectedColor = 'no color';
+    var selectedSize = 'no size'; // You can similarly handle size selection
+
+    // Handle color selection
+    $('.c-link').on('click', function(event) {
+        event.preventDefault();
+        selectedColor = $(this).data('color-title');
+       
+        $(this).toggleClass("selected");
+    });
+    $('.s-link').on('click', function(event) {
+        event.preventDefault();
+        selectedSize = $(this).data('size');
+       
+        $(this).toggleClass("selected");
+    });
+
+    // Handle adding to cart
+    $(document).on('click', '.add-to-cart-btn', function(e) {
+        e.preventDefault();
+        var productId = $(this).data('product-id'); // Assuming you have a data attribute with product ID
+
+        $.ajax({
+            url: '/add-to-cart/' + productId + '/', // Adjust URL as needed
+            type: 'POST',
+            data: {
+                color: selectedColor,
+                size: selectedSize, // Include size if applicable
+            },
+            success: function(response) {
+                showToast(response.type, response.message);
+                if (response.type === 'success') {
+                    $('#cart-container').load(location.href + ' #cart-container');
+                }
+            },
+            error: function(xhr, status, error) {
+                alert('Error: ' + error);
             }
-        },
-        error: function(xhr, status, error) {
-            alert('Error: ' + error);
-        }
+        });
     });
 });
+
+
 
 //cart-view-update cart
 $(document).ready(function() {
@@ -92,12 +122,14 @@ $(document).ready(function() {
         var productId = $(this).closest('.qty-input').find('.product_id').val();
         var quantity = parseInt($(this).closest('.qty-input').find('.prod_qty').val());
 
-        
-
         // Ensure quantity is within bounds
         quantity = Math.max(quantity, 1); // Minimum quantity of 1
         var maxValue = parseInt($(this).closest('.qty-input').find('.prod_qty').data('max_value'));
         quantity = Math.min(quantity, maxValue); // Maximum quantity
+
+        // Get color and size values from hidden input fields
+        var color = $(this).closest('tr').find('.prod-color').val();
+        var size = $(this).closest('tr').find('.prod-size').val();
 
         var token = $('input[name=csrfmiddlewaretoken]').val();
 
@@ -107,12 +139,13 @@ $(document).ready(function() {
             data: {
                 'product_id': productId,
                 'quantity': quantity,
+                'color': color,
+                'size': size,
                 'csrfmiddlewaretoken': token
             },
             success: function(response) {
-                // Update the cart item display and recalcul
+                // Update the cart item display and recalculate
                 $('.cart-data').load(location.href + ' .cart-data');
-                showToast('success', 'Quantity updated successfully');
             },
             error: function(xhr, status, error) {
                 alert('Error updating quantity: ' + error);
@@ -120,7 +153,6 @@ $(document).ready(function() {
         });
     });
 });
-
 
 // AJAX function to delete product to cart
 $(document).ready(function() {
@@ -193,6 +225,59 @@ $(document).ready(function() {
     });
 });
 
+ // AJAX function to add product to wishlist
+ $(document).on('click', '.wishlist-btn', function(e) {
+    e.preventDefault();
+    var productId = $(this).data('product-id');
+    $.ajax({
+        url: '/add-to-wishlist/' + productId + '/',
+        type: 'POST',
+        dataType: 'json',
+        success: function(response) {
+            showToast(response.type, response.message);
+            if (response.type === 'success') {
+                $('#wishlist-container').load(location.href + ' #wishlist-container');
+            }
+        },
+        error: function(xhr, status, error) {
+            showToast('warning', 'You need to login first !');
+        }
+    });
+});
+
+ // AJAX function to remove product to wishlist
+ $(document).ready(function() {
+    $(document).on('click', '.wishlistremove', function(e) {
+        event.preventDefault();
+
+        // Get the product ID from the data-product-id attribute
+        var productId = $(this).data('product-id');
+        console.log(productId)
+        // Get CSRF token
+        
+        
+        // Make AJAX call to delete the product from wishlist
+        $.ajax({
+            type: "POST",
+            url: "/delete-wishlist-product/" + productId + "/",
+            success: function(response) {
+                showToast(response.type, response.message);
+                if (response.type === 'success') {
+                    $('#wishlist-item').load(location.href + ' #wishlist-item');
+                    $('#wishlist-container').load(location.href + ' #wishlist-container');
+                }
+            },
+            error: function(xhr, status, error) {
+                // Handle error response
+                console.error('AJAX request failed:', error);
+            }
+        });
+    });
+});
+
+
+
+// coupon apply button js
 $(document).ready(function() {
     // Hide the total line initially
     $('.total-line').hide();
@@ -456,7 +541,7 @@ $(document).ready(function(){
 // submit review
 $(document).ready(function() {
     // Capture the rating click
-    $(".btn-rating").click(function(event) {
+    $(document).on('click', '.btn-rating', function(e) {
         event.preventDefault();
         var ratingValue = $(this).data("value");
         $("#rating-input").val(ratingValue); // Set the hidden input value
@@ -510,7 +595,7 @@ $(document).ready(function() {
     }
 
     // Click event handler
-    $('.btn-act').on('click', function(e) {
+    $(document).on('click', '.btn-act', function(e) {
         e.preventDefault();
         var reviewId = $(this).data('review-id');
         var type = $(this).data('type');
@@ -525,7 +610,8 @@ $(document).ready(function() {
     });
 
     // Initialize counts from localStorage on page load
-    $('.btn-act').each(function() {
+    $(document).on('click', '.btn-act', function(e) {
+        e.preventDefault();
         var reviewId = $(this).data('review-id');
         var type = $(this).data('type');
         var $countElement = $(this).find('.like-count, .dislike-count'); // Find the count element
@@ -533,6 +619,7 @@ $(document).ready(function() {
         $countElement.text(count);
     });
 });
+
 
 
 
@@ -562,8 +649,8 @@ fileInput.addEventListener('change', function(event) {
 
 document.getElementById('crop-button').addEventListener('click', function() {
   const canvas = cropper.getCroppedCanvas({
-    width: 120,
-    height: 120,
+    width: 240,
+    height: 240,
   });
   const croppedImageURL = canvas.toDataURL();
 

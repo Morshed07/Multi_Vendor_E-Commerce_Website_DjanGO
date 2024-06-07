@@ -1,0 +1,107 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block title %} Wish List {% endblock title %}
+
+{% block content %}
+<!--Navigation section-->
+<div class="container">
+    <nav class="biolife-nav">
+        <ul>
+            <li class="nav-item"><a href="index-2.html" class="permal-link">Home</a></li>
+            <li class="nav-item"><a href="#" class="permal-link">Natural Organic</a></li>
+            <li class="nav-item"><span class="current-page">Fresh Fruit</span></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="page-contain category-page no-sidebar">
+    <div class="container">
+        <div class="row">
+
+            <!-- Main content -->
+            <div id="main-content" class="main-content col-lg-12 col-md-12 col-sm-12 col-xs-12">
+
+                {% comment %} <div class="block-item recently-products-cat md-margin-bottom-39">
+                    <ul class="products-list biolife-carousel nav-center-02 nav-none-on-mobile" data-slick='{"rows":1,"arrows":true,"dots":false,"infinite":false,"speed":400,"slidesMargin":0,"slidesToShow":5, "responsive":[{"breakpoint":1200, "settings":{ "slidesToShow": 3}},{"breakpoint":992, "settings":{ "slidesToShow": 3, "slidesMargin":30}},{"breakpoint":768, "settings":{ "slidesToShow": 2, "slidesMargin":10}}]}' >
+                        {% for featured_product in featured_products %}
+                        <li class="product-item">
+                            <div class="contain-product layout-02">
+                                <div class="product-thumb">
+                                    <a href="{% url "product-detail" featured_product.slug %}" class="link-to-product">
+                                        <img src="{{featured_product.thumbnail}}" style="width: 218px; height: 218px;" alt="dd" width="218" height="218" class="product-thumnail">
+                                    </a>
+                                </div>
+                                <div class="info">
+                                    <b class="categories">{{featured_product.category}}</b>
+                                    <h4 class="product-title"><a href="{% url "product-detail" featured_product.slug %}" class="pr-name">{{featured_product.title|truncatechars:20}}</a></h4>
+                                    <div class="price">
+                                        <ins><span class="price-amount"><span class="currencySymbol">£</span>{{featured_product.price}}</span></ins>
+                                        {% if featured_product.old_price %}
+                                        <del><span class="price-amount"><span class="currencySymbol">£</span>{{featured_product.old_price}}</span></del>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div> {% endcomment %}
+
+                <div class="product-category grid-style" id="wishlist-item">
+
+                    <div id="top-functions-area" class="top-functions-area" style="display: flex; justify-content: center;">
+                        {% if wishlist.count > 0 %}
+                        <h1 class="wishlist-text">See All Wishlist Products</h1>
+                        {% else %}
+                        <h1 class="wishlist-text">No Products in Wishlist</h1>
+                        {% endif %}
+                    </div>
+
+                    <div class="row" >
+                        <ul class="products-list">
+                            {% for item in wishlist %}
+                            <li class="product-item col-lg-2 col-md-3 col-sm-4 col-xs-6">
+                                <div class="contain-product layout-default">
+                                    <div class="product-thumb">
+                                        <a href="{% url "product-detail" item.product.slug %}" class="link-to-product">
+                                            <img src="{{item.product.thumbnail}}" style="width: 170px; height: 170px;" alt="dd" width="170" height="170" class="product-thumnail">
+                                        </a>
+                                    </div>
+                                    <div class="info">
+                                        <b class="categories">{{item.product.category}}</b>
+                                        <h4 class="product-title"><a href="{% url "product-detail" item.product.slug %}" class="pr-name">{{item.product.titel|truncatechars:20}}</a></h4>
+                                        <div class="price">
+                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>{{item.product.price}}</span></ins>
+                                            {% if product.old_price %}
+                                            <del><span class="price-amount"><span class="currencySymbol">£</span>{{item.product.old_price}}</span></del>
+                                            {% endif %}
+                                        </div>
+                                        {% csrf_token %}
+                                        <div class="slide-down-box">
+                                            <div class="buttons">
+                                                <a href="#" class="btn wishlistremove" data-product-id="{{item.product.id}}"><i class="fa fa-trash-o" aria-hidden="true"></i></a>
+                                                {% if not product.quantity == 0 %}
+                                                <a href="#" class="btn add-to-cart-btn" data-product-id="{{ product.id }}"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
+                                                {% else %}
+                                                <a  class="btn add-to-cart" ><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>out of stock</a>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<br><br>
+{% endblock content %}

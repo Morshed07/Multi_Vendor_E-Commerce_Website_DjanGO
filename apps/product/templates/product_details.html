@@ -27,28 +27,23 @@
                 
                 <!-- summary info -->
                 <div class="sumary-product single-layout">
-                    <div class="media">
+                        <div class="media">
+                            <ul class="biolife-carousel slider-for" data-slick='{"arrows":false,"dots":false,"slidesMargin":30,"slidesToShow":1,"slidesToScroll":1,"fade":true,"asNavFor":".slider-nav"}'>
+                                <li><img src="{{product.thumbnail}}" style="width: 380px; height: 450px;" alt="" width="500" height="500"></li>
+                                {% for add_img in product.additional_images.all%}
+                                <li><img src="{{add_img.images}}" style="width: 380px; height: 450px;" alt="" width="500" height="500"></li>
+                                {% endfor %} 
+                                
+                            </ul>
+                            <ul class="biolife-carousel slider-nav" data-slick='{"arrows":false,"dots":false,"centerMode":false,"focusOnSelect":true,"slidesMargin":10,"slidesToShow":4,"slidesToScroll":1,"asNavFor":".slider-for"}'>
+                                <li><img src="{{product.thumbnail}}" alt="" width="500" height="500"></li>
+                                {% for add_img in product.additional_images.all%}
+                                <li><img src="{{add_img.images}}" alt="" width="500" height="500"></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
                         
-                        <ul class="biolife-carousel slider-for" data-slick='{"arrows":false,"dots":false,"slidesMargin":30,"slidesToShow":1,"slidesToScroll":1,"fade":true,"asNavFor":".slider-nav"}'>
-
-                            
-                            <li><img src="{{product.thumbnail}}" style="width: 380px; height: 450px;" alt="" width="500" height="500"></li>
-                            
-
-                            <!--this will be the actual method-->
-                            {% for add_img in product.additional_images.all%}
-                            <li><img src="{{add_img.images}}" style="width: 380px; height: 450px;" alt="" width="500" height="500"></li>
-                            {% endfor %} 
-                        </ul>
-                       
-                        
-                        <ul class="biolife-carousel slider-nav" data-slick='{"arrows":false,"dots":false,"centerMode":false,"focusOnSelect":true,"slidesMargin":10,"slidesToShow":4,"slidesToScroll":1,"asNavFor":".slider-for"}'>
-                            {% for add_img in product.additional_images.all %}
-                            <li><img src="{{add_img.images}}"  style="width: 88px;height: 88px;" alt="" width="88" height="88"></li>
-                            {% endfor %}
-                        </ul>
-                        
-                    </div>
+                    
                     <div class="product-attribute">
                         <h3 class="title">{{product.title}}</h3>
                         <div class="rating">
@@ -68,18 +63,36 @@
                         </div>
                         <div class="product-atts">
                             <div class="atts-item">
-                                <span class="title">Color:</span>
-                                
+                                {% if product.color %}
+                                <span class="title">Colors:</span>
                                 <ul class="color-list">
                                     {% for color in product.color.all %}
-                                    <li class="color-item"><a href="#" class="c-link"><span style="background:{{color.color_code}}!important;" class="symbol img-color"></span>{{color.title}}</a></li>
+                                    
+                                    <li class="color-item">
+                                        <a href="#" class="c-link" data-color-code="{{color.color_code}}" data-color-title="{{color.title}}">
+                                            <span style="background:{{color.color_code}}!important;border:1px solid grey" class="symbol img-color"></span>
+                                        </a>
+                                    </li>
+                                    
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% endif %}
+                            {% if product.sizes %}
+                            <div class="atts-item">
+                                
+                                <span class="title">Sizes:</span>
+                                <ul class="size-list">
+                                    {% for size in product.sizes.all %}
+                                    <li class="size-item"><a class="s-link" data-size="{{size.size}}" href="#" style ="padding: 0 10px;border: 1px solid;font-size: 15px;border-radius: 3px;">{{size.size}}</a></li>
                                     {% endfor %}
                                 </ul>
                                 
-                                
+                               
                             </div>
+                            {% else %}
                             <div class="atts-item">
-                                <span class="title">Sizes:</span>
+                                
                                 
                                 <ul class="size-list">
                                     {% for size in product.sizes.all %}
@@ -87,45 +100,31 @@
                                     {% endfor %}
                                 </ul>
                                 
-                                
+                               
                             </div>
+                            {% endif %}
                         </div>
                         <div class="shipping-info">
                             <p style="text-transform: capitalize; font-size: 16px; " class="shipping-day">Tags : {% for tag in product.tags.all %} <a style="text-transform: lowercase;" href="">#{{tag.name}}</a> {% endfor %}</p>
                         </div>
-                        <div style="margin-top: 20px;
-                        width: 20%;display: flex;background-color: #2b2b2b;justify-content: center;align-items: center;border-bottom-right-radius: 10px;border-top-left-radius: 10px;">
-                        {% if product.quantity == 0 %}
-                        <h5 style="position: relative;display: flex;font-size: 1.3rem;color: #ffffff;font-weight: blod;font-weight: 700;">Out Of Stock</h5>
-                        {% else %}
-                        <h5 style="position: relative;display: flex;font-size: 1.3rem;color: #ffffff;font-weight: blod;font-weight: 700;">In Stock</h5>
-                        {% endif %}</div>
+                        
                         
                     </div>
                     <div class="action-form">
-                        {% comment %} <div class="quantity-box">
-                            <span class="title">Quantity:</span>
-                            <div class="qty-input">
-                                {% csrf_token %}
-                                <input type="hidden" class="product_id" value="{{product.id}}">
-                                <input type="text" name="qty12554" class="prod_qty" {% if product.quantity == 0 %}value="0"{% else %}value="1"{% endif %}  data-max_value="20" data-min_value="1" data-step="1">
-                                <a href="#" class="qty-btn btn-up" id="change-qty"><i class="fa fa-caret-up" aria-hidden="true"></i></a>
-                                <a href="#" class="qty-btn btn-down" id="change-qty"><i class="fa fa-caret-down" aria-hidden="true"></i></a>
-                            </div>
-                        </div> {% endcomment %}
                         <div class="total-price-contain">
-                            <span class="title">Price:</span>
-                            <p class="price">£{{product.price}}</p>
+                            {% if not product.quantity == 0 %}
+                            <span class="title"> <strong>in stock</strong></span>
+                            {% else %}
+                            <span class="title"><strong>out of stock</strong></span>
+                            {% endif %}
                         </div>
                         <div class="buttons">
                             {% if not product.quantity == 0 %}
-                            <a href="#" class="btn add-to-cart-btn" data-product-id="{{ product.id }}">add to cart</a>
+                            <a href="#" class="btn add-to-cart-btn" data-product-id = {{product.id}}>add to cart</a>
                             {% else %}
-
-                            {% endif %}
+                            {% endif %} 
                             <p class="pull-row">
-                                <a href="#" class="btn wishlist-btn">wishlist</a>
-                                
+                                <a href="#" class="btn wishlist-btn" data-product-id = {{product.id}}>wishlist</a>
                             </p>
                         </div>
                         

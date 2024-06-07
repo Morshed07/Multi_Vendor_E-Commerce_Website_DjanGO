@@ -280,6 +280,7 @@
                                                     <span class="sale-label" style="background-color: #e7e715;">{{featured_product.label}}</span>
                                                     {% endif %}
                                                 </div>
+                                                
                                             </a>
                                             <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
                                         </div>
@@ -294,7 +295,7 @@
                                             <div class="slide-down-box">
                                                 
                                                 <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
+                                                    <a href="#" class="btn wishlist-btn" data-product-id="{{ featured_product.id }}"><i class="fa fa-heart" aria-hidden="true"></i></a>
                                                     {% if not featured_product.quantity == 0 %}
                                                     <a href="#" class="btn add-to-cart-btn" data-product-id="{{ featured_product.id }}"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
                                                     {% else %}
@@ -341,8 +342,8 @@
                                             <div class="slide-down-box">
                                                 
                                                 <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    {% if not featured_product.quantity == 0 %}
+                                                    <a href="#" class="btn wishlist-btn" data-product-id="{{ top_rated_product.id }}"><i class="fa fa-heart" aria-hidden="true"></i></a>
+                                                    {% if not top_rated_product.quantity == 0 %}
                                                     <a href="#" class="btn add-to-cart-btn" data-product-id="{{ top_rated_product.id }}"><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
                                                     {% endif %}
                                                     {% comment %} <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a> {% endcomment %}
@@ -387,8 +388,8 @@
                                             <div class="slide-down-box">
                                                 
                                                 <div class="buttons">
-                                                    <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                    {% if not featured_product.quantity == 0 %}
+                                                    <a href="#" class="btn wishlist-btn" data-product-id="{{ on_sale_product.id }}"><i class="fa fa-heart" aria-hidden="true"></i></a>
+                                                    {% if not on_sale_product.quantity == 0 %}
                                                     <a href="#" class="btn add-to-cart-btn"data-product-id="{{ on_sale_product.id }}" ><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
                                                     {% endif %}
                                                     {% comment %} <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a> {% endcomment %}
@@ -434,7 +435,7 @@
         <!--Block 06: Advance Box-->
         <div class="container z-index-20 xs-margin-top-80px sm-margin-top-0">
             <div class="row">
-                <div class="col-lg-4 sm-margin-top-60px ">
+                <div class="col-lg-4 sm-margin-top-60px left-add">
                     <div class="row">
                         {% for left_ad_banner in left_ad_banners %}
                         <div class="col-lg-12 col-md-4 col-sm-6 col-xs-12 xs-margin-top-30px sm-margin-top-0 lg-margin-top-30px">
@@ -467,43 +468,43 @@
                 <div class="col-lg-8 sm-margin-top-64px">
                     <div class="advance-product-box">
                         <div class="biolife-title-box bold-style biolife-title-box__bold-style xs-margin-top-80px-im sm-margin-top-0-im lg-margin-bottom-26px-im">
-                            <h3 class="title">Bestseller Products</h3>
+                            <h3 class="title">Just For You</h3>
                         </div>
                         <ul class="products-list biolife-carousel nav-top-right nav-main-color nav-none-on-mobile eq-height-contain" data-slick='{"rows":2 ,"arrows":true,"dots":false,"infinite":true,"speed":400,"slidesMargin":0,"slidesToShow":3, "responsive":[{"breakpoint":1200, "settings":{ "slidesToShow": 4}},{"breakpoint":992, "settings":{ "slidesToShow": 3, "slidesMargin": 20}},{"breakpoint":768, "settings":{ "slidesToShow": 2, "slidesMargin": 15}}]}'>
                             
-                            {% for bestseller_product in bestseller_products %}
+                            {% for product in products %}
                             <li class="product-item">
                                 <div class="contain-product layout-default">
                                     <div class="product-thumb">
-                                        <a href="{% url "product-detail" bestseller_product.slug  %}" class="link-to-product">
-                                            <img src="{{bestseller_product.thumbnail}}" style="width: 230px;height: 240px;" alt="Vegetables" width="270" height="270" class="product-thumnail">
+                                        <a href="{% url "product-detail" product.slug  %}" class="link-to-product">
+                                            <img src="{{product.thumbnail}}" style="width: 230px;height: 240px;" alt="Vegetables" width="270" height="270" class="product-thumnail">
                                             <div class="labels">
-                                                {% if bestseller_product.label == "Hot" %}
-                                                <span class="sale-label" >{{bestseller_product.label}}</span>
-                                                {% elif bestseller_product.label == "New" %}
-                                                <span class="sale-label" style="background-color: #e715b2;">{{bestseller_product.label}}</span>
-                                                {% elif on_salebestseller_product_product.label == "Mall" %}
-                                                <span class="sale-label" style="background-color: #1747e9;">{{bestseller_product.label}}</span>
-                                                {% elif  bestseller_product.label == "Sale" %}
-                                                <span class="sale-label" style="background-color: #e7e715;">{{bestseller_product.label}}</span>
+                                                {% if product.label == "Hot" %}
+                                                <span class="sale-label" >{{product.label}}</span>
+                                                {% elif product.label == "New" %}
+                                                <span class="sale-label" style="background-color: #e715b2;">{{product.label}}</span>
+                                                {% elif product.label == "Mall" %}
+                                                <span class="sale-label" style="background-color: #1747e9;">{{product.label}}</span>
+                                                {% elif  product.label == "Sale" %}
+                                                <span class="sale-label" style="background-color: #e7e715;">{{product.label}}</span>
                                                 {% endif %}
                                             </div>
                                         </a>
                                         <a class="lookup btn_call_quickview" href="#"><i class="biolife-icon icon-search"></i></a>
                                     </div>
                                     <div class="info">
-                                        <b class="categories">{{bestseller_product.brand}}</b>
-                                        <h4 class="product-title"><a href="{% url "product-detail" bestseller_product.slug  %}" class="pr-name">{{bestseller_product.title|truncatechars:30}}</a></h4>
+                                        <b class="categories">{{product.brand}}</b>
+                                        <h4 class="product-title"><a href="{% url "product-detail" product.slug  %}" class="pr-name">{{product.title|truncatechars:30}}</a></h4>
                                         <div class="price ">
-                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.price}}</span></ins>
-                                            <del><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.old_price}}</span></del>
+                                            <ins><span class="price-amount"><span class="currencySymbol">£</span>{{product.price}}</span></ins>
+                                            <del><span class="price-amount"><span class="currencySymbol">£</span>{{product.old_price}}</span></del>
                                         </div>
                                         <div class="slide-down-box">
                                             
                                             <div class="buttons">
-                                                <a href="#" class="btn wishlist-btn"><i class="fa fa-heart" aria-hidden="true"></i></a>
-                                                {% if not featured_product.quantity == 0 %}
-                                                <a href="#" class="btn add-to-cart-btn" data-product-id="{{ bestseller_product.id }}" ><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
+                                                <a href="#" class="btn wishlist-btn" data-product-id="{{ product.id }}" ><i class="fa fa-heart" aria-hidden="true"></i></a>
+                                                {% if not product.quantity == 0 %}
+                                                <a href="#" class="btn add-to-cart-btn" data-product-id="{{ product.id }}" ><i class="fa fa-cart-arrow-down" aria-hidden="true"></i>add to cart</a>
                                                 {% endif %}
                                                 {% comment %} <a href="#" class="btn compare-btn"><i class="fa fa-random" aria-hidden="true"></i></a> {% endcomment %}
                                             </div>
@@ -687,7 +688,7 @@
         </div>
         <div class="container">
             <div class="ending-text" style="display: flex;justify-content: center;align-items: center;flex-direction: column;">
-                <h1>Thank You For Visiting ALLMart</h1>
+                <h1 class="thnks-txt" >Thank You For Visiting ALLMart</h1>
                 <p>Happy Shopping</p>
             </div>
         </div>

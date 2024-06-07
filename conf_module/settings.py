@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'apps.order',
     'apps.authentication',
     'apps.banner',
+    'apps.wishlist',
 ]
 
 
@@ -82,6 +83,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'apps.core.context_processors.custom_context',
                 'apps.cart.context_processors.cart',
+                'apps.wishlist.context_processors.wishlist_count',
             ],
         },
     },

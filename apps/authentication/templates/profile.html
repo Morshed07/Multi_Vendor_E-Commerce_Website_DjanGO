@@ -8,9 +8,9 @@
             <div class="card" style="display: flex;justify-content: center;align-items: center;padding: 10px;border: none;">
                 <div class="profile-card">
                     <div class="info-section">
-                        <div class="image">
+                        <div class="image" style="display: flex;">
                             {% if profile.image %}
-                            <img id="display-profile-image" src="{{profile.image}}" alt="Profile Image">
+                            <img id="display-profile-image" class="profile-image" src="{{profile.image}}" alt="Profile Image">
                             {% else %}
                             <img id="display-profile-image" src="{% static 'assets/images/home-04/profile.png' %}" alt="Profile Image">
                             {% endif %}
@@ -21,28 +21,28 @@
                         </label>
                         <label>
                             <i class="fas fa-envelope"></i>
-                            <p id="display-email">{{user.email}}</p>
+                            <p class="info-text" id="display-email">{{user.email}}</p>
                         </label>
                         <label>
                             <i class="fas fa-phone"></i>
-                            <p id="display-phone">{{profile.mobile_number}}</p>
+                            <p class="info-text" id="display-phone">{{profile.mobile_number}}</p>
                         </label>
                         <label>
                             <i class="fas fa-map-marker-alt"></i>
-                            <p id="display-address">{{profile.address}}</p>
+                            <p class="info-text" id="display-address">{{profile.address}}</p>
                         </label>
                         <label>
                             <i class="fas fa-map-marker-alt"></i>
-                            <p id="display-address">{{profile.city}}</p>
+                            <p class="info-text" id="display-address">{{profile.city}}</p>
                         </label>
                         
                         <label>
                             <i class="fas fa-map-marker-alt"></i>
-                            <p id="display-address">{{profile.Zip_code}}</p>
+                            <p class="info-text" id="display-address">{{profile.Zip_code}}</p>
                         </label>
                         <label>
                             <i class="fas fa-map-marker-alt"></i>
-                            <p id="display-address">{{profile.country}}</p>
+                            <p class="info-text" id="display-address">{{profile.country}}</p>
                         </label>
                         
                        

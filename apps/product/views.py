@@ -84,10 +84,13 @@ class ProductDetail(DetailView):
         else:
             average_rating = 0
             average_rating_percentage = 0
-        user_reviewed = ProductReview.objects.filter(product = product, user= user).exists()
+
+        user_reviewed = False
         user_has_purchased = False
+
         if self.request.user.is_authenticated:
-            user_has_purchased = OrderItem.objects.filter(order__user=self.request.user, product=product).exists()
+            user_reviewed = ProductReview.objects.filter(product=product, user=user).exists()
+            user_has_purchased = OrderItem.objects.filter(order__user=user, product=product).exists()
 
         context['average_rating'] = average_rating
         context['average_rating_percentage'] = average_rating_percentage

@@ -1,5 +1,6 @@
 from django.db import models
 from shortuuid.django_fields import ShortUUIDField
+import uuid
 from django.conf import settings
 from apps.product.models import Product
 # Create your models here.
@@ -7,7 +8,7 @@ from apps.product.models import Product
 
 class Order(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-   
+    order_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     first_name = models.CharField(max_length = 150)
     last_name = models.CharField(max_length = 150)
     email = models.EmailField(max_length = 150)
@@ -55,6 +56,8 @@ class OrderItem(models.Model):
     product = models.ForeignKey(Product,on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(null=False)
     price = models.IntegerField(null = False)
+    size = models.CharField(max_length=50, default='no size')
+    color = models.CharField(max_length=50, default='no color')
 
     class Meta:
         ordering = ['-id']

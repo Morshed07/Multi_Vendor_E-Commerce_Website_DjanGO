@@ -33,12 +33,13 @@
                             <option value="jp">Japan (JPY)</option>
                         </select>
                     </li>
+                    
                     {% if not user.is_authenticated %}
                     <li><a href="{% url "login" %}" class="login-link"><i class="biolife-icon icon-login"></i>Login/Register</a></li>
                     {% else %}
                     <li class="horz-menu">
                         <div class="dropdown show">
-                        <a class="btn dropdown-toggle" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{% if user.profile.image %}<img src="{{user.profile.image}}"style="width:25px;height:25px;border-radius:50%" alt="">
+                        <a class="btn dropdown-toggle" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{% if user.profile.image %}<img  src="{{user.profile.image}}"style="width:25px;height:25px;border-radius:50%" alt="">
                             {% else %}<i class="biolife-icon icon-login"></i>{% endif %}&nbsp;&nbsp;&nbsp;hi,&nbsp;{{user.username}}&nbsp;&nbsp;<i class="fa-solid fa-caret-down"></i>
                          
                         </a>
@@ -148,11 +149,11 @@
                                 </form>
                             </div>
                         </div>
-                        <div class="wishlist-block hidden-sm hidden-xs">
-                            <a href="#" class="link-to">
+                        <div class="wishlist-block hidden-sm hidden-xs" id="wishlist-container">
+                            <a href="{% url "wishlist" %}" class="link-to">
                                 <span class="icon-qty-combine">
                                     <i class="icon-heart-bold biolife-icon"></i>
-                                    <span class="qty">4</span>
+                                    <span class="qty">{{wishlist_count}}</span>
                                 </span>
                             </a>
                         </div>
