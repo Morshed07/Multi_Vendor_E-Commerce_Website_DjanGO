@@ -48,23 +48,23 @@
                                                     
                                                     <div class="col-lg-6 col-md-4 col-sm-12 lg-padding-left-50 xs-margin-bottom-25 md-margin-bottom-0">
                                                         <div class="biolife-products-block max-width-270" style="width: 180px; height: 350px;">
-                                                            <h4 class="menu-title">Bestseller Products</h4>
+                                                            <h4 class="menu-title">Featured Products</h4>
                                                             <ul class="products-list default-product-style biolife-carousel nav-none-after-1k2 nav-center" data-slick='{"rows":1,"arrows":true,"dots":false,"infinite":false,"speed":400,"slidesMargin":30,"slidesToShow":1, "responsive":[{"breakpoint":767, "settings":{ "arrows": false}}]}' >
-                                                                {% for bestseller_product in bestseller_products|slice:":5" %}
+                                                                {% for featured_product in featured_products|slice:":5" %}
                                                                 <li class="product-item">
                                                                     <div class="contain-product none-overlay">
                                                                         <div class="product-thumb">
-                                                                            <a href="#" class="link-to-product">
-                                                                                <img src="{{bestseller_product.thumbnail}}" style = "width:170px;height:170px;" alt="dd" width="270" height="270" class="product-thumnail">
+                                                                            <a href="{% url "product-detail" featured_product.slug %}" class="link-to-product">
+                                                                                <img src="{{featured_product.thumbnail}}" style = "width:170px;height:170px;" alt="dd" width="270" height="270" class="product-thumnail">
                                                                             </a>
                                                                         </div>
                                                                         <div class="info">
                                                                             <b class="categories" >{{bestseller_product.category}}</b>
-                                                                            <h4 style="font-size: 15px;" class="product-title"><a href="#" class="pr-name">{{bestseller_product.title}}</a></h4>
+                                                                            <h4 style="font-size: 15px;" class="product-title"><a href="{% url "product-detail" featured_product.slug %}" class="pr-name">{{bestseller_product.title|truncatechars:30}}</a></h4>
                                                                             <div class="price">
-                                                                                <ins><span style="font-size: 15px;" class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.price}}</span></ins>
-                                                                                {% if bestseller_product.old_price %}
-                                                                                <del><span class="price-amount"><span class="currencySymbol">£</span>{{bestseller_product.old_price}}</span></del>
+                                                                                <ins><span style="font-size: 15px;" class="price-amount"><span class="currencySymbol">£</span>{{featured_product.price}}</span></ins>
+                                                                                {% if featured_product.old_price %}
+                                                                                <del><span class="price-amount"><span class="currencySymbol">£</span>{{featured_product.old_price}}</span></del>
                                                                                 {% endif %}
                                                                             </div>
                                                                         </div>
