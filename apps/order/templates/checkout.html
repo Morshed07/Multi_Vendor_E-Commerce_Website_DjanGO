@@ -39,41 +39,41 @@
                             <p class="col-md-6" style="display: flex;
                             flex-direction: column;">
                                 <label for="fid-name">First Name<span class="requite">*</span></label>
-                                <input type="text" id="f_name" name="f_name" value="" placeholder="Enter Your First Name"  class="txt-input" required>
+                                <input type="text" id="f_name" name="f_name" value="{{request.user.profile.first_name}}" placeholder="Enter Your First Name"  class="txt-input" required>
                             </p>
                             <p class="col-md-6" style="display: flex;
                             flex-direction: column;">
                                 <label for="fid-name">Last Name<span class="requite">*</span></label>
-                                <input type="text" id="l_name" name="l_name" value="" placeholder="Enter Your Last Name" class="txt-input"required>
+                                <input type="text" id="l_name" name="l_name" value="{{request.user.profile.last_name}}" placeholder="Enter Your Last Name" class="txt-input"required>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Email<span class="requite">*</span></label>
-                                <input type="text" id="email" name="email" value="" placeholder="Enter Your Valid Email" class="txt-input" required>
+                                <input type="text" id="email" name="email" value="{{request.user.email}}" placeholder="Enter Your Valid Email" class="txt-input" required>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Mobile Number<span class="requite">*</span></label>
-                                <input type="text" id="number" name="mobile_number" placeholder="Enter Your Phone Number" class="txt-input" required>
+                                <input type="text" id="number" name="mobile_number" value="{{request.user.profile.mobile_number}}" placeholder="Enter Your Phone Number" class="txt-input" required>
                             </p>
                         
                             <p class="col-md-12 " style="display: flex;flex-direction: column;">
                                 <label for="address">Address</label>
-                                <textarea id="address" name="address" required></textarea>
+                                <textarea id="address" name="address"  required></textarea>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">City<span class="requite">*</span></label>
-                                <input type="text" id="city" name="city" placeholder="Enter  City Name"  class="txt-input" required>
+                                <input type="text" id="city" name="city" value="{{request.user.profile.city}}" placeholder="Enter  City Name"  class="txt-input" required>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">State<span class="requite">*</span></label>
-                                <input type="text" id="state" name="state" placeholder="Enter State Name"  class="txt-input" required>
+                                <input type="text" id="state" name="state" placeholder="Enter State Name"  value="{{request.user.profile.state}}" class="txt-input" required>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Country<span class="requite">*</span></label>
-                                <input type="text" id="country" name="country" placeholder="Enter Country Name"  class="txt-input" required>
+                                <input type="text" id="country" name="country" placeholder="Enter Country Name" value="{{request.user.profile.country}}"  class="txt-input" required>
                             </p>
                             <p class="col-md-6" style="display: flex;flex-direction: column;">
                                 <label for="fid-name">Zip Code<span class="requite">*</span></label>
-                                <input type="text" id="zip_code" name="zip_code" placeholder="Enter Zip Code"  class="txt-input" required>
+                                <input type="text" id="zip_code" name="zip_code" placeholder="Enter Zip Code" value="{{request.user.profile.Zip_code}}"  class="txt-input" required>
                             </p>
                         </form>
                     </div>
@@ -119,7 +119,7 @@
                                 <li>
                                     <div class="subtotal-line">
                                         <b class="stt-name">Subtotal</b>
-                                        <span class="stt-price">£{{cart.total}}</span>
+                                        <span class="stt-price">£{{cart.total|floatformat:2}}</span>
                                     </div>
                                 </li>
                                 <li>
@@ -137,13 +137,16 @@
                                 
                                 <li>
                                     <div class="subtotal">
+                                        <form method="post" >
+                                            {% csrf_token %}
                                         <p style="color: coral;cursor: pointer;" class="link-forward">Promo/Gift Certificate</p>
                                         <div class="row d-flex align-items-start total-line">
                                             <div class="coupon-form-container" style="margin-bottom: 10px;">
-                                                <input type="text" class="coupon-input" placeholder="Enter coupon code">
-                                                <button class="apply-button"> <strong>Apply</strong></button>
+                                                <input type="text" class="coupon-input" id="coupon-code" placeholder="Enter coupon code">
+                                                <button class="apply-button" id="apply-coupon"> <strong>Apply</strong></button>
                                             </div>
                                         </div>
+                                    </form>
                                     </div>
                                 </li>
                                 
@@ -151,7 +154,7 @@
                                     <div class="subtotal-line">
                                         {% csrf_token %}
                                         <b class="stt-name">total:</b>
-                                        <span class="stt-price">£{{cart.grand_total}}</span>
+                                        <span class="stt-price">£{{cart.grand_total|floatformat:2}}</span>
                                         <input type="hidden" value="{{cart.grand_total}}" id="finalAmount"/>
                                     </div>
                                 </li>
@@ -167,10 +170,10 @@
                                             <label for="bank"><strong>Bank/Credit Card</strong></label>
                                         </div>
 
-                                        {% comment %} <div class="custom-radio">
+                                      <div class="custom-radio" style="display: none;">
                                             <input type="radio" id="paypal" name="payment" value="PayPal">
                                             <label for="paypal"><strong>PayPal</strong></label>
-                                        </div> {% endcomment %}
+                                        </div> 
                                         
                                 </li>
                             </ul>

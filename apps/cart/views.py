@@ -7,7 +7,9 @@ from django.shortcuts import redirect
 from django.shortcuts import get_object_or_404
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
+from django.utils import timezone
 from apps.product.models import Product
+from .models import *
 from .cart import Cart  # Assuming you have a Cart class defined
 
 
@@ -74,3 +76,31 @@ class DeleteCart(View):
             return JsonResponse({ 'message': 'Cart does not exist.'}, status=404)
         except Exception as e:
             return JsonResponse({ 'message': str(e)}, status=500)
+
+class AddCoupon(View):
+    def post(self, *args, **kwargs):
+        code = self.request.POST.get('coupon', '')
+        coupon = Coupon.objects.filter(code__iexact=code, active=True)
+        cart = Cart(self.request)
+        if coupon.exists():
+            coupon = coupon.first()
+            current_date = timezone.now().date()
+            active_date = coupon.valid_from.date()
+            expiry_date = coupon.valid_to.date()
+
+            if current_date > expiry_date:
+                return JsonResponse({'type': 'warning', 'message': 'The coupon has expired!'})
+
+            if current_date < active_date:
+                return JsonResponse({'type': 'warning', 'message': 'The coupon is not yet available!'})
+
+            if cart.total() < coupon.minimum_buy_to_use:
+                remaining_amount = coupon.minimum_buy_to_use - cart.total()
+                return JsonResponse({'type': 'warning', 'message': f'Add {remaining_amount} more to use this coupon.'})
+                
+
+            cart.add_coupon(coupon.id)
+            return JsonResponse({'type': 'success', 'message': 'Your coupon has been applied successfully!'})
+
+        else:
+            return JsonResponse({'type': 'error', 'message': 'Invalid coupon code!'})

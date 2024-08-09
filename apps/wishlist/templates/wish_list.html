@@ -69,7 +69,7 @@
                                     </div>
                                     <div class="info">
                                         <b class="categories">{{item.product.category}}</b>
-                                        <h4 class="product-title"><a href="{% url "product-detail" item.product.slug %}" class="pr-name">{{item.product.titel|truncatechars:20}}</a></h4>
+                                        <h4 class="product-title"><a href="{% url "product-detail" item.product.slug %}" class="pr-name">{{item.product.title|truncatechars:20}}</a></h4>
                                         <div class="price">
                                             <ins><span class="price-amount"><span class="currencySymbol">£</span>{{item.product.price}}</span></ins>
                                             {% if product.old_price %}

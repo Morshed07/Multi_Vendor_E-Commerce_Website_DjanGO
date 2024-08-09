@@ -29,12 +29,7 @@ function showToast(type, message) {
     );
 }
 
-// document.addEventListener('DOMContentLoaded', () => {
-//     const messages = JSON.parse('{{ messages_json|safe }}');
-//     messages.forEach(message => {
-//         showToast(message.tags, message.message);
-//     });
-// });
+
 
 // increment/decrement quantity
 $(document).ready(function() {
@@ -63,9 +58,7 @@ $(document).ready(function() {
     });
 });
 
-// test 
 
-// end test
 
 // AJAX function to add product to cart
 $(document).ready(function() {
@@ -224,6 +217,40 @@ $(document).ready(function() {
         });
     });
 });
+
+//add-coupon in cart
+$(document).ready(function(){
+    $(document).on('click', '#apply-coupon', function(e) {
+        e.preventDefault();
+        let couponCode = $('#coupon-code').val();
+
+        $.ajax({
+            url: '/add-coupon/',  // Adjust the URL according to your URL configuration
+            type: 'POST',
+            data: {
+                'coupon': couponCode,
+                'csrfmiddlewaretoken': $('input[name=csrfmiddlewaretoken]').val()
+            },
+            success: function(response){
+                if (response.status === 'success') {
+                    showToast(response.type, response.message);  // You can customize this as per your need 
+                    $('.cart-list-box').load(location.href + ' .cart-list-box'); // Refresh the page to update the cart details
+                    $('.total-line').hide();
+                  
+                } else {
+                    showToast(response.type, response.message);
+                    $('.cart-list-box').load(location.href + ' .cart-list-box');
+                    $('.total-line').hide();
+                   
+                }
+            },
+            error: function(xhr, errmsg, err) {
+                alert('An error occurred while applying the coupon. Please try again.');
+            }
+        });
+    });
+});
+
 
  // AJAX function to add product to wishlist
  $(document).on('click', '.wishlist-btn', function(e) {
