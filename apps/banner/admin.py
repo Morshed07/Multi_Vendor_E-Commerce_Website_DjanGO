@@ -15,3 +15,4 @@ class LeftadbannerAdmin(admin.ModelAdmin):
 admin.site.register(Slider, SliderAdmin)
 admin.site.register(TopAdBanner, TopadbannerAdmin)
 admin.site.register(LeftAdBanner, LeftadbannerAdmin)
+admin.site.register(SpecialOffer)

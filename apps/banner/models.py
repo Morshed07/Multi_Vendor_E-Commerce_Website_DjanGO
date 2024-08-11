@@ -56,3 +56,19 @@ class LeftAdBanner(models.Model):
 
     def __str__(self):
         return self.title
+    
+class SpecialOffer(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    title = models.CharField(max_length=255)
+    image = models.ImageField(upload_to='specialoffer_images')
+    discount_parcentage_image = models.ImageField(upload_to='offer_parcent_image')
+    timer = models.CharField(max_length=155,help_text='Y-M-D')
+    is_active = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name_plural = 'Special Offers'
+
+    def __str__(self) -> str:
+        return f'{self.product.title} title:{self.title}'

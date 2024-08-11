@@ -411,22 +411,24 @@
             <div class="biolife-banner promotion4 biolife-banner__promotion4 v2">
                 <div class="container">
                     <div class="banner-contain">
+                        {% for special_offer in special_offers %}
                         <div class="media">
                             <div class="img-moving position-1">
-                                <a href="#" class="banner-link"><img src="{% static 'assets/images/home-04/bn_promotion-child01-2.png' %}" width="780" height="450" alt="img msv"></a>
+                                <a href="#" class="banner-link"><img src="{{special_offer.image.url}}" style="width: 780px; height: 450px;" width="780" height="450" alt="img msv"></a>
                             </div>
                             <div class="img-moving position-2">
-                                <img src="{% static 'assets/images/home-04/bn_promotion-child02-2.png' %}" width="149" height="139" alt="img msv">
+                                <img src="{{special_offer.discount_parcentage_image.url}}" width="149" height="139" alt="img msv">
                             </div>
                         </div>
                         <div class="text-content">
                             <span class="sub-line">Special Offer!</span>
-                            <b class="first-line">Special discount<br>for all fruit products</b>
-                            <div class="biolife-countdown" data-datetime="2024-04-18 00:00 +00:00"></div>
+                            <b class="first-line">{{special_offer.title}}</b>
+                            <div class="biolife-countdown" data-datetime="{{special_offer.timer}} 00:00 +00:00"></div>
                             <p class="buttons">
-                                <a href="#" class="btn btn-bold">See Offer Now!</a>
+                                <a href="{% url 'product-detail' special_offer.product.slug %}" class="btn btn-bold">See Offer Now!</a>
                             </p>
                         </div>
+                        {% endfor %}
                     </div>
                 </div>
             </div>

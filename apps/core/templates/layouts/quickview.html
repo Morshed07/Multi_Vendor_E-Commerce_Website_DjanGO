@@ -1,14 +1,14 @@
 {% load static %}
 
-{% for on_sale_product in on_sale_products %}
+{% for featured_product in featured_products %}
 <!--Quickview Popup-->
-<div id="biolife-quickview-block-{{forloop.counter}}" class="biolife-quickview-block">
+<div id="biolife-quickview-block" class="biolife-quickview-block">
     <div class="quickview-container">
         <a href="#" class="btn-close-quickview" data-object="open-quickview-block"><span class="biolife-icon icon-close-menu"></span></a>
         <div class="biolife-quickview-inner">
             <div class="media">
                 <ul class="biolife-carousel quickview-for" data-slick='{"arrows":false,"dots":false,"slidesMargin":30,"slidesToShow":1,"slidesToScroll":1,"fade":true,"asNavFor":".quickview-nav"}'>
-                    <li><img src="{{on_sale_product.thumbnail}}" alt="" width="500" height="500"></li>
+                    <li><img src="{{featured_product.thumbnail}}" alt="" width="500" height="500"></li>
                     
                 </ul>
                 <ul class="biolife-carousel quickview-nav" data-slick='{"arrows":true,"dots":false,"centerMode":false,"focusOnSelect":true,"slidesMargin":10,"slidesToShow":3,"slidesToScroll":1,"asNavFor":".quickview-for"}'>
@@ -17,7 +17,7 @@
                 </ul>
             </div>
             <div class="product-attribute">
-                <h4 class="title"><a href="#" class="pr-name">National Fresh Fruit</a></h4>
+                <h4 class="title"><a href="#" class="pr-name">{{featured_product.title}}</a></h4>
                 <div class="rating">
                     <p class="star-rating"><span class="width-80percent"></span></p>
                 </div>
